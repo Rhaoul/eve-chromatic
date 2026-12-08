@@ -1,0 +1,10 @@
+/build/
+*.gb
+*.gbc
+*.sav
+*.exe
+*.o
+*.rel
+*.ihx
+*.map
+*.sym
