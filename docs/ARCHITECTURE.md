@@ -18,8 +18,8 @@ GBDK-2020 / SDCC envisagés pour la ROM .gbc ; GCC/Clang pour les tests natifs. 
 
 - core/ : état, transitions déterministes, entrées/sorties numériques bornées. Aucun accès aux boutons, à l'horloge, au rendu ou au type de source.
 - environments/ (futur) : ressources, perturbations et agents externes ; mêmes canaux d'entrée pour toutes les sources.
-- platforms/native/ : trace, campagne reproductible, contrôles.
-- platforms/gbc/ (futur) : joypad, rendu par tuiles/sprites, APU, cadence et stockage.
+- platforms/native/ : traces, stimuli et lois expérimentales du banc, recensements et contrôles.
+- platforms/gbc/ : diagnostic du témoin, horloge VBlank, impulsion brute du joypad, rendu en tuiles et captures canoniques.
 - tests/ : invariants, cas limites, parité interplateforme.
 - docs/ et missions/ : hypothèses, décisions, rapports et passes.
 

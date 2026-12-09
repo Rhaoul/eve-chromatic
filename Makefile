@@ -3,7 +3,8 @@ CFLAGS ?= -O2 -Wall -Wextra -Werror -pedantic
 CPPFLAGS ?=
 CORE = core/eve.c
 HDR = core/eve.h
-.PHONY: all test sanitize demo clean
+PYTHON ?= python3
+.PHONY: all test sanitize demo runner campaign basins verify-pass01 clean
 all: build/test_eve build/eve_demo
 build:
 	mkdir -p build
@@ -18,5 +19,22 @@ sanitize: | build
 	./build/test_sanitize
 demo: build/eve_demo
 	./build/eve_demo
+build/eve_runner: $(CORE) $(HDR) platforms/native/runner.c platforms/native/variants.c platforms/native/variants.h | build
+	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c99 -Icore $(CORE) platforms/native/runner.c platforms/native/variants.c -o $@
+runner: build/eve_runner
+campaign: runner
+	$(PYTHON) experiments/e0_campaign.py --runner ./build/eve_runner --out build/pass01
+build/eve_basins: $(CORE) $(HDR) platforms/native/basins.c | build
+	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c99 -Icore $(CORE) platforms/native/basins.c -o $@
+basins: build/eve_basins
+	./build/eve_basins uniform > build/uniform_basins.csv
+	./build/eve_basins impulse > build/impulse_basins.csv
+verify-pass01: campaign basins
+	cmp build/pass01/summary.csv docs/reports/data/pass01/summary.csv
+	$(PYTHON) -c 'import gzip, sys; sys.exit(gzip.open("build/pass01/traces.bin.gz", "rb").read() != gzip.open("docs/reports/data/pass01/traces.bin.gz", "rb").read())'
+	cmp build/uniform_basins.csv docs/reports/data/basins/uniform_basins.csv
+	cmp build/impulse_basins.csv docs/reports/data/basins/impulse_basins.csv
 clean:
 	rm -rf build
+
+include platforms/gbc/gbc.mk

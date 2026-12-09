@@ -6,7 +6,7 @@
 
 EVE est un projet de jeu expérimental et de recherche en vie artificielle, destiné à la ModRetro Chromatic classique (compatibilité Game Boy Color), en C99. Le joueur découvre un organisme singulier dont l'histoire peut transformer son organisation. À terme, l'organisme pourrait distinguer une source interactive de son environnement sans recevoir d'étiquette « joueur ».
 
-**État : E0 / Genesis — prototype témoin.** Le noyau actuel est un anneau déterministe de 16 cellules. Il propage des signaux et accumule/dissipe une charge réfractaire. Il ne possède encore ni métabolisme, ni apprentissage, ni mémoire persistante, ni autonomie démontrée. Aucune ROM n'est fournie à ce stade.
+**État : E0 / Genesis — prototype témoin.** Le noyau actuel est un anneau déterministe de 16 cellules. Il propage des signaux et accumule puis dissipe une charge réfractaire. PASS 01 mesure son verrouillage et compare cinq variantes sous les mêmes entrées. [Rapport PASS 01](docs/reports/PASS_01_GENESIS.md)
 
 ## Démarrage (PC)
 
@@ -24,6 +24,15 @@ Sur Windows avec GCC ou Clang, on peut compiler directement :
 gcc -std=c99 -Wall -Wextra -Werror -pedantic -Icore core/eve.c tests/test_eve.c -o test_eve.exe
 ./test_eve.exe
 ```
+
+## Rejouer PASS 01
+
+```sh
+make verify-pass01
+./build/eve_runner control pulse 1 128 128 > build/pilot_00_runner.csv
+```
+
+`make verify-pass01` requiert Python 3 et compare la campagne et les recensements aux données du dépôt. Le diagnostic utilise `make gbc` avec GBDK-2020. Les commandes de construction, la comparaison canonique et les mesures sur cible figurent dans le [rapport Game Boy Color](docs/reports/PASS_01_GBC.md).
 
 ## Documents de référence
 
