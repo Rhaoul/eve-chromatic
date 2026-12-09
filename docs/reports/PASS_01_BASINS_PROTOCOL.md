@@ -1,0 +1,8 @@
+# E0 — Domaine de deux recensements du témoin
+
+Plan fixé le 10 décembre 2026 avant l'exécution du recensement. Référence des fondations `0bcbb2971873c26eb7bd6117a5da57f101581130`. Le pilote a déjà établi l'issue de l'impulsion 128.
+
+1. **Anneau uniforme, silence.** Initialiser les 16 cellules au même couple `(x,r)`. Énumérer tous les 256 × 256 couples, appliquer `eve_step` une fois à chacun et vérifier l'uniformité de la sortie. Construire le graphe exact sur ces couples, indépendamment du compteur de diagnostic. Pour chaque cycle, donner un représentant (plus petit couple dans l'ordre signal puis charge), sa période et le cardinal de son bassin, cycle inclus. Chaque état initial compte une fois. Le cardinal décrit la grille uniforme entière et n'est pas une probabilité d'apparition dans le jeu.
+2. **Impulsion locale depuis le repos.** Appliquer à la cellule 0 au premier tick chacune des 256 amplitudes entières possibles. Laisser ensuite l'anneau au silence. Enregistrer pour chaque amplitude le premier tick observé, à partir de 1, où toutes les cellules sont au repos complet ou toutes à `(255,255)`. Classer les autres trajectoires comme censurées au tick 1024. Conserver les lignes par amplitude avant de regrouper les intervalles contigus de même issue. Aucun seuil d'amplitude n'est posé a priori.
+
+Hypothèses ouvertes : le repos et le verrou haut pourraient avoir des bassins disjoints non triviaux, d'autres cycles pourraient exister. Une impulsion plus forte pourrait changer l'issue. Ces recensements ne couvrent ni l'ensemble des états non uniformes, ni d'autres lois. Ils complètent la comparaison préétablie des variantes.
