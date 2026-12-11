@@ -21,3 +21,45 @@ Plan enregistré au commit `3672aef673957c9a037927b8e40c8dbfc7818636`. Calibrati
 | Avec marge | 160 | 0,0040 | 0,0020 | 287 | 0 | 0 | 0 |
 
 Les seuils sont choisis conjointement. La paire avec marge demande un gain plus élevé et une avance plus faible. Ses décisions peuvent donc différer dans les deux sens de celles de la règle sans marge. [Grille et bandes de calibration](data/e5-delay/safety_train.json) · [Seuils gelés](data/e5-delay/safety_frozen.json)
+
+## Test indépendant
+
+Seuils, grille et données gelés au commit `9aca6194e1c23d6c6a6f5425b54c2c5e781862c8` avant la première génération des graines 577 à 640. Exécution du banc le 11 décembre 2026 avec Node.js 24.18.0. Le sélecteur brut retrouve 510 délais sur 512 en copie faible. Les quatre règles évaluent les mêmes 576 bandes avec les mêmes tables gelées.
+
+| Règle | Gain minimal / avance minimale | Délais exacts retenus sur 512 | Délais erronés retenus | Rejeux retenus sur 576 | Source autonome retenue sur 64 | Gain Brier réactif, repli inclus |
+|---|---|---:|---:|---:|---:|---:|
+| Fixe | 0,0200 / 0,0100 | 0 | 0 | 0 | 0 | 0 |
+| Calibration précédente | 0,0015 / 0,0020 | 413 | 0 | 3 | 0 | +0,004190 |
+| Nouvelle calibration sans marge | 0,0025 / 0,0030 | 272 | 0 | 0 | 0 | +0,002611 |
+| Nouvelle calibration avec marge | 0,0040 / 0,0020 | 244 | 0 | 0 | 0 | +0,001699 |
+
+**La règle avec marge échoue au minimum de récupération.** Elle retient 244 choix exacts sur 512 (47,66 %), sous les 256 prévus. Les autres critères sont satisfaits. Le gain réactif est positif, la récupération augmente par rapport à la règle fixe de 47,66 points (IC à 95 % [42,24 ; 53,08] points) et aucun nouveau négatif n’est retenu.
+
+Face à la calibration sans marge réalisée sur les mêmes graines, la règle avec marge retient **28 délais exacts de moins**. Elle accepte 28 cas que la règle sans marge écarte et en écarte 56 que celle-ci accepte. La différence appariée vaut −5,47 points (IC à 95 % [−10,09 ; −0,85] points) et le gain Brier réactif baisse de 0,000912 (IC à 95 % [−0,001494 ; −0,000330]). Les deux règles ont zéro faux positif observé. La marge de 0,0005 réduit donc la récupération sans réduction observable des faux positifs face à la règle sans marge sur ce lot.
+
+| Délai réel en copie faible | Choix exacts retenus, calibration précédente | Sans marge | Avec marge |
+|---:|---:|---:|---:|
+| 0 | 52 | 31 | 25 |
+| 1 | 48 | 30 | 27 |
+| 2 | 54 | 29 | 29 |
+| 3 | 49 | 36 | 31 |
+| 4 | 56 | 36 | 32 |
+| 5 | 55 | 42 | 37 |
+| 6 | 49 | 32 | 30 |
+| 7 | 50 | 36 | 33 |
+
+La calibration précédente retient trois rejeux, sur deux graines. La graine 603 retient le délai 5 lorsque la bande provient d’une source à délai 3 ou 4. La graine 640 retient le délai 1 lorsque la bande provient d’une source à délai 1. Le gain Brier d’évaluation de ce dernier est même positif (+0,005211). Les deux nouvelles règles écartent ces trois bandes. Le résultat de zéro faux positif reste une observation sur 64 graines appariées, avec plusieurs bandes par graine.
+
+**Contrôles.** Dans les 576 paires de test, bandes et sommes du témoin sont identiques entre bras. Inverser les réponses et émissions d’évaluation laisse toutes les quantités d’apprentissage identiques dans les 1 152 bras. L’intervention modifie 34 445 réponses sur 278 528 par condition de copie faible, zéro dans les rejeux et la source autonome. Un recalcul indépendant en Python a reproduit la grille, les seuils choisis, les bandes, les scores entiers, les tables et les décisions. Les seuils sont restés gelés après mesure.
+
+## Reproduction et archive
+
+```sh
+node experiments/e5_replay_safety.js calibrate e5-safety-train.json e5-safety-frozen.json
+cmp e5-safety-train.json docs/reports/data/e5-delay/safety_train.json
+cmp e5-safety-frozen.json docs/reports/data/e5-delay/safety_frozen.json
+node experiments/e5_replay_safety.js test e5-safety-frozen.json e5-safety-test.json
+cmp e5-safety-test.json docs/reports/data/e5-delay/safety_test.json
+```
+
+Le format de bande et des scores suit le [banc de calibration précédent](E5_CALIBRATION_ABSTENTION.md#reproduction-et-archives). Le lot de test contient en plus les décisions des quatre règles par bras. Le statut de sortie 0 indique que le calcul s’est achevé. Le verdict expérimental se lit dans `summary.pass`. SHA-256 du lot de test `b718b4e8c6d4cc3bf034ae6e89750f9930620967bf39bcb93f075478b4b6c1a8`. [Banc de marge de sécurité](../../experiments/e5_replay_safety.js) · [Données du test](data/e5-delay/safety_test.json)

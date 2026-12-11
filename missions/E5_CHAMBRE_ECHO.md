@@ -116,6 +116,8 @@ En copie faible, prolonger l’apprentissage à 4 096 ticks permet au sélecteur
 
 Sur des graines distinctes, la calibration de l’abstention retient ensuite 430 délais exacts sur 512 en copie faible. Elle accepte aussi un rejeu supplémentaire dans le lot de test et échoue au critère de non-augmentation des faux positifs. [Calibration et test indépendant](../docs/reports/E5_CALIBRATION_ABSTENTION.md)
 
+Sur un nouveau lot, une calibration avec marge de sécurité retient 244 délais exacts sur 512 contre 272 sans marge. Les deux écartent tous les rejeux du lot. La règle avec marge échoue au minimum de récupération fixé avant mesure. [Marge de sécurité sur les rejeux](../docs/reports/E5_MARGE_SECURITE_REJEU.md)
+
 ## Mandat Codex
 
 1. **Préserver le travail local.** Lire `AGENTS.md`, `docs/ARCHITECTURE.md` et la feuille de route. Ne pas modifier le témoin E0, PASS 01 ni le comportement de la ROM actuelle. Reproduire d’abord la référence ci-dessous. Pour ce test de banc, la présence de la console n’est pas nécessaire.
