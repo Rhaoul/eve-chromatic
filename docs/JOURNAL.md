@@ -1,5 +1,14 @@
 # Journal de recherche
 
+## 2026-12-11 — PASS 02b / E1b Homéostasie métabolique (clôture E1)
+
+- Campagne pré-enregistrée (`8ab02bd`) de 84 trajectoires (4 lois × 21 cas) sur substrat diffusif sous-critique (`diffuse - ⌊x/4⌋`) avec comptabilité exacte des flux. Conservation interne/externe exacte sur `84/84`, contrôles négatifs validés (`starved` 4/4, `no-metabolic-drive` 0/21 vivants), parité bit à bit C99 (GCC 16.1.0) / Python 3.12.9 sur `12 391 680` octets. Voir [rapport PASS 02b](reports/PASS_02B_METABOLISM.md).
+- **Contraste principal (`regulated` / `regulated-inhibit` vs `unregulated`) :**
+  - Pénurie chronique (`regen = 4` et `3`) : `1 024 / 1 024` ticks en domaine strict `V_strict` avec réserve tampon (`min_energy = 90` et `59`) pour les deux lois régulées, contre échec (`V = 77` et `52`, `alive = 0`) pour `unregulated`.
+  - Enveloppe de famines : survie et récupération complète en `famine-32` (`min_energy = 19` et `21`, `delta_tail_sum_x = 0`) là où `unregulated` meurt au tick 284 ; coupures globales de 64 et 128 ticks létales pour toutes les lois (survie prolongée de 27 à 42–43 ticks).
+  - Chocs aléatoires (`random-shock`, 8 graines `301..308`) : **8/8 vivants** pour `regulated` (`min_energy = 16..68`) et `regulated-inhibit` (`min_energy = 120..128`), contre **0/8** pour `unregulated`. La charge réfractaire E0 joue un rôle mesurable d'amortisseur énergétique des chocs.
+- **Clôture E1 :** la régulation métabolique à gain sous-critique établit un domaine viable actif avec réserve tampon, borné par les famines longues. Prochaine étape : **PASS 03 / E2 (Mycelium)** ou mesure SM83 de la loi `regulated-inhibit`.
+
 ## 2026-12-11 — PASS 02 / E1 Metabolism (résultat négatif conservé)
 
 - Campagne pré-enregistrée (`9bc89c7`) de 76 trajectoires (4 lois × 19 cas) avec comptabilité explicite des flux (`energy`, `pool`, `uptake`, `c_basal`, `c_act`, `regen`). Conservation interne et externe exacte sur `76/76` essais, extinction du contrôle négatif `starved` sur `4/4`, et parité bit à bit C99 (GCC 16.1.0) / Python 3.12.9 sur `11 211 520` octets. Voir [rapport PASS 02](reports/PASS_02_METABOLISM.md).
