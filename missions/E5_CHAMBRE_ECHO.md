@@ -118,6 +118,8 @@ Sur des graines distinctes, la calibration de l’abstention retient ensuite 430
 
 Sur un nouveau lot, une calibration avec marge de sécurité retient 244 délais exacts sur 512 contre 272 sans marge. Les deux écartent tous les rejeux du lot. La règle avec marge échoue au minimum de récupération fixé avant mesure. [Marge de sécurité sur les rejeux](../docs/reports/E5_MARGE_SECURITE_REJEU.md)
 
+Sur un lot élargi de 256 nouvelles graines, les seuils sans marge restent inchangés. Ils retiennent 1 134 délais exacts sur 2 048 et n’acceptent aucun des 2 304 rejeux. La proportion de graines avec un rejeu accepté est estimée séparément. [Test élargi des seuils sans marge](../docs/reports/E5_SANS_MARGE_LOT_ELARGI.md)
+
 ## Mandat Codex
 
 1. **Préserver le travail local.** Lire `AGENTS.md`, `docs/ARCHITECTURE.md` et la feuille de route. Ne pas modifier le témoin E0, PASS 01 ni le comportement de la ROM actuelle. Reproduire d’abord la référence ci-dessous. Pour ce test de banc, la présence de la console n’est pas nécessaire.
