@@ -1,0 +1,34 @@
+{
+  "rom_sha256": "9dff8602b4c8329b2b1e656d695522dfe70f6208d58cb9201e40206394ec7546",
+  "snapshots_sha256": "1926f9bfeff922d657d7db7b58e5198c279673ca979e9c85961571ab711a4054",
+  "snapshots_bytes": 816,
+  "initial_sp": "E000",
+  "bank_start": "D000",
+  "static_end": "C448",
+  "stack_written_bytes": 95,
+  "paced_ticks": 64,
+  "intervals": 63,
+  "frames_min_max": [
+    6,
+    6
+  ],
+  "interval_t_cycles_min_max": [
+    420260,
+    422428
+  ],
+  "ticks_per_second": 9.95454,
+  "e1b_step_t_cycles": {
+    "min": 66204,
+    "max": 68108,
+    "mean": 66627.5
+  },
+  "e1b_env_apply_t_cycles": {
+    "min": 6732,
+    "max": 7996,
+    "mean": 7976.2
+  },
+  "vblank_during_call": {
+    "e1b_step": 1,
+    "e1b_env_apply": 63
+  }
+}

@@ -7,7 +7,8 @@
   - Pénurie chronique (`regen = 4` et `3`) : `1 024 / 1 024` ticks en domaine strict `V_strict` avec réserve tampon (`min_energy = 90` et `59`) pour les deux lois régulées, contre échec (`V = 77` et `52`, `alive = 0`) pour `unregulated`.
   - Enveloppe de famines : survie et récupération complète en `famine-32` (`min_energy = 19` et `21`, `delta_tail_sum_x = 0`) là où `unregulated` meurt au tick 284 ; coupures globales de 64 et 128 ticks létales pour toutes les lois (survie prolongée de 27 à 42–43 ticks).
   - Chocs aléatoires (`random-shock`, 8 graines `301..308`) : **8/8 vivants** pour `regulated` (`min_energy = 16..68`) et `regulated-inhibit` (`min_energy = 120..128`), contre **0/8** pour `unregulated`. La charge réfractaire E0 joue un rôle mesurable d'amortisseur énergétique des chocs.
-- **Clôture E1 :** la régulation métabolique à gain sous-critique établit un domaine viable actif avec réserve tampon, borné par les famines longues. Prochaine étape : **PASS 03 / E2 (Mycelium)** ou mesure SM83 de la loi `regulated-inhibit`.
+- **Clôture E1 :** la régulation métabolique à gain sous-critique établit un domaine viable actif avec réserve tampon, borné par les famines longues.
+- **Validation cible SM83 d’E1b (`regulated-inhibit`, protocole `f797e10`) :** parité bit à bit sur 816 octets entre GCC 16.1.0, Python 3.12.9 et PyBoy 2.9.0 (CGB vitesse normale, GBDK-2020 4.6.0 / SDCC 4.6.2). Budgets mesurés : 2 256 o ROM banque 0, 936 o WRAM basse (dont 816 o de snapshots), 95 o de pile (double sentinelle `0x55`/`0xAA`), `e1b_step` en `66 204..68 108` T-cycles (16,16 % des 6 trames) et cadence `9,95454` ticks/s. Voir [rapport SM83 E1b](reports/PASS_02B_GBC.md). Prochaine étape : **PASS 03 / E2 (Mycelium)**.
 
 ## 2026-12-11 — PASS 02 / E1 Metabolism (résultat négatif conservé)
 
