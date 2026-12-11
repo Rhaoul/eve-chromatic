@@ -16,9 +16,9 @@ const units = 10000, trainDenominator = testStart * 255 ** 2;
 const sha256 = value => createHash("sha256").update(value).digest("hex");
 const json = value => JSON.stringify(value) + "\n";
 
-function retain(arm, threshold) {
-  return threshold !== null && arm.gain * units >= threshold.gain * trainDenominator &&
-    arm.margin * units >= threshold.margin * trainDenominator;
+function retain(arm, threshold, trainingDenominator = trainDenominator) {
+  return threshold !== null && arm.gain * units >= threshold.gain * trainingDenominator &&
+    arm.margin * units >= threshold.margin * trainingDenominator;
 }
 
 function measure(band, emit, length, threshold, split) {

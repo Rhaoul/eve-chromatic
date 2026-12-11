@@ -13,7 +13,7 @@ const {student, wilson, readThreshold, frozenSha256} = require("./e5_large_froze
 const protocolCommit = "d886a76d0a856a5ce73a0a76d72ff19243d26b86";
 const first = 1153, last = 1216, tCritical = 1.998340542520741;
 const width = 4096, stride = 256, horizon = 8192, tapeLength = width + horizon + stride;
-const trainingDenominator = width * 255 ** 2, testDenominator = stride * 255 ** 2;
+const testDenominator = stride * 255 ** 2;
 const ticks = Array.from({length: 1 + horizon / stride}, (_, i) => width + i * stride);
 const weak = laws.find(law => law.name === "weak");
 const autonomous = laws.find(law => law.name === "autonomous");
@@ -23,18 +23,22 @@ const mean = xs => xs.reduce((sum, item) => sum + item, 0) / xs.length;
 const methods = ["frozen", "window"];
 const sha256 = value => createHash("sha256").update(value).digest("hex");
 
+function measureBlock(band, emit, threshold, model, start, trainingWidth) {
+  const {gain, margin} = decide(model, trainingWidth * 255 ** 2);
+  const blockTape = band.subarray(0, start + stride);
+  const {baseline, selected} = evaluate(blockTape, emit, model, model.selected, catalogue, start);
+  return {lag: catalogue[model.selected], gain, margin,
+    retain: retain({gain, margin}, threshold, trainingWidth * 255 ** 2), baseline, selected};
+}
+
 function arm(band, emit, threshold) {
   const initial = trainOnly(band, emit, catalogue, width);
   const blocks = {frozen: [], window: []};
   for (const start of ticks) {
     const recent = trainWindow(band, emit, catalogue, start - width, start);
     if (start === width) assert.deepEqual(initial, recent);
-    const blockTape = band.subarray(0, start + stride);
     for (const [method, model] of [["frozen", initial], ["window", recent]]) {
-      const {gain, margin} = decide(model, trainingDenominator);
-      const {baseline, selected} = evaluate(blockTape, emit, model, model.selected, catalogue, start);
-      blocks[method].push({lag: catalogue[model.selected], gain, margin,
-        retain: retain({gain, margin}, threshold), baseline, selected});
+      blocks[method].push(measureBlock(band, emit, threshold, model, start, width));
     }
   }
   assert.deepEqual(blocks.frozen[0], blocks.window[0]);
@@ -147,9 +151,13 @@ function run(frozenPath, outputPath) {
   console.log({anyReplay, pass: summary.pass});
 }
 
-if (process.argv.length === 4) {
-  run(process.argv[2], process.argv[3]);
-} else {
-  console.error("Usage: node experiments/e5_sliding_window.js FROZEN.json OUTPUT.json");
-  process.exitCode = 2;
+module.exports = {width, stride, horizon, tapeLength, ticks, bands, measureBlock, checkPrefixes, describeMethod};
+
+if (require.main === module) {
+  if (process.argv.length === 4) {
+    run(process.argv[2], process.argv[3]);
+  } else {
+    console.error("Usage: node experiments/e5_sliding_window.js FROZEN.json OUTPUT.json");
+    process.exitCode = 2;
+  }
 }

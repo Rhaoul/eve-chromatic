@@ -126,6 +126,8 @@ Quand le délai change pendant l’apprentissage, la règle s’abstient presque
 
 Une fenêtre réapprise sur les 4 096 derniers ticks récupère le nouveau délai dans 56 essais sur 64 en passant de 1 à 6 ticks, et dans 50 sur 64 dans l’autre sens. Aucun rejeu n’est retenu dans ce lot et la récupération peut être temporaire. [Fenêtre glissante et récupération](../docs/reports/E5_FENETRE_GLISSANTE.md)
 
+Une comparaison sur de nouvelles graines montre que les fenêtres de 1 024 et 2 048 ticks récupèrent plus vite que celle de 4 096, avec davantage de rechutes et de rejeux retenus. Même la fenêtre de 4 096 accepte un rejeu dans ce lot. [Comparaison des tailles de fenêtre](../docs/reports/E5_TAILLES_FENETRE.md)
+
 ## Mandat Codex
 
 1. **Préserver le travail local.** Lire `AGENTS.md`, `docs/ARCHITECTURE.md` et la feuille de route. Ne pas modifier le témoin E0, PASS 01 ni le comportement de la ROM actuelle. Reproduire d’abord la référence ci-dessous. Pour ce test de banc, la présence de la console n’est pas nécessaire.
