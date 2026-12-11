@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## 2026-12-11 — PASS 01b / Balayage de l'inhibition et clôture E0
+
+- Campagne pré-enregistrée (`3614229`) de 280 trajectoires (7 valeurs `k ∈ {2..8}` pour `⌊k·r / 8⌋` × 40 cas couvrant états initiaux hétérogènes, topologies spatiales et réexcitations à `Δ ∈ {8, 16, 32, 64}`). Parité bit à bit entre C99 (GCC 16.1.0) et recalcul Python indépendant sur `13 771 520` octets, plus concordance exacte avec les 12 ancres PASS 01. Voir [rapport PASS 01b](reports/PASS_01B_INHIBITION.md).
+- La frontière entre verrouillage et extinction se situe entre `k = 3` (33/40 verrouillés, 7/40 retours au repos depuis des états initiaux hétérogènes) et `k = 4` (40/40 retours au repos). Pour `k ∈ {4..8}`, toutes les 200 trajectoires reviennent au repos complet sans aucun cycle ni point fixe intermédiaire, tout en propageant sur les 16 cellules à l'amplitude 128.
+- La réexcitation montre un masquage dépendant de la géométrie à `Δ = 8` et `16`, une phase réfractaire sans propagation à `Δ = 32` (`probe_delta == total_delta`), et une récupération complète à `Δ = 64` pour tout `k ≥ 4`.
+- **Clôture E0 :** cette famille à un paramètre ne produit que verrouillage (`k ≤ 3`) ou milieu excitable transitoire (`k ≥ 4`). Prochaine étape : ouvrir **PASS 02 / E1 (Metabolism)** avec comptabilité explicite des ressources et domaine viable.
+
 ## 2026-12-10 — PASS 01 / Caractérisation E0
 
 - Le pilote a été reproduit à l'identique. Le verrou survient au-delà d'une amplitude de 43 pour une impulsion unique depuis le repos, au même site et dans les conditions fixées.

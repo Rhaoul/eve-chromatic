@@ -4,7 +4,7 @@ CPPFLAGS ?=
 CORE = core/eve.c
 HDR = core/eve.h
 PYTHON ?= python3
-.PHONY: all test sanitize demo runner campaign basins verify-pass01 clean
+.PHONY: all test sanitize demo runner campaign basins verify-pass01 pass01b verify-pass01b clean
 all: build/test_eve build/eve_demo
 build:
 	mkdir -p build
@@ -34,6 +34,13 @@ verify-pass01: campaign basins
 	$(PYTHON) -c 'import gzip, sys; sys.exit(gzip.open("build/pass01/traces.bin.gz", "rb").read() != gzip.open("docs/reports/data/pass01/traces.bin.gz", "rb").read())'
 	cmp build/uniform_basins.csv docs/reports/data/basins/uniform_basins.csv
 	cmp build/impulse_basins.csv docs/reports/data/basins/impulse_basins.csv
+build/eve_pass01b: $(CORE) $(HDR) platforms/native/pass01b_runner.c | build
+	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c99 -Icore $(CORE) platforms/native/pass01b_runner.c -o $@
+pass01b: build/eve_pass01b
+	$(PYTHON) experiments/e0_pass01b.py --runner ./build/eve_pass01b --out build/pass01b
+verify-pass01b: pass01b
+	cmp build/pass01b/summary.csv docs/reports/data/pass01b/summary.csv
+	$(PYTHON) -c 'import gzip, sys; sys.exit(gzip.open("build/pass01b/traces.bin.gz", "rb").read() != gzip.open("docs/reports/data/pass01b/traces.bin.gz", "rb").read())'
 clean:
 	rm -rf build
 
