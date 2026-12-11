@@ -104,6 +104,10 @@ cmp e5-confirmation.json docs/reports/data/e5-delay/confirmation.json
 
 Le banc produit l'archive même si un critère statistique échoue. Le statut 0 indique que les critères et les contrôles sont satisfaits. Le JSON enregistre l'état initial des trois générateurs, les comptes de bits identiques, les interventions, les sommes d'erreur entières par bras et modèle, les moyennes, les écarts-types et les IC. L'ordre des entrées et des scores suit `delays`. Chaque score est une paire de bras réactif puis rejeu, chacun avec les sommes du témoin puis du modèle avec émission. Chaque bande réactive est aussi la bande rejouée. Elle est encodée en Base64 sur 64 octets, huit réponses par octet du bit faible au bit fort. Le SHA-256 de bande porte sur la suite décompressée de 512 octets 0 ou 1. SHA-256 du JSON produit avec Node.js 24.18.0 `50c32f4a6a336d3dead67387b36e99303c70c1cba3515c95b181aa5a50d7e261`. [Banc JavaScript](../experiments/e5_delay_confirmation.js) · [Archive de confirmation](../docs/reports/data/e5-delay/confirmation.json)
 
+## Sélection du délai
+
+Le banc a ensuite sélectionné le délai sur l’apprentissage seul et l’a gelé avant l’évaluation. Sur 64 nouvelles graines, il retrouve le délai réactif dans les 256 essais du catalogue. Les résultats négatifs du rejeu et les limites sont documentés avec les données. [Sélection du délai](../docs/reports/E5_SELECTION_DELAI.md)
+
 ## Mandat Codex
 
 1. **Préserver le travail local.** Lire `AGENTS.md`, `docs/ARCHITECTURE.md` et la feuille de route. Ne pas modifier le témoin E0, PASS 01 ni le comportement de la ROM actuelle. Reproduire d’abord la référence ci-dessous. Pour ce test de banc, la présence de la console n’est pas nécessaire.

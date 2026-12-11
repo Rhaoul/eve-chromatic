@@ -152,13 +152,17 @@ function run() {
     criteria, pass, alignment, matrix, runs};
 }
 
-if (process.argv.length !== 3) {
-  console.error("Usage: node experiments/e5_delay_confirmation.js OUTPUT.json");
-  process.exitCode = 2;
-} else {
-  const result = run();
-  writeFileSync(process.argv[2], JSON.stringify(result) + "\n");
-  const {controls, criteria, pass, alignment, matrix} = result;
-  console.log(JSON.stringify({controls, criteria, pass, alignment, matrix}, null, 2));
-  process.exitCode = pass ? 0 : 1;
+module.exports = {delays, warmup, ticks, train, denominator, stimulus, responseTape, pack, summarize};
+
+if (require.main === module) {
+  if (process.argv.length !== 3) {
+    console.error("Usage: node experiments/e5_delay_confirmation.js OUTPUT.json");
+    process.exitCode = 2;
+  } else {
+    const result = run();
+    writeFileSync(process.argv[2], JSON.stringify(result) + "\n");
+    const {controls, criteria, pass, alignment, matrix} = result;
+    console.log(JSON.stringify({controls, criteria, pass, alignment, matrix}, null, 2));
+    process.exitCode = pass ? 0 : 1;
+  }
 }
