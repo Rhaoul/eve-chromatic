@@ -114,6 +114,8 @@ Le banc compare ensuite trois variantes sur de nouvelles graines. Étendre le ca
 
 En copie faible, prolonger l’apprentissage à 4 096 ticks permet au sélecteur brut de retrouver 511 délais sur 512 sur de nouvelles graines. À seuils fixes, l’abstention écarte encore tous ces choix et ne retient aucun rejeu. [Durée d’apprentissage en copie faible](../docs/reports/E5_DUREE_COPIE_FAIBLE.md)
 
+Sur des graines distinctes, la calibration de l’abstention retient ensuite 430 délais exacts sur 512 en copie faible. Elle accepte aussi un rejeu supplémentaire dans le lot de test et échoue au critère de non-augmentation des faux positifs. [Calibration et test indépendant](../docs/reports/E5_CALIBRATION_ABSTENTION.md)
+
 ## Mandat Codex
 
 1. **Préserver le travail local.** Lire `AGENTS.md`, `docs/ARCHITECTURE.md` et la feuille de route. Ne pas modifier le témoin E0, PASS 01 ni le comportement de la ROM actuelle. Reproduire d’abord la référence ci-dessous. Pour ce test de banc, la présence de la console n’est pas nécessaire.
