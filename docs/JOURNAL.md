@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## 2026-12-11 — PASS 03 / E2 Mycelium (plasticité locale sur substrat E1b)
+
+- Campagne pré-enregistrée (`9f9c51e`) de 117 essais (13 histoires de Phase 1 × 3 conditions `plastic` / `fixed` / `shuffled` × 3 sondes de Phase 2 à poids gelés et état dynamique réinitialisé), avec conservation synaptique `w_L + w_R = 64` (`w_L ∈ [8..56]`) et conservation métabolique E1b exacte sur `117/117` essais. Parité bit à bit C99 (GCC 16.1.0) / Python 3.12.9 sur `1 920 672` octets. Voir [rapport PASS 03](reports/PASS_03_MYCELIUM.md).
+- **Différenciation structurale :** `steady` reste exactement à `32` (`mad = 0`) ; `wave-cw` et `wave-ccw` polarisent l'anneau en miroir (`mean_bias = ±23,94`) ; `source-0` et `source-0-8` forment des motifs biphasiques symétriques autour de chaque source ; `iso-random` (8 graines) reste centré près de zéro (`mean_bias` moyen `+1,81`).
+- **Conséquences fonctionnelles et limites :** asymétrie de propagation exacte en miroir (`±87`) et sélectivité d'onde (`±82`) sur `wave-cw`/`wave-ccw`, et gain de portée symétrique sur `source-0` (`31 542` vs `31 490` en `fixed` et `31 373` en `shuffled`). Limites consignées : sélectivité d'onde modeste (~`0,11 %`), sensibilité de la sonde au site de départ en `iso-random`, et contrôle `shuffled` discriminant surtout sur les structures hétérogènes.
+- **Prochaine étape :** revue d'E2 puis ouverture de **PASS 04 / E3 (Memory)** (ou mesure SM83 du noyau E2 à 64 octets).
+
 ## 2026-12-11 — PASS 02b / E1b Homéostasie métabolique (clôture E1)
 
 - Campagne pré-enregistrée (`8ab02bd`) de 84 trajectoires (4 lois × 21 cas) sur substrat diffusif sous-critique (`diffuse - ⌊x/4⌋`) avec comptabilité exacte des flux. Conservation interne/externe exacte sur `84/84`, contrôles négatifs validés (`starved` 4/4, `no-metabolic-drive` 0/21 vivants), parité bit à bit C99 (GCC 16.1.0) / Python 3.12.9 sur `12 391 680` octets. Voir [rapport PASS 02b](reports/PASS_02B_METABOLISM.md).
