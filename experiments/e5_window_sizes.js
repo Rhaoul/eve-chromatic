@@ -4,12 +4,12 @@ const assert = require("node:assert/strict");
 const {createHash} = require("node:crypto");
 const {writeFileSync} = require("node:fs");
 const {stimulus, pack} = require("./e5_delay_confirmation");
-const {trainOnly, trainWindow} = require("./e5_lag_selection");
+const {trainOnly} = require("./e5_lag_selection");
 const {laws, makeBand} = require("./e5_lag_robustness");
 const {catalogue} = require("./e5_catalogue_abstention");
 const {units} = require("./e5_calibrate_abstention");
 const {student, wilson, readThreshold, frozenSha256} = require("./e5_large_frozen_test");
-const {width, stride, horizon, tapeLength, ticks, bands, measureBlock, checkPrefixes, describeMethod} =
+const {width, stride, horizon, tapeLength, ticks, bands, measureBlock, windowBlocks, checkPrefixes, describeMethod} =
   require("./e5_sliding_window");
 
 const protocolCommit = "464045fc7c9ce96dee92bc82ccbb139894ab69f1";
@@ -26,10 +26,7 @@ function arm(band, emit, threshold) {
   const initial = trainOnly(band, emit, catalogue, width);
   const blocks = {frozen: ticks.map(start => measureBlock(band, emit, threshold, initial, start, width))};
   for (const n of windows) {
-    blocks["window" + n] = ticks.map(start => {
-      const recent = trainWindow(band, emit, catalogue, start - n, start);
-      return measureBlock(band, emit, threshold, recent, start, n);
-    });
+    blocks["window" + n] = windowBlocks(band, emit, threshold, n);
   }
   assert.deepEqual(blocks.frozen[0], blocks[reference][0]);
   return blocks;
@@ -120,9 +117,13 @@ function run(frozenPath, outputPath) {
   console.log({anyReplay});
 }
 
-if (process.argv.length === 4) {
-  run(process.argv[2], process.argv[3]);
-} else {
-  console.error("Usage: node experiments/e5_window_sizes.js FROZEN.json OUTPUT.json");
-  process.exitCode = 2;
+module.exports = {stability};
+
+if (require.main === module) {
+  if (process.argv.length === 4) {
+    run(process.argv[2], process.argv[3]);
+  } else {
+    console.error("Usage: node experiments/e5_window_sizes.js FROZEN.json OUTPUT.json");
+    process.exitCode = 2;
+  }
 }

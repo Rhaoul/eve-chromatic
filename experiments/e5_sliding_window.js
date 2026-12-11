@@ -23,12 +23,22 @@ const mean = xs => xs.reduce((sum, item) => sum + item, 0) / xs.length;
 const methods = ["frozen", "window"];
 const sha256 = value => createHash("sha256").update(value).digest("hex");
 
-function measureBlock(band, emit, threshold, model, start, trainingWidth) {
+function blockChoice(model, threshold, trainingWidth) {
   const {gain, margin} = decide(model, trainingWidth * 255 ** 2);
+  return {lag: catalogue[model.selected], gain, margin,
+    retain: retain({gain, margin}, threshold, trainingWidth * 255 ** 2)};
+}
+
+function measureBlock(band, emit, threshold, model, start, trainingWidth) {
+  const choice = blockChoice(model, threshold, trainingWidth);
   const blockTape = band.subarray(0, start + stride);
   const {baseline, selected} = evaluate(blockTape, emit, model, model.selected, catalogue, start);
-  return {lag: catalogue[model.selected], gain, margin,
-    retain: retain({gain, margin}, threshold, trainingWidth * 255 ** 2), baseline, selected};
+  return {...choice, baseline, selected};
+}
+
+function windowBlocks(band, emit, threshold, size) {
+  return ticks.map(start => measureBlock(band, emit, threshold,
+    trainWindow(band, emit, catalogue, start - size, start), start, size));
 }
 
 function arm(band, emit, threshold) {
@@ -151,7 +161,8 @@ function run(frozenPath, outputPath) {
   console.log({anyReplay, pass: summary.pass});
 }
 
-module.exports = {width, stride, horizon, tapeLength, ticks, bands, measureBlock, checkPrefixes, describeMethod};
+module.exports = {width, stride, horizon, tapeLength, ticks, bands, blockChoice, measureBlock,
+  windowBlocks, checkPrefixes, describeMethod};
 
 if (require.main === module) {
   if (process.argv.length === 4) {

@@ -10,3 +10,4 @@ weak_law_transfer.json text eol=lf
 changing_delay.json text eol=lf
 sliding_window.json text eol=lf
 window_sizes.json text eol=lf
+three_choices.json text eol=lf
