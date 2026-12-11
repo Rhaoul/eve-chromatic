@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## 2026-12-11 — PASS 02 / E1 Metabolism (résultat négatif conservé)
+
+- Campagne pré-enregistrée (`9bc89c7`) de 76 trajectoires (4 lois × 19 cas) avec comptabilité explicite des flux (`energy`, `pool`, `uptake`, `c_basal`, `c_act`, `regen`). Conservation interne et externe exacte sur `76/76` essais, extinction du contrôle négatif `starved` sur `4/4`, et parité bit à bit C99 (GCC 16.1.0) / Python 3.12.9 sur `11 211 520` octets. Voir [rapport PASS 02](reports/PASS_02_METABOLISM.md).
+- **Résultat négatif :** aucune des quatre lois ne maintient le domaine viable `V` jusqu'au tick 1 024 (`alive_at_end = 0/76`). Dans `regulated` et `unregulated`, le gain sur-critique `1.5x` hérité d'E0 combiné au drive métabolique additif déclenche un emballement vers `x = 255` qui vide la réserve `e` avant le tick 20, puis la charge réfractaire `r = 255` écrase `x` à `0` (extinction irréversible avant même les famines/chocs du tick 257).
+- Dans `no-inhibit`, le plafond énergétique seul stabilise l'activité en flux tendu (`x = 47, 79, 111` selon `regen = 4, 6, 8`), mais à réserve nulle (`e = 0`, hors de `V`), entraînant la mort en 2 ticks dès le début d'une famine.
+- **Prochaine question (PASS 02b / E1b) :** un substrat à gain spatial neutre (`≤ 1`) muni d'une rétroaction métabolique régulatrice peut-il éviter l'emballement initial, conserver une réserve tampon `e > 0` et survivre aux famines/chocs mieux qu'un contrôle sans régulation ?
+
 ## 2026-12-11 — PASS 01b / Balayage de l'inhibition et clôture E0
 
 - Campagne pré-enregistrée (`3614229`) de 280 trajectoires (7 valeurs `k ∈ {2..8}` pour `⌊k·r / 8⌋` × 40 cas couvrant états initiaux hétérogènes, topologies spatiales et réexcitations à `Δ ∈ {8, 16, 32, 64}`). Parité bit à bit entre C99 (GCC 16.1.0) et recalcul Python indépendant sur `13 771 520` octets, plus concordance exacte avec les 12 ancres PASS 01. Voir [rapport PASS 01b](reports/PASS_01B_INHIBITION.md).
