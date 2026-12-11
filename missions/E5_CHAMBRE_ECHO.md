@@ -1,6 +1,6 @@
 # E5 · La Chambre d’écho
 
-**Statut :** protocole proposé et pilote synthétique reproduit en JavaScript. Aucun code E5 n’a été compilé pour le SM83, exécuté en émulateur ou testé sur la Chromatic. Le [diagnostic GBC de PASS 01](../docs/reports/PASS_01_GBC.md) a déjà validé la parité du témoin E0 en émulateur ; il ne valide pas E5.
+**Statut :** pilote et confirmation des délais exécutés dans le banc synthétique JavaScript. L'épreuve principale à trois ticks satisfait les critères fixés. La validation SM83 en émulateur couvre le [témoin E0 de PASS 01](../docs/reports/PASS_01_GBC.md). L'expérience E5 reste dans le banc.
 
 **Place dans le projet :** la Chambre d’écho précise le [contrôle de rejeu d’E5](../docs/EXPERIMENTS.md). Elle ne remplace ni E0 ni E1–E4. Pour tester l’instrument dès maintenant, exécuter la référence autonome ci-dessous. Attendre la revue des prérequis E3/E4 avant toute intégration au noyau ou à la ROM.
 
@@ -51,13 +51,58 @@ Le contraste apparié moyen vaut +0,002499 avec l'émission courante et +0,06747
 
 ## Confirmation des délais sur de nouvelles graines
 
-Plan fixé par cette révision, avant le premier calcul sur ces graines. La campagne se déroule dans le banc natif ou JavaScript. Les résultats restent à mesurer.
+Plan fixé dans `94db547`, avant le premier calcul sur ces graines. La campagne se déroule dans le banc natif ou JavaScript.
 
 1. **Matrice.** Utiliser les 64 graines inédites 65 à 128, sans remplacement. Pour chaque graine, générer les mêmes deux suites d'émissions et le même flux de tirages de source pour tous les délais réels `d ∈ {0, 1, 3, 7}`. Préremplir les sept ticks `−7…−1` en avançant les trois générateurs exactement une fois par tick, puis fixer `y_−1 = 0`. Sur les ticks `0…511`, la source répond par `x_(t−d)` si le tirage est inférieur à 128, par `y_(t−1)` de 128 à 223, puis par la parité du tirage. Le bras rejeu reçoit exactement cette bande et utilise sa propre suite d'émissions. Entre délais réels, la bande peut changer. Dans chaque paire, vérifier l'identité de la bande symbole par symbole et archiver son SHA-256, calculé sur un octet 0 ou 1 par réponse.
 2. **Prédiction gelée.** Pour chaque paire et pour chacun des décalages candidats `ℓ ∈ {0, 1, 3, 7}`, repartir de tables à 128. Le témoin reçoit `y_(t−1)`. Le modèle reçoit aussi l'émission propre `x_(t−ℓ)` ou `x′_(t−ℓ)`. Apprendre aux ticks 0 à 255, puis évaluer aux ticks 256 à 511 avec les paramètres gelés et l'historique continu. Les étiquettes de délai réel et de bras restent dans le banc. La matrice des décalages est fixée avant le test. Un éventuel choix automatique de décalage ferait l'objet d'un essai distinct, avec sélection sur apprentissage seulement et choix gelé avant l'évaluation.
 3. **Contrôles.** Vérifier les états initiaux, le gel des six paramètres sur l'évaluation et l'égalité exacte des sommes d'erreur du témoin dans les deux bras. Vérifier que les suites d'émissions sont distinctes et publier leur proportion de bits identiques pour les décalages testés, sans sélectionner de graines sur ce résultat. Consigner les états initiaux des trois générateurs et signaler un éventuel état nul. Séparément de la prédiction, intervenir sur le bit lu par la source, à passé et tirage fixés. Pour un délai `d`, cette intervention doit changer la réponse lorsque le tirage est inférieur à 128. En rejeu, la bande est fixe et la même intervention laisse la réponse identique.
 4. **Décision.** Par graine, noter `G_R(d,ℓ)` et `G_J(d,ℓ)` les gains Brier des bras réactif et rejeu, puis `C(d,ℓ) = G_R(d,ℓ) − G_J(d,ℓ)`. Pour l'épreuve principale à trois ticks, reprendre les seuils de travail proposés après le pilote sur `(d,ℓ) = (3,3)`. Exiger une moyenne de `G_R` ≥ 0,03, une valeur absolue de la moyenne signée de `G_J` ≤ 0,01 et une borne basse de l'IC à 95 % de `C(3,3)` > 0. Exiger aussi une borne basse > 0 pour `C(3,3) − C(3,0)` afin de vérifier que le bon alignement améliore le contraste. Pour les deux IC, calculer un intervalle bilatéral de Student sur les 64 différences par graine (63 degrés de liberté). Toutes les conditions sont requises. Le seuil sur la moyenne du rejeu sert de garde-fou et ne constitue pas un test d'équivalence. Pour le reste de la matrice, publier moyennes, dispersions et IC à titre descriptif.
 5. **Archives.** Publier le commit, la version de l'interpréteur ou du compilateur, les commandes, les graines, les bandes et empreintes, les sommes d'erreur entières par bras et modèle, et les résultats des contrôles. Publier les essais hors diagonale même si certains décalages incorrects donnent un gain. L'historique de la réponse peut transporter des indices décalés. Consigner tout échec sans changer la règle de décision sur ces graines.
+
+## Résultats de confirmation
+
+Campagne exécutée le 11 décembre 2026 avec Node.js 24.18.0. Les 64 graines 65 à 128 ont toutes été utilisées dans la matrice fixée, soit 256 bandes et 1 024 comparaisons appariées. Un recalcul indépendant en Python a reproduit chaque bande, chaque empreinte, les quatre sommes d'erreur de chaque comparaison et les synthèses des 16 cases.
+
+| Critère fixé pour trois ticks | Mesure | Verdict |
+|---|---:|---|
+| Gain réactif moyen ≥ 0,03 | 0,071572 | Satisfait |
+| Valeur absolue du gain signé moyen en rejeu ≤ 0,01 | 0,003349 | Satisfait |
+| Borne basse de l'IC à 95 % de `C(3,3)` > 0 | 0,064252 | Satisfait |
+| Borne basse de l'IC à 95 % de `C(3,3) − C(3,0)` > 0 | 0,066811 | Satisfait |
+
+Le gain d'alignement `C(3,3) − C(3,0)` vaut **0,071053** en moyenne, IC à 95 % [0,066811 ; 0,075296]. Les intervalles sont calculés sur les différences appariées par graine. Les gains sont positifs quand le modèle avec émission réduit l'erreur.
+
+| Délai réel | Décalage testé | Gain réactif | Gain rejeu | Contraste | IC à 95 % du contraste |
+|---:|---:|---:|---:|---:|---:|
+| 0 | **0** | 0,070354 | 0,001749 | 0,068605 | [0,063887 ; 0,073323] |
+| 0 | 1 | 0,002162 | 0,003410 | −0,001248 | [−0,004454 ; 0,001958] |
+| 0 | 3 | 0,002016 | 0,001549 | 0,000467 | [−0,002455 ; 0,003389] |
+| 0 | 7 | 0,003459 | 0,002810 | 0,000649 | [−0,002033 ; 0,003332] |
+| 1 | 0 | −0,002706 | 0,000161 | −0,002867 | [−0,006312 ; 0,000578] |
+| 1 | **1** | 0,066167 | −0,001800 | 0,067967 | [0,064178 ; 0,071755] |
+| 1 | 3 | −0,002452 | −0,001274 | −0,001178 | [−0,004711 ; 0,002355] |
+| 1 | 7 | −0,000978 | −0,002825 | 0,001847 | [−0,001687 ; 0,005381] |
+| 3 | 0 | 0,002201 | 0,005031 | −0,002831 | [−0,005261 ; −0,000400] |
+| 3 | 1 | 0,002124 | 0,002632 | −0,000508 | [−0,004365 ; 0,003349] |
+| 3 | **3** | 0,071572 | 0,003349 | 0,068223 | [0,064252 ; 0,072194] |
+| 3 | 7 | 0,005323 | 0,002497 | 0,002826 | [−0,000088 ; 0,005741] |
+| 7 | 0 | −0,000990 | −0,003339 | 0,002349 | [−0,001371 ; 0,006069] |
+| 7 | 1 | 0,000355 | −0,001594 | 0,001949 | [−0,000823 ; 0,004721] |
+| 7 | 3 | −0,000643 | −0,000088 | −0,000555 | [−0,003562 ; 0,002452] |
+| 7 | **7** | 0,066645 | −0,000650 | 0,067295 | [0,063359 ; 0,071230] |
+
+**Contrôles.** Aucun état initial nul des générateurs, aucune suite d'émissions identique, aucune divergence de bande ou de somme d'erreur du témoin et aucune modification des paramètres aux 524 288 pas d'évaluation contrôlés. Les suites d'émissions concordent sur 16 325, 16 326, 16 332 et 16 332 bits sur 32 768 aux décalages 0, 1, 3 et 7. Cette mesure décrit la concordance empirique. Pour chaque délai réel, à passé et tirage fixés, forcer le bit change 16 350 réponses réactives sur 32 768, exactement les cas où le tirage est inférieur à 128. Le rejeu reste identique dans tous les cas.
+
+**Résultats négatifs et portée.** Avec la source à trois ticks, le modèle à émission courante gagne moins en réactif qu'en rejeu. Ce résultat négatif est descriptif. Les douze contrastes hors diagonale sont compris entre −0,002867 et +0,002826. Pour chaque délai réel, le contraste moyen le plus élevé est obtenu avec le décalage correspondant. Cette comparaison décrit un prédicteur dont chaque décalage était fourni à l'avance. La sélection autonome d'un délai et la robustesse à d'autres lois de réponse demandent des essais séparés.
+
+**Reproduction.** Depuis la racine du dépôt, exécuter le banc, puis comparer le résultat à l'archive.
+
+```sh
+node experiments/e5_delay_confirmation.js e5-confirmation.json
+cmp e5-confirmation.json docs/reports/data/e5-delay/confirmation.json
+```
+
+Le banc produit l'archive même si un critère statistique échoue. Le statut 0 indique que les critères et les contrôles sont satisfaits. Le JSON enregistre l'état initial des trois générateurs, les comptes de bits identiques, les interventions, les sommes d'erreur entières par bras et modèle, les moyennes, les écarts-types et les IC. L'ordre des entrées et des scores suit `delays`. Chaque score est une paire de bras réactif puis rejeu, chacun avec les sommes du témoin puis du modèle avec émission. Chaque bande réactive est aussi la bande rejouée. Elle est encodée en Base64 sur 64 octets, huit réponses par octet du bit faible au bit fort. Le SHA-256 de bande porte sur la suite décompressée de 512 octets 0 ou 1. SHA-256 du JSON produit avec Node.js 24.18.0 `50c32f4a6a336d3dead67387b36e99303c70c1cba3515c95b181aa5a50d7e261`. [Banc JavaScript](../experiments/e5_delay_confirmation.js) · [Archive de confirmation](../docs/reports/data/e5-delay/confirmation.json)
 
 ## Mandat Codex
 
