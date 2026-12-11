@@ -8,3 +8,4 @@ safety_*.json text eol=lf
 large_frozen_test.json text eol=lf
 weak_law_transfer.json text eol=lf
 changing_delay.json text eol=lf
+sliding_window.json text eol=lf

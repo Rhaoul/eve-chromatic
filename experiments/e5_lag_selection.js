@@ -11,19 +11,18 @@ const squaredError = (prediction, target) => (prediction - target) ** 2;
 const update = (prediction, target) => (7 * prediction + target + 4) >> 3;
 const key = (previous, bit) => 2 * previous + bit;
 
-function fit(responses, emissions, candidates) {
+function fit(responses, emissions, candidates, previous = 0) {
   assert.equal(emissions.length, warmup + responses.length);
   const baseline = [128, 128];
   const tables = candidates.map(() => [128, 128, 128, 128]);
   const errors = candidates.map(() => 0);
   let baselineError = 0;
-  let previous = 0;
   for (let t = 0; t < responses.length; ++t) {
     const target = 255 * responses[t];
     baselineError += squaredError(baseline[previous], target);
     baseline[previous] = update(baseline[previous], target);
-    for (const [i, lag] of candidates.entries()) {
-      const cell = key(previous, emissions[warmup + t - lag]);
+    for (let i = 0; i < candidates.length; ++i) {
+      const cell = key(previous, emissions[warmup + t - candidates[i]]);
       errors[i] += squaredError(tables[i][cell], target);
       tables[i][cell] = update(tables[i][cell], target);
     }
@@ -39,6 +38,12 @@ function fit(responses, emissions, candidates) {
 function trainOnly(tape, emit, candidates = delays, length = train) {
   assert(length <= tape.length && warmup + length <= emit.length);
   return fit(tape.slice(0, length), emit.slice(0, warmup + length), candidates);
+}
+
+function trainWindow(tape, emit, candidates, start, end) {
+  assert(start >= 0 && start < end && end <= tape.length && warmup + end <= emit.length);
+  return fit(tape.subarray(start, end), emit.subarray(start, warmup + end), candidates,
+    start === 0 ? 0 : tape[start - 1]);
 }
 
 function evaluate(tape, emit, model, provided, candidates = delays, start = train) {
@@ -129,7 +134,7 @@ function run() {
     criteria, pass: Object.values(criteria).every(Boolean), summary, runs};
 }
 
-module.exports = {trainOnly, evaluate, archiveFit};
+module.exports = {trainOnly, trainWindow, evaluate, archiveFit};
 
 if (require.main === module) {
   if (process.argv.length !== 3) {

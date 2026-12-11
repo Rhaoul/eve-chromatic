@@ -124,6 +124,8 @@ Sur 128 autres graines, les mêmes seuils retiennent 541 délais exacts en inver
 
 Quand le délai change pendant l’apprentissage, la règle s’abstient presque toujours. Après le gel, elle conserve le délai initial même quand il devient erroné et dégrade la prédiction. Aucun rejeu n’est retenu dans ce lot. [Changement de délai en cours d’essai](../docs/reports/E5_DELAI_VARIABLE.md)
 
+Une fenêtre réapprise sur les 4 096 derniers ticks récupère le nouveau délai dans 56 essais sur 64 en passant de 1 à 6 ticks, et dans 50 sur 64 dans l’autre sens. Aucun rejeu n’est retenu dans ce lot et la récupération peut être temporaire. [Fenêtre glissante et récupération](../docs/reports/E5_FENETRE_GLISSANTE.md)
+
 ## Mandat Codex
 
 1. **Préserver le travail local.** Lire `AGENTS.md`, `docs/ARCHITECTURE.md` et la feuille de route. Ne pas modifier le témoin E0, PASS 01 ni le comportement de la ROM actuelle. Reproduire d’abord la référence ci-dessous. Pour ce test de banc, la présence de la console n’est pas nécessaire.
