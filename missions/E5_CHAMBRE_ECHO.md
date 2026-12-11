@@ -108,6 +108,8 @@ Le banc produit l'archive même si un critère statistique échoue. Le statut 0 
 
 Le banc a ensuite sélectionné le délai sur l’apprentissage seul et l’a gelé avant l’évaluation. Sur 64 nouvelles graines, il retrouve le délai réactif dans les 256 essais du catalogue. Les résultats négatifs du rejeu et les limites sont documentés avec les données. [Sélection du délai](../docs/reports/E5_SELECTION_DELAI.md)
 
+Une campagne séparée teste des lois d’inversion, de XOR et de copie faible, ainsi que trois délais hors catalogue. Elle documente la perte du gain prédictif hors catalogue et les erreurs de sélection avec la copie faible. [Robustesse du sélecteur](../docs/reports/E5_ROBUSTESSE_DELAI.md)
+
 ## Mandat Codex
 
 1. **Préserver le travail local.** Lire `AGENTS.md`, `docs/ARCHITECTURE.md` et la feuille de route. Ne pas modifier le témoin E0, PASS 01 ni le comportement de la ROM actuelle. Reproduire d’abord la référence ci-dessous. Pour ce test de banc, la présence de la console n’est pas nécessaire.

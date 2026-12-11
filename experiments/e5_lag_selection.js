@@ -11,19 +11,19 @@ const squaredError = (prediction, target) => (prediction - target) ** 2;
 const update = (prediction, target) => (7 * prediction + target + 4) >> 3;
 const key = (previous, bit) => 2 * previous + bit;
 
-function fit(responses, emissions) {
+function fit(responses, emissions, candidates) {
   assert.equal(responses.length, train);
   assert.equal(emissions.length, warmup + train);
   const baseline = [128, 128];
-  const tables = delays.map(() => [128, 128, 128, 128]);
-  const errors = delays.map(() => 0);
+  const tables = candidates.map(() => [128, 128, 128, 128]);
+  const errors = candidates.map(() => 0);
   let baselineError = 0;
   let previous = 0;
   for (let t = 0; t < train; ++t) {
     const target = 255 * responses[t];
     baselineError += squaredError(baseline[previous], target);
     baseline[previous] = update(baseline[previous], target);
-    for (const [i, lag] of delays.entries()) {
+    for (const [i, lag] of candidates.entries()) {
       const cell = key(previous, emissions[warmup + t - lag]);
       errors[i] += squaredError(tables[i][cell], target);
       tables[i][cell] = update(tables[i][cell], target);
@@ -37,17 +37,17 @@ function fit(responses, emissions) {
     tables: Object.freeze(tables.map(table => Object.freeze(table)))});
 }
 
-function trainOnly(tape, emit) {
-  return fit(tape.slice(0, train), emit.slice(0, warmup + train));
+function trainOnly(tape, emit, candidates = delays) {
+  return fit(tape.slice(0, train), emit.slice(0, warmup + train), candidates);
 }
 
-function evaluate(tape, emit, model, provided) {
+function evaluate(tape, emit, model, provided, candidates = delays) {
   const {selected, baseline, tables} = model;
   const sums = {baseline: 0, selected: 0, provided: 0};
   for (let t = train; t < ticks; ++t) {
     const previous = tape[t - 1];
     const target = 255 * tape[t];
-    const prediction = index => tables[index][key(previous, emit[t + warmup - delays[index]])];
+    const prediction = index => tables[index][key(previous, emit[t + warmup - candidates[index]])];
     sums.baseline += squaredError(baseline[previous], target);
     sums.selected += squaredError(prediction(selected), target);
     sums.provided += squaredError(prediction(provided), target);
@@ -56,8 +56,8 @@ function evaluate(tape, emit, model, provided) {
   return sums;
 }
 
-function archiveFit(model) {
-  return {lag: delays[model.selected], tied: model.tied,
+function archiveFit(model, candidates = delays) {
+  return {lag: candidates[model.selected], tied: model.tied,
     baselineError: model.baselineError, errors: model.errors,
     baseline: model.baseline, tables: model.tables};
 }
@@ -128,13 +128,17 @@ function run() {
     criteria, pass: Object.values(criteria).every(Boolean), summary, runs};
 }
 
-if (process.argv.length !== 3) {
-  console.error("Usage: node experiments/e5_lag_selection.js OUTPUT.json");
-  process.exitCode = 2;
-} else {
-  const result = run();
-  writeFileSync(process.argv[2], JSON.stringify(result) + "\n");
-  const {controls, criteria, pass, summary} = result;
-  console.log(JSON.stringify({controls, criteria, pass, summary}, null, 2));
-  process.exitCode = pass ? 0 : 1;
+module.exports = {trainOnly, evaluate, archiveFit};
+
+if (require.main === module) {
+  if (process.argv.length !== 3) {
+    console.error("Usage: node experiments/e5_lag_selection.js OUTPUT.json");
+    process.exitCode = 2;
+  } else {
+    const result = run();
+    writeFileSync(process.argv[2], JSON.stringify(result) + "\n");
+    const {controls, criteria, pass, summary} = result;
+    console.log(JSON.stringify({controls, criteria, pass, summary}, null, 2));
+    process.exitCode = pass ? 0 : 1;
+  }
 }
