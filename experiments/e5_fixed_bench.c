@@ -12,6 +12,7 @@
 #define TICKS 4352u
 #define LAGS 8u
 #define STATE_BYTES 70u
+#define SLICE_TICKS 16u
 
 static uint8_t base[2], tables[LAGS][4], previous, lag, retained;
 static uint32_t errors[1u + LAGS];
@@ -91,26 +92,70 @@ static void encode(uint8_t *out) {
     }
 }
 
+#ifdef E5_SLICED
+static uint16_t progress;
+
+void e5_slice(void) {
+    uint8_t i;
+    if (progress == 0u) clear_model();
+    for (i = 0u; i < SLICE_TICKS; ++i) {
+        learn(progress);
+        ++progress;
+    }
+    if (progress == TRAIN_TICKS) choose();
+}
+#endif
+
 #ifdef E5_GBC
 uint8_t e5_probe[STATE_BYTES + 2u];
 volatile uint8_t e5_ready;
 
+#ifdef E5_SLICED
+volatile uint8_t e5_frames;
+
+static void on_vblank(void) {
+    ++e5_frames;
+}
+
+#else
 void e5_decision(void) {
     uint16_t t;
     clear_model();
     for (t = 0; t < TRAIN_TICKS; ++t) learn(t);
     choose();
 }
+#endif
 
 void main(void) {
+#ifdef E5_SLICED
+    uint8_t mark;
+#endif
     cpu_slow();
     disable_interrupts();
+#ifdef E5_SLICED
+    add_VBL(on_vblank);
+    set_interrupts(VBL_IFLAG);
+    enable_interrupts();
+    vsync();
+    mark = e5_frames;
+    while (progress < TRAIN_TICKS) {
+        e5_slice();
+        if (progress == TRAIN_TICKS) break;
+        while ((uint8_t)(e5_frames - mark) < 6u) vsync();
+        mark = (uint8_t)(mark + 6u);
+    }
+#else
     e5_decision();
+#endif
     encode(e5_probe);
     e5_probe[STATE_BYTES] = lag;
     e5_probe[STATE_BYTES + 1u] = retained;
     e5_ready = 1u;
+#ifdef E5_SLICED
+    for (;;) vsync();
+#else
     for (;;) {}
+#endif
 }
 #else
 int main(int argc, char **argv) {
@@ -119,6 +164,13 @@ int main(int argc, char **argv) {
     uint32_t brier_base = 0u, brier_lag = 0u;
     FILE *output;
     if (argc != 2 || (output = fopen(argv[1], "wb")) == NULL) return 1;
+#ifdef E5_SLICED
+    while (progress < TRAIN_TICKS) {
+        e5_slice();
+        encode(state);
+        if (fwrite(state, 1, STATE_BYTES, output) != STATE_BYTES) return 1;
+    }
+#else
     clear_model();
     for (t = 0; t < TRAIN_TICKS; ++t) {
         learn(t);
@@ -126,6 +178,7 @@ int main(int argc, char **argv) {
         if (fwrite(state, 1, STATE_BYTES, output) != STATE_BYTES) return 1;
     }
     choose();
+#endif
     if (fputc(lag, output) == EOF || fputc(retained, output) == EOF) return 1;
     for (t = TRAIN_TICKS; t < TICKS; ++t) {
         uint8_t y = bit(responses, t) ? 255u : 0u;

@@ -134,6 +134,8 @@ Une confirmation par trois choix concordants à 2 048 ticks réduit les faux pos
 
 À 3 072 ticks, le banc récupère plus vite qu’à 4 096, avec davantage de rechutes et trois rejeux retenus. L’essai fixe C99 reproduit le JavaScript tick par tick. Le réapprentissage à 4 096 coûte environ 20,24 secondes CPU dans le binaire SM83 de banc isolé. [Fenêtre de 3 072 ticks et coût d’une décision](../docs/reports/E5_FENETRE_3072.md)
 
+Le banc C99 répartit ensuite le même réapprentissage sur 256 tranches. Les 256 états concordent avec le JS en émulation. La pire tranche prend 343 824 T-cycles et le résultat est publié après 25,71 secondes à raison d’une tranche toutes les six trames. [Décision fractionnée](../docs/reports/E5_DECISION_FRACTIONNEE.md)
+
 ## Mandat Codex
 
 1. **Préserver le travail local.** Lire `AGENTS.md`, `docs/ARCHITECTURE.md` et la feuille de route. Ne pas modifier le témoin E0, PASS 01 ni le comportement de la ROM actuelle. Reproduire d’abord la référence ci-dessous. Pour ce test de banc, la présence de la console n’est pas nécessaire.

@@ -62,4 +62,10 @@ for (let t = length; t < length + evaluation; ++t) {
 }
 assert.equal(offset, reference.length);
 writeFileSync(join(out, "js.bin"), reference);
+const sliced = [];
+for (let t = 16; t <= length; t += 16) {
+  sliced.push(reference.subarray((t - 1) * 70, t * 70));
+}
+sliced.push(reference.subarray(length * 70));
+writeFileSync(join(out, "js-sliced.bin"), Buffer.concat(sliced));
 console.log({seed, delay, lag, kept, testSums});
