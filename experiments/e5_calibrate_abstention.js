@@ -21,7 +21,7 @@ function retain(arm, threshold) {
     arm.margin * units >= threshold.margin * trainDenominator;
 }
 
-function measure(band, emit, length, threshold) {
+function measure(band, emit, length, threshold, split) {
   const fitted = trainOnly(band, emit, catalogue, testStart);
   const training = archiveFit(fitted, catalogue);
   const {gain, margin} = decide(fitted, trainDenominator);
@@ -37,6 +37,14 @@ function measure(band, emit, length, threshold) {
     const sums = evaluate(band, emit, fitted, fitted.selected, catalogue, testStart);
     Object.assign(arm, {baseline: sums.baseline, selected: sums.selected,
       fixedRetained: retain(arm, fixed), calibratedRetained: retain(arm, threshold)});
+    if (split !== undefined) {
+      assert(split > testStart && split < band.length);
+      const before = evaluate(band.subarray(0, split), emit, fitted, fitted.selected, catalogue, testStart);
+      const after = evaluate(band, emit, fitted, fitted.selected, catalogue, split);
+      assert.equal(before.baseline + after.baseline, sums.baseline);
+      assert.equal(before.selected + after.selected, sums.selected);
+      arm.halves = [before, after].map(({baseline, selected}) => ({baseline, selected}));
+    }
   }
   return arm;
 }
@@ -47,15 +55,18 @@ function collect(first, last, length, threshold, bandConditions = conditions) {
     const {initial, own, other, rolls} = stimulus(seed, length);
     assert(!initial.includes(0));
     assert(own.some((bit, i) => bit !== other[i]));
-    const entries = bandConditions.map(({law, delay}) => {
-      const {band, interventions} = makeBand(law, delay, own, rolls);
+    const entries = bandConditions.map(({law, delay, delayAt, split}) => {
+      const {band, interventions} = makeBand(law, delayAt ?? delay, own, rolls);
       const replay = band.slice();
       const replayAt = (t, _bit) => replay[t];
       assert(band.every((y, t) => y === replayAt(t, 0) && y === replayAt(t, 1)));
-      const arms = [measure(band, own, length, threshold), measure(replay, other, length, threshold)];
+      const arms = [measure(band, own, length, threshold, split), measure(replay, other, length, threshold, split)];
       assert.deepEqual(band, replay);
       assert.equal(arms[0].training.baselineError, arms[1].training.baselineError);
       if (length === tapeLength) assert.equal(arms[0].baseline, arms[1].baseline);
+      if (split !== undefined) {
+        assert.deepEqual(arms[0].halves.map(x => x.baseline), arms[1].halves.map(x => x.baseline));
+      }
       return {delay, tape: pack(band), sha256: sha256(band), interventions, arms};
     });
     runs.push({seed, initial, entries});

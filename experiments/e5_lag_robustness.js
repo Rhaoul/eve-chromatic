@@ -26,9 +26,11 @@ function response(law, bit, previous, roll) {
 
 function makeBand(law, delay, own, rolls) {
   let previous = 0, interventions = 0;
+  const delayAt = typeof delay === "function" ? delay : () => delay;
   const band = Uint8Array.from({length: rolls.length - warmup}, (_, t) => {
     const roll = rolls[t + warmup];
-    const bit = delay === null ? 0 : own[t + warmup - delay];
+    const activeDelay = delayAt(t);
+    const bit = activeDelay === null ? 0 : own[t + warmup - activeDelay];
     const changes = response(law, 0, previous, roll) !== response(law, 1, previous, roll);
     assert.equal(changes, roll < law.gate);
     interventions += Number(changes);

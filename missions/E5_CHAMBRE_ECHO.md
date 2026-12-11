@@ -122,6 +122,8 @@ Sur un lot élargi de 256 nouvelles graines, les seuils sans marge restent incha
 
 Sur 128 autres graines, les mêmes seuils retiennent 541 délais exacts en inversion faible et 567 en XOR faible sur 1 024 essais par loi. Aucun rejeu n’est retenu, et l’abstention écarte aussi une part importante des délais exacts. [Transfert à l’inversion et au XOR faibles](../docs/reports/E5_INVERSION_XOR_FAIBLES.md)
 
+Quand le délai change pendant l’apprentissage, la règle s’abstient presque toujours. Après le gel, elle conserve le délai initial même quand il devient erroné et dégrade la prédiction. Aucun rejeu n’est retenu dans ce lot. [Changement de délai en cours d’essai](../docs/reports/E5_DELAI_VARIABLE.md)
+
 ## Mandat Codex
 
 1. **Préserver le travail local.** Lire `AGENTS.md`, `docs/ARCHITECTURE.md` et la feuille de route. Ne pas modifier le témoin E0, PASS 01 ni le comportement de la ROM actuelle. Reproduire d’abord la référence ci-dessous. Pour ce test de banc, la présence de la console n’est pas nécessaire.
