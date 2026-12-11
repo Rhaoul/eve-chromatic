@@ -77,6 +77,11 @@ function counts(runs, threshold) {
   return totals;
 }
 
+function rankThresholds(a, b) {
+  return b.correct - a.correct || a.wrong - b.wrong ||
+    b.threshold.margin - a.threshold.margin || b.threshold.gain - a.threshold.gain;
+}
+
 function calibrate(outputPath, frozenPath) {
   const runs = collect(385, 448, testStart, null);
   const tested = grid.flatMap(gain => grid.map(margin => {
@@ -84,8 +89,7 @@ function calibrate(outputPath, frozenPath) {
     return {threshold, ...counts(runs, threshold)};
   }));
   const admissible = tested.filter(row => row.replay === 0 && row.autonomous === 0);
-  admissible.sort((a, b) => b.correct - a.correct || a.wrong - b.wrong ||
-    b.threshold.margin - a.threshold.margin || b.threshold.gain - a.threshold.gain);
+  admissible.sort(rankThresholds);
   const chosen = admissible[0] ?? null;
   const data = json({protocolCommit, node: process.version, catalogue, units, grid, trainDenominator,
     admissible: admissible.length, chosen, fixed: counts(runs, fixed), tested, runs});
@@ -151,13 +155,17 @@ function test(frozenPath, outputPath) {
   console.log(summary);
 }
 
-const [mode, firstPath, secondPath] = process.argv.slice(2);
-if (process.argv.length === 5 && mode === "calibrate") {
-  calibrate(firstPath, secondPath);
-} else if (process.argv.length === 5 && mode === "test") {
-  test(firstPath, secondPath);
-} else {
-  console.error("Usage: e5_calibrate_abstention.js calibrate CALIBRATION.json FROZEN.json");
-  console.error("   or: e5_calibrate_abstention.js test FROZEN.json TEST.json");
-  process.exitCode = 2;
+module.exports = {grid, fixed, units, retain, collect, counts, rankThresholds};
+
+if (require.main === module) {
+  const [mode, firstPath, secondPath] = process.argv.slice(2);
+  if (process.argv.length === 5 && mode === "calibrate") {
+    calibrate(firstPath, secondPath);
+  } else if (process.argv.length === 5 && mode === "test") {
+    test(firstPath, secondPath);
+  } else {
+    console.error("Usage: e5_calibrate_abstention.js calibrate CALIBRATION.json FROZEN.json");
+    console.error("   or: e5_calibrate_abstention.js test FROZEN.json TEST.json");
+    process.exitCode = 2;
+  }
 }
