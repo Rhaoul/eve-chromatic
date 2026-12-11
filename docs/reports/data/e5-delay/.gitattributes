@@ -6,3 +6,4 @@ weak_copy_duration.json text eol=lf
 calibration_*.json text eol=lf
 safety_*.json text eol=lf
 large_frozen_test.json text eol=lf
+weak_law_transfer.json text eol=lf

@@ -41,13 +41,13 @@ function measure(band, emit, length, threshold) {
   return arm;
 }
 
-function collect(first, last, length, threshold) {
+function collect(first, last, length, threshold, bandConditions = conditions) {
   const runs = [];
   for (let seed = first; seed <= last; ++seed) {
     const {initial, own, other, rolls} = stimulus(seed, length);
     assert(!initial.includes(0));
     assert(own.some((bit, i) => bit !== other[i]));
-    const entries = conditions.map(({law, delay}) => {
+    const entries = bandConditions.map(({law, delay}) => {
       const {band, interventions} = makeBand(law, delay, own, rolls);
       const replay = band.slice();
       const replayAt = (t, _bit) => replay[t];
