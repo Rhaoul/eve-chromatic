@@ -24,7 +24,7 @@ function source(x, previous, roll) {
   return roll < 128 ? x : roll < 224 ? previous : roll & 1;
 }
 
-function stimulus(seed) {
+function stimulus(seed, length = ticks) {
   const initial = [
     (Math.imul(seed, 0x9e3779b9) ^ 0x11223344) >>> 0,
     (Math.imul(seed, 0x85ebca6b) ^ 0x55667788) >>> 0,
@@ -32,7 +32,7 @@ function stimulus(seed) {
   ];
   const generators = initial.map(bytes);
   const [own, other, rolls] = generators.map(next =>
-    Uint8Array.from({length: warmup + ticks}, () => next()));
+    Uint8Array.from({length: warmup + length}, () => next()));
   return {initial, own: own.map(x => x & 1), other: other.map(x => x & 1), rolls};
 }
 
@@ -70,7 +70,7 @@ function score(tape, emit, lag) {
 }
 
 function pack(tape) {
-  const data = Buffer.alloc(ticks / 8);
+  const data = Buffer.alloc(Math.ceil(tape.length / 8));
   tape.forEach((y, t) => { data[t >> 3] |= y << (t & 7); });
   return data.toString("base64");
 }

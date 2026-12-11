@@ -12,12 +12,12 @@ const protocolCommit = "e57e496c4b9261a5a1740a28427ad0d6c472c76a";
 const catalogue = [0, 1, 2, 3, 4, 5, 6, 7];
 const conditions = laws.flatMap(law => (law.gate ? catalogue : [null]).map(delay => ({law, delay})));
 
-function decide(fit) {
+function decide(fit, trainingDenominator = denominator) {
   const [best, second] = [...fit.errors].sort((a, b) => a - b);
   const gain = fit.baselineError - best;
   const margin = second - best;
-  const gainPass = gain * 50 >= denominator;
-  const marginPass = margin * 100 >= denominator;
+  const gainPass = gain * 50 >= trainingDenominator;
+  const marginPass = margin * 100 >= trainingDenominator;
   return Object.freeze({retain: gainPass && marginPass, gain, margin, gainPass, marginPass});
 }
 
@@ -126,15 +126,19 @@ function run() {
     controls, summary, runs};
 }
 
-if (process.argv.length !== 3) {
-  console.error("Usage: node experiments/e5_catalogue_abstention.js OUTPUT.json");
-  process.exitCode = 2;
-} else {
-  const result = run();
-  writeFileSync(process.argv[2], JSON.stringify(result) + "\n");
-  console.table(result.summary.map(({law, delay, current, expanded, gated, criteria}) => ({
-    law, delay, current: current.reactiveChoices.correct, expanded: expanded.reactiveChoices.correct,
-    gated: gated.reactiveChoices.correct, replayRetained: gated.replayChoices.retained,
-    failures: Object.keys(criteria).filter(k => !criteria[k]).join(", "),
-  })));
+module.exports = {catalogue, decide};
+
+if (require.main === module) {
+  if (process.argv.length !== 3) {
+    console.error("Usage: node experiments/e5_catalogue_abstention.js OUTPUT.json");
+    process.exitCode = 2;
+  } else {
+    const result = run();
+    writeFileSync(process.argv[2], JSON.stringify(result) + "\n");
+    console.table(result.summary.map(({law, delay, current, expanded, gated, criteria}) => ({
+      law, delay, current: current.reactiveChoices.correct, expanded: expanded.reactiveChoices.correct,
+      gated: gated.reactiveChoices.correct, replayRetained: gated.replayChoices.retained,
+      failures: Object.keys(criteria).filter(k => !criteria[k]).join(", "),
+    })));
+  }
 }

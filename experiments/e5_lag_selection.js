@@ -12,14 +12,13 @@ const update = (prediction, target) => (7 * prediction + target + 4) >> 3;
 const key = (previous, bit) => 2 * previous + bit;
 
 function fit(responses, emissions, candidates) {
-  assert.equal(responses.length, train);
-  assert.equal(emissions.length, warmup + train);
+  assert.equal(emissions.length, warmup + responses.length);
   const baseline = [128, 128];
   const tables = candidates.map(() => [128, 128, 128, 128]);
   const errors = candidates.map(() => 0);
   let baselineError = 0;
   let previous = 0;
-  for (let t = 0; t < train; ++t) {
+  for (let t = 0; t < responses.length; ++t) {
     const target = 255 * responses[t];
     baselineError += squaredError(baseline[previous], target);
     baseline[previous] = update(baseline[previous], target);
@@ -37,14 +36,15 @@ function fit(responses, emissions, candidates) {
     tables: Object.freeze(tables.map(table => Object.freeze(table)))});
 }
 
-function trainOnly(tape, emit, candidates = delays) {
-  return fit(tape.slice(0, train), emit.slice(0, warmup + train), candidates);
+function trainOnly(tape, emit, candidates = delays, length = train) {
+  assert(length <= tape.length && warmup + length <= emit.length);
+  return fit(tape.slice(0, length), emit.slice(0, warmup + length), candidates);
 }
 
-function evaluate(tape, emit, model, provided, candidates = delays) {
+function evaluate(tape, emit, model, provided, candidates = delays, start = train) {
   const {selected, baseline, tables} = model;
   const sums = {baseline: 0, selected: 0, provided: 0};
-  for (let t = train; t < ticks; ++t) {
+  for (let t = start; t < tape.length; ++t) {
     const previous = tape[t - 1];
     const target = 255 * tape[t];
     const prediction = index => tables[index][key(previous, emit[t + warmup - candidates[index]])];
@@ -52,7 +52,8 @@ function evaluate(tape, emit, model, provided, candidates = delays) {
     sums.selected += squaredError(prediction(selected), target);
     sums.provided += squaredError(prediction(provided), target);
   }
-  assert(Object.values(sums).every(n => Number.isInteger(n) && n >= 0 && n <= denominator));
+  const bound = (tape.length - start) * 255 ** 2;
+  assert(Object.values(sums).every(n => Number.isInteger(n) && n >= 0 && n <= bound));
   return sums;
 }
 

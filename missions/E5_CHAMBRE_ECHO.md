@@ -112,6 +112,8 @@ Une campagne séparée teste des lois d’inversion, de XOR et de copie faible, 
 
 Le banc compare ensuite trois variantes sur de nouvelles graines. Étendre le catalogue à tous les délais de 0 à 7 rétablit la sélection exacte pour la copie, l’inversion et le XOR. L’abstention supprime les choix sur le rejeu et la source autonome dans ces essais, au prix d’écarter presque tout le signal causal de la copie faible. [Catalogue étendu et abstention](../docs/reports/E5_CATALOGUE_ABSTENTION.md)
 
+En copie faible, prolonger l’apprentissage à 4 096 ticks permet au sélecteur brut de retrouver 511 délais sur 512 sur de nouvelles graines. À seuils fixes, l’abstention écarte encore tous ces choix et ne retient aucun rejeu. [Durée d’apprentissage en copie faible](../docs/reports/E5_DUREE_COPIE_FAIBLE.md)
+
 ## Mandat Codex
 
 1. **Préserver le travail local.** Lire `AGENTS.md`, `docs/ARCHITECTURE.md` et la feuille de route. Ne pas modifier le témoin E0, PASS 01 ni le comportement de la ROM actuelle. Reproduire d’abord la référence ci-dessous. Pour ce test de banc, la présence de la console n’est pas nécessaire.

@@ -3,7 +3,7 @@
 const assert = require("node:assert/strict");
 const {createHash} = require("node:crypto");
 const {writeFileSync} = require("node:fs");
-const {delays, warmup, ticks, train, denominator, stimulus, pack, summarize} =
+const {delays, warmup, train, denominator, stimulus, pack, summarize} =
   require("./e5_delay_confirmation");
 const {trainOnly, evaluate, archiveFit} = require("./e5_lag_selection");
 
@@ -26,7 +26,7 @@ function response(law, bit, previous, roll) {
 
 function makeBand(law, delay, own, rolls) {
   let previous = 0, interventions = 0;
-  const band = Uint8Array.from({length: ticks}, (_, t) => {
+  const band = Uint8Array.from({length: rolls.length - warmup}, (_, t) => {
     const roll = rolls[t + warmup];
     const bit = delay === null ? 0 : own[t + warmup - delay];
     const changes = response(law, 0, previous, roll) !== response(law, 1, previous, roll);
