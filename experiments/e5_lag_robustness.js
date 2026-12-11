@@ -109,13 +109,17 @@ function run() {
   return {protocolCommit, node: process.version, delays, denominator, controls, summary, runs};
 }
 
-if (process.argv.length !== 3) {
-  console.error("Usage: node experiments/e5_lag_robustness.js OUTPUT.json");
-  process.exitCode = 2;
-} else {
-  const result = run();
-  writeFileSync(process.argv[2], JSON.stringify(result) + "\n");
-  console.table(result.summary.map(({law, delay, exact, pass, selected, reference}) => ({
-    law, delay, exact, pass, contrast: selected.contrast.mean, reference: reference?.contrast.mean,
-  })));
+module.exports = {laws, makeBand};
+
+if (require.main === module) {
+  if (process.argv.length !== 3) {
+    console.error("Usage: node experiments/e5_lag_robustness.js OUTPUT.json");
+    process.exitCode = 2;
+  } else {
+    const result = run();
+    writeFileSync(process.argv[2], JSON.stringify(result) + "\n");
+    console.table(result.summary.map(({law, delay, exact, pass, selected, reference}) => ({
+      law, delay, exact, pass, contrast: selected.contrast.mean, reference: reference?.contrast.mean,
+    })));
+  }
 }
