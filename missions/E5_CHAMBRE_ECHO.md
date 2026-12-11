@@ -132,6 +132,8 @@ Une confirmation par trois choix concordants à 2 048 ticks réduit les faux pos
 
 À 2 048 ticks, deux choix concordants récupèrent plus vite que trois ou que la fenêtre de 4 096. Sur ce lot distinct, ils retiennent sept bandes rejouées contre zéro pour ces deux comparateurs et rechutent davantage que la fenêtre longue. [Confirmation par deux choix](../docs/reports/E5_CONFIRMATION_DEUX_CHOIX.md)
 
+À 3 072 ticks, le banc récupère plus vite qu’à 4 096, avec davantage de rechutes et trois rejeux retenus. L’essai fixe C99 reproduit le JavaScript tick par tick. Le réapprentissage à 4 096 coûte environ 20,24 secondes CPU dans le binaire SM83 de banc isolé. [Fenêtre de 3 072 ticks et coût d’une décision](../docs/reports/E5_FENETRE_3072.md)
+
 ## Mandat Codex
 
 1. **Préserver le travail local.** Lire `AGENTS.md`, `docs/ARCHITECTURE.md` et la feuille de route. Ne pas modifier le témoin E0, PASS 01 ni le comportement de la ROM actuelle. Reproduire d’abord la référence ci-dessous. Pour ce test de banc, la présence de la console n’est pas nécessaire.

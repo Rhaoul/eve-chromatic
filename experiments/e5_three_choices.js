@@ -15,6 +15,7 @@ const {stability} = require("./e5_window_sizes");
 
 const protocolCommit = "9892548c017530a7e812ca43e7d4235afd503d33";
 const twoChoiceProtocol = "f7d31f62c5973d50da8a6787600bf38295fc052e";
+const middleProtocol = "4a2d66867c8395d68e31057642d64ab968b99d4a";
 const tCritical = 1.998340542520741;
 const short = 2048;
 const primingTicks = [width - 2 * stride, width - stride];
@@ -24,7 +25,7 @@ const exact = (block, delay) => block.retain && block.lag === delay;
 const mean = xs => xs.reduce((sum, item) => sum + item, 0) / xs.length;
 const sha256 = value => createHash("sha256").update(value).digest("hex");
 
-function arm(band, emit, threshold, includeTwo) {
+function arm(band, emit, threshold, includeTwo, includeMiddle) {
   const priming = primingTicks.map(t => blockChoice(trainWindow(band, emit, catalogue, t - short, t), threshold, short));
   const ordinary = windowBlocks(band, emit, threshold, short);
   const longer = windowBlocks(band, emit, threshold, width);
@@ -39,7 +40,9 @@ function arm(band, emit, threshold, includeTwo) {
   if (!includeTwo) return {priming, short: ordinary, confirmed, long: longer};
   const two = confirm(2);
   assert(confirmed.every((block, i) => !block.retain || two[i].retain));
-  return {priming, short: ordinary, two, confirmed, long: longer};
+  const result = {priming, short: ordinary, two, confirmed, long: longer};
+  if (includeMiddle) result.middle = windowBlocks(band, emit, threshold, 3072);
+  return result;
 }
 
 function firstExact(blocks, delay) {
@@ -89,13 +92,17 @@ function summarizeCondition(runs, index, methods, includeTwo) {
   const comparisons = ["short", "long"].map(reference => compare("confirmed", reference));
   const result = {from, to, methods: details, replayCases, comparisons};
   if (includeTwo) result.twoComparisons = ["short", "confirmed", "long"].map(reference => compare("two", reference));
+  if (methods.includes("middle")) result.middleComparisons = ["two", "long"].map(reference => compare("middle", reference));
   return result;
 }
 
-function run(frozenPath, outputPath, includeTwo) {
+function run(frozenPath, outputPath, mode) {
   const threshold = readThreshold(frozenPath);
+  const includeTwo = mode === "--two" || mode === "--3072";
+  const includeMiddle = mode === "--3072";
   const methods = includeTwo ? ["short", "two", "confirmed", "long"] : ["short", "confirmed", "long"];
-  const first = includeTwo ? 1345 : 1281;
+  if (includeMiddle) methods.push("middle");
+  const first = includeMiddle ? 1409 : includeTwo ? 1345 : 1281;
   const last = first + 63;
   const runs = [];
   for (let seed = first; seed <= last; ++seed) {
@@ -107,7 +114,8 @@ function run(frozenPath, outputPath, includeTwo) {
       const replay = band.slice();
       const replayAt = (t, _bit) => replay[t];
       assert(band.every((y, t) => y === replayAt(t, 0) && y === replayAt(t, 1)));
-      const arms = [arm(band, own, threshold, includeTwo), arm(replay, other, threshold, includeTwo)];
+      const arms = [arm(band, own, threshold, includeTwo, includeMiddle),
+        arm(replay, other, threshold, includeTwo, includeMiddle)];
       assert.deepEqual(band, replay);
       for (const method of methods) {
         assert.deepEqual(arms[0][method].map(b => b.baseline), arms[1][method].map(b => b.baseline));
@@ -121,7 +129,7 @@ function run(frozenPath, outputPath, includeTwo) {
   const anyReplay = Object.fromEntries(methods.map(method => [method, wilson(runs.filter(({entries}) =>
     entries.some(e => e.arms[1][method].some(b => b.retain))).length, runs.length)]));
   const summary = {results, anyReplay};
-  const result = {protocolCommit: includeTwo ? twoChoiceProtocol : protocolCommit,
+  const result = {protocolCommit: includeMiddle ? middleProtocol : includeTwo ? twoChoiceProtocol : protocolCommit,
     frozenSha256, node: process.version, threshold, units, bands, short, width,
     stride, horizon, ticks, primingTicks, summary, runs};
   writeFileSync(outputPath, JSON.stringify(result) + "\n");
@@ -132,9 +140,9 @@ function run(frozenPath, outputPath, includeTwo) {
   console.log({anyReplay});
 }
 
-if (process.argv.length === 4 || (process.argv.length === 5 && process.argv[4] === "--two")) {
-  run(process.argv[2], process.argv[3], process.argv[4] === "--two");
+if (process.argv.length === 4 || (process.argv.length === 5 && ["--two", "--3072"].includes(process.argv[4]))) {
+  run(process.argv[2], process.argv[3], process.argv[4]);
 } else {
-  console.error("Usage: node experiments/e5_three_choices.js FROZEN.json OUTPUT.json [--two]");
+  console.error("Usage: node experiments/e5_three_choices.js FROZEN.json OUTPUT.json [--two|--3072]");
   process.exitCode = 2;
 }
