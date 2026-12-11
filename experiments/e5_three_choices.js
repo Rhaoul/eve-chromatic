@@ -14,27 +14,32 @@ const {width, stride, horizon, tapeLength, ticks, bands, blockChoice, windowBloc
 const {stability} = require("./e5_window_sizes");
 
 const protocolCommit = "9892548c017530a7e812ca43e7d4235afd503d33";
-const first = 1281, last = 1344, tCritical = 1.998340542520741;
+const twoChoiceProtocol = "f7d31f62c5973d50da8a6787600bf38295fc052e";
+const tCritical = 1.998340542520741;
 const short = 2048;
 const primingTicks = [width - 2 * stride, width - stride];
-const methods = ["short", "confirmed", "long"];
 const weak = laws.find(law => law.name === "weak");
 const autonomous = laws.find(law => law.name === "autonomous");
 const exact = (block, delay) => block.retain && block.lag === delay;
 const mean = xs => xs.reduce((sum, item) => sum + item, 0) / xs.length;
 const sha256 = value => createHash("sha256").update(value).digest("hex");
 
-function arm(band, emit, threshold) {
+function arm(band, emit, threshold, includeTwo) {
   const priming = primingTicks.map(t => blockChoice(trainWindow(band, emit, catalogue, t - short, t), threshold, short));
   const ordinary = windowBlocks(band, emit, threshold, short);
   const longer = windowBlocks(band, emit, threshold, width);
   const sequence = [...priming, ...ordinary];
-  const confirmed = ordinary.map((block, i) => {
-    const retain = sequence.slice(i, i + 3).every(candidate => candidate.retain && candidate.lag === block.lag);
+  const confirm = count => ordinary.map((block, i) => {
+    const end = i + priming.length + 1;
+    const retain = sequence.slice(end - count, end).every(candidate => candidate.retain && candidate.lag === block.lag);
     assert(!retain || block.retain);
     return {...block, retain};
   });
-  return {priming, short: ordinary, confirmed, long: longer};
+  const confirmed = confirm(3);
+  if (!includeTwo) return {priming, short: ordinary, confirmed, long: longer};
+  const two = confirm(2);
+  assert(confirmed.every((block, i) => !block.retain || two[i].retain));
+  return {priming, short: ordinary, two, confirmed, long: longer};
 }
 
 function firstExact(blocks, delay) {
@@ -50,7 +55,7 @@ function summarizeFirst(pairs, method, delay) {
   cappedMean: mean(perBand.map(x => x.time)), perBand};
 }
 
-function summarizeCondition(runs, index) {
+function summarizeCondition(runs, index, methods, includeTwo) {
   const {from, to} = bands[index];
   const pairs = runs.map(run => run.entries[index].arms);
   const details = Object.fromEntries(methods.map(method => {
@@ -65,13 +70,13 @@ function summarizeCondition(runs, index) {
     const decisions = ticks.filter((_, j) => arms[1][method][j].retain);
     return decisions.length ? [{seed: runs[i].seed, decisions}] : [];
   })]));
-  const comparisons = ["short", "long"].map(reference => {
+  const compare = (method, reference) => {
     const before = new Set(replayCases[reference].map(row => row.seed));
-    const after = new Set(replayCases.confirmed.map(row => row.seed));
+    const after = new Set(replayCases[method].map(row => row.seed));
     const result = {reference, newReplayBands: [...after].filter(seed => !before.has(seed)),
       removedReplayBands: [...before].filter(seed => !after.has(seed))};
     if (from !== to) {
-      const a = details.confirmed, b = details[reference];
+      const a = details[method], b = details[reference];
       result.cappedDifference = student(a.recovery.perBand.map((x, i) =>
         x.time - b.recovery.perBand[i].time), tCritical);
       result.firstDifference = student(a.firstExact.perBand.map((x, i) =>
@@ -80,12 +85,18 @@ function summarizeCondition(runs, index) {
         Number(x.uninterrupted) - Number(b.stability.perBand[i].uninterrupted)), tCritical);
     }
     return result;
-  });
-  return {from, to, methods: details, replayCases, comparisons};
+  };
+  const comparisons = ["short", "long"].map(reference => compare("confirmed", reference));
+  const result = {from, to, methods: details, replayCases, comparisons};
+  if (includeTwo) result.twoComparisons = ["short", "confirmed", "long"].map(reference => compare("two", reference));
+  return result;
 }
 
-function run(frozenPath, outputPath) {
+function run(frozenPath, outputPath, includeTwo) {
   const threshold = readThreshold(frozenPath);
+  const methods = includeTwo ? ["short", "two", "confirmed", "long"] : ["short", "confirmed", "long"];
+  const first = includeTwo ? 1345 : 1281;
+  const last = first + 63;
   const runs = [];
   for (let seed = first; seed <= last; ++seed) {
     const {initial, own, other, rolls} = stimulus(seed, tapeLength);
@@ -96,7 +107,7 @@ function run(frozenPath, outputPath) {
       const replay = band.slice();
       const replayAt = (t, _bit) => replay[t];
       assert(band.every((y, t) => y === replayAt(t, 0) && y === replayAt(t, 1)));
-      const arms = [arm(band, own, threshold), arm(replay, other, threshold)];
+      const arms = [arm(band, own, threshold, includeTwo), arm(replay, other, threshold, includeTwo)];
       assert.deepEqual(band, replay);
       for (const method of methods) {
         assert.deepEqual(arms[0][method].map(b => b.baseline), arms[1][method].map(b => b.baseline));
@@ -106,11 +117,12 @@ function run(frozenPath, outputPath) {
     runs.push({seed, initial, entries});
   }
   checkPrefixes(runs);
-  const results = bands.map((_, i) => summarizeCondition(runs, i));
+  const results = bands.map((_, i) => summarizeCondition(runs, i, methods, includeTwo));
   const anyReplay = Object.fromEntries(methods.map(method => [method, wilson(runs.filter(({entries}) =>
     entries.some(e => e.arms[1][method].some(b => b.retain))).length, runs.length)]));
   const summary = {results, anyReplay};
-  const result = {protocolCommit, frozenSha256, node: process.version, threshold, units, bands, short, width,
+  const result = {protocolCommit: includeTwo ? twoChoiceProtocol : protocolCommit,
+    frozenSha256, node: process.version, threshold, units, bands, short, width,
     stride, horizon, ticks, primingTicks, summary, runs};
   writeFileSync(outputPath, JSON.stringify(result) + "\n");
   console.table(results.filter(r => r.from !== r.to).flatMap(({from, to, methods: stats}) =>
@@ -120,9 +132,9 @@ function run(frozenPath, outputPath) {
   console.log({anyReplay});
 }
 
-if (process.argv.length === 4) {
-  run(process.argv[2], process.argv[3]);
+if (process.argv.length === 4 || (process.argv.length === 5 && process.argv[4] === "--two")) {
+  run(process.argv[2], process.argv[3], process.argv[4] === "--two");
 } else {
-  console.error("Usage: node experiments/e5_three_choices.js FROZEN.json OUTPUT.json");
+  console.error("Usage: node experiments/e5_three_choices.js FROZEN.json OUTPUT.json [--two]");
   process.exitCode = 2;
 }

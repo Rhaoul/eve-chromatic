@@ -130,6 +130,8 @@ Une comparaison sur de nouvelles graines montre que les fenêtres de 1 024 et 2 
 
 Une confirmation par trois choix concordants à 2 048 ticks réduit les faux positifs du sélecteur brut sur de nouvelles graines. Le temps de récupération remonte au niveau de 4 096 et la récupération sans rechute reste moins fréquente. [Confirmation par trois choix](../docs/reports/E5_CONFIRMATION_TROIS_CHOIX.md)
 
+À 2 048 ticks, deux choix concordants récupèrent plus vite que trois ou que la fenêtre de 4 096. Sur ce lot distinct, ils retiennent sept bandes rejouées contre zéro pour ces deux comparateurs et rechutent davantage que la fenêtre longue. [Confirmation par deux choix](../docs/reports/E5_CONFIRMATION_DEUX_CHOIX.md)
+
 ## Mandat Codex
 
 1. **Préserver le travail local.** Lire `AGENTS.md`, `docs/ARCHITECTURE.md` et la feuille de route. Ne pas modifier le témoin E0, PASS 01 ni le comportement de la ROM actuelle. Reproduire d’abord la référence ci-dessous. Pour ce test de banc, la présence de la console n’est pas nécessaire.
