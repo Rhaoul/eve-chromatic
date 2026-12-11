@@ -3,3 +3,4 @@ selection.json text eol=lf
 robustness.json text eol=lf
 catalogue_abstention.json text eol=lf
 weak_copy_duration.json text eol=lf
+calibration_*.json text eol=lf

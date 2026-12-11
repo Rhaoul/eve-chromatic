@@ -132,12 +132,16 @@ function run() {
     criteria, pass: Object.values(criteria).every(Boolean), summary, runs};
 }
 
-if (process.argv.length !== 3) {
-  console.error("Usage: node experiments/e5_weak_copy_duration.js OUTPUT.json");
-  process.exitCode = 2;
-} else {
-  const result = run();
-  writeFileSync(process.argv[2], JSON.stringify(result) + "\n");
-  console.table(result.summary.map(({length, totals}) => ({length, ...totals})));
-  console.log(result.criteria, result.summary.at(-1).against256);
+module.exports = {conditions, tapeLength, testStart, testLength};
+
+if (require.main === module) {
+  if (process.argv.length !== 3) {
+    console.error("Usage: node experiments/e5_weak_copy_duration.js OUTPUT.json");
+    process.exitCode = 2;
+  } else {
+    const result = run();
+    writeFileSync(process.argv[2], JSON.stringify(result) + "\n");
+    console.table(result.summary.map(({length, totals}) => ({length, ...totals})));
+    console.log(result.criteria, result.summary.at(-1).against256);
+  }
 }
