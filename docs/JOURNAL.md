@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## 2026-12-12 — PASS 06 / E5 Symbiosis (contingence couplée à l'organisme + coexistence SM83)
+
+- Après fusion de `docs/e5-chambre-echo` dans `main` (`ed7e217`), campagne pré-enregistrée (`e9c1091`) en deux volets couplant le noyau E2/E4 de 64 octets (canal moteur observable `em_t = (x[8] >= 84)`, canal sensoriel unique `u[0] = 128·y_t`, sans étiquette de source) au prédicteur de contingence en ligne E5. Voir [rapport PASS 06](reports/PASS_06_SYMBIOSIS.md).
+- **Volet A (320 essais, 64 graines inédites `701..764` × 5 sources `reactive-d3`, `replay-exact`, `shifted`, `periodic`, `noise`) :** conservation `320/320`, viabilité `512/512`, parité bit à bit C99 / Python sur `30 720` octets et bande `y_t` identique entre `reactive-d3` et `replay-exact` sur `64/64`. Tous les critères sont satisfaits : sélection exacte `ℓ* = 3` sur **64 / 64 graines (100 %)**, gain Brier `reactive-d3 = +0,063325`, `replay-exact = −0,003874`, contraste apparié **`+0,067199`** (IC 95 % `[0,062565 ; 0,071834]`), et gains négatifs sur les 4 contrôles sans contingence.
+- **Volet B (coexistence SM83 unifiée `eve_e5.gbc`, PyBoy 2.9.0 CGB vitesse normale) :** parité 3 voies exacte (`158` octets), ROM banque 0 `4 757` o, WRAM basse `367` o + pile `132` o (`0x55`/`0xAA`, total `499` o), `e2_step + e2_env_apply + e5_online_step + e2_render` ≤ `164 008` T-cycles (**38,92 %** de 6 trames), cadence **`9,95455` ticks/s** (`421 324..421 404` T-cycles/intervalle) et `64/64` contrôles VRAM conformes.
+- **Clôture E5 :** les cinq étapes E0–E5 sont validées en natif et en émulation SM83. Prochaine étape : **PASS 07 / E6 (Embodiment)** — format de sauvegarde cartouche robuste (CRC, double slot) et validation SRAM en émulateur avant tout essai matériel.
+
 ## 2026-12-12 — PASS 05 / E4 Individuation (clôture E4, levée des prérequis E5)
 
 - Campagne pré-enregistrée (`d7f1ac3`) de 64 trajectoires continues sur 896 ticks (`4` environnements stochastiques appariés à 128 impulsions × `8` graines inédites `601..608` × `2` bras `plastic` / `frozen`, latence de 256 ticks de silence, puis batterie commune de 4 sondes). Conservation exacte `64/64`, parité bit à bit C99 (GCC 16.1.0) / Python 3.12.9 sur `526 336` octets. Voir [rapport PASS 05](reports/PASS_05_INDIVIDUATION.md).

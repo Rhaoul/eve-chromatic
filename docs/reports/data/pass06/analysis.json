@@ -1,0 +1,131 @@
+{
+  "sources": {
+    "reactive-d3": {
+      "gain": {
+        "mean": 0.063325,
+        "sd": 0.019446,
+        "ci95_low": 0.058468,
+        "ci95_high": 0.068183
+      },
+      "lag_counts": {
+        "3": 64
+      },
+      "lag3_hits": 64,
+      "em_ones_min_max": [
+        204,
+        233
+      ]
+    },
+    "replay-exact": {
+      "gain": {
+        "mean": -0.003874,
+        "sd": 0.014566,
+        "ci95_low": -0.007512,
+        "ci95_high": -0.000236
+      },
+      "lag_counts": {
+        "0": 7,
+        "1": 11,
+        "2": 3,
+        "3": 6,
+        "4": 7,
+        "5": 13,
+        "6": 14,
+        "7": 3
+      },
+      "lag3_hits": 6,
+      "em_ones_min_max": [
+        204,
+        234
+      ]
+    },
+    "shifted": {
+      "gain": {
+        "mean": -0.004826,
+        "sd": 0.014515,
+        "ci95_low": -0.008452,
+        "ci95_high": -0.0012
+      },
+      "lag_counts": {
+        "0": 10,
+        "1": 6,
+        "2": 8,
+        "3": 6,
+        "4": 9,
+        "5": 5,
+        "6": 12,
+        "7": 8
+      },
+      "lag3_hits": 6,
+      "em_ones_min_max": [
+        205,
+        233
+      ]
+    },
+    "periodic": {
+      "gain": {
+        "mean": -0.007937,
+        "sd": 0.010664,
+        "ci95_low": -0.010601,
+        "ci95_high": -0.005274
+      },
+      "lag_counts": {
+        "0": 9,
+        "1": 8,
+        "2": 5,
+        "3": 8,
+        "4": 8,
+        "5": 11,
+        "6": 7,
+        "7": 8
+      },
+      "lag3_hits": 8,
+      "em_ones_min_max": [
+        203,
+        235
+      ]
+    },
+    "noise": {
+      "gain": {
+        "mean": -0.006702,
+        "sd": 0.017681,
+        "ci95_low": -0.011118,
+        "ci95_high": -0.002285
+      },
+      "lag_counts": {
+        "0": 5,
+        "1": 8,
+        "2": 9,
+        "3": 9,
+        "4": 11,
+        "5": 6,
+        "6": 8,
+        "7": 8
+      },
+      "lag3_hits": 9,
+      "em_ones_min_max": [
+        203,
+        234
+      ]
+    }
+  },
+  "contrast_reactive_minus_replay": {
+    "mean": 0.067199,
+    "sd": 0.018553,
+    "ci95_low": 0.062565,
+    "ci95_high": 0.071834
+  },
+  "dw_reactive_vs_replay": {
+    "min": 4,
+    "max": 108,
+    "mean": 35.81
+  },
+  "raw_sha256": "14c4daeac808763fa93495d098be2f3475e444defd586dee51ce0d8ae37a9a7a",
+  "raw_bytes": 30720,
+  "criteria": {
+    "reactive_gain_ge_0_03": true,
+    "abs_replay_gain_le_0_01": true,
+    "contrast_ci95_low_gt_0": true,
+    "reactive_lag3_ge_56_of_64": true
+  }
+}
