@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## 2026-12-12 — PASS 04 / E3 Memory (rétention structurale, mémoire métabolique et limites du rappel)
+
+- Campagne pré-enregistrée (`fa2284d`) de 300 trajectoires continues sur 896 ticks (`5` histoires × `10` latences `lat-silence`, `lat-famine`, `8` graines `lat-noise` × `3` bras `memory` / `reset` / `frozen` × `2` sondes finales communes). Conservation exacte `300/300`, contrôle `reset` `D_L1 == 0` sur `60/60` paires, parité bit à bit C99 (GCC 16.1.0) / Python 3.12.9 sur `2 467 200` octets. Voir [rapport PASS 04](reports/PASS_04_MEMORY.md).
+- **Mémoire structurale persistante :** les poids `w_L` survivent à 256 ticks de silence (`98,7–100 %`), de famine (`100–158 %`) et de bruit interférent (`88–122 %`). Sur `cw-vs-ccw` (`final-pulse0`), `memory` produit une divergence future `D_L1` **33×** supérieure à `frozen` après silence (`1 250` vs `38`) et **9,5×** supérieure après bruit (`1 302,0` vs `136,5`).
+- **Deux découvertes clés (dont un résultat négatif) :** le contrôle `frozen` révèle une **mémoire métabolique lente** portée par les réserves locales `e_i` (`D_L1 = 467..703` après 256 ticks de silence sans plasticité) ; en contrepartie, le rappel aveugle par simple signe brut `A_0` échoue sous bruit (`8/16`) et s'inverse après famine parce que la ligne de base métabolique masque le signe brut de la sonde.
+- **Clôture E3 :** la persistance du passé sur une réponse future est établie et décomposée entre `w_L` et `e_i`, avec sa limite de lecture brute. Prochaine étape : **PASS 05 / E4 (Individuation)**.
+
 ## 2026-12-11 — PASS 03 / E2 Mycelium (plasticité locale sur substrat E1b)
 
 - Campagne pré-enregistrée (`9f9c51e`) de 117 essais (13 histoires de Phase 1 × 3 conditions `plastic` / `fixed` / `shuffled` × 3 sondes de Phase 2 à poids gelés et état dynamique réinitialisé), avec conservation synaptique `w_L + w_R = 64` (`w_L ∈ [8..56]`) et conservation métabolique E1b exacte sur `117/117` essais. Parité bit à bit C99 (GCC 16.1.0) / Python 3.12.9 sur `1 920 672` octets. Voir [rapport PASS 03](reports/PASS_03_MYCELIUM.md).
