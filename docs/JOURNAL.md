@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## 2026-12-13 — PASS 07 / E6 Embodiment (persistance MBC5+SRAM et validation émulateur)
+
+- Campagne pré-enregistrée (`a39caae`) validant la persistance cartouche **MBC5 + 8 Kio SRAM + Battery (`0x1B`)** en format binaire explicite versionné (`"EVE1"`, v1, `162` o de payload petit-boutiste, **CRC-16/CCITT-FALSE**, double slot ping-pong `0xA000`/`0xA100` avec compteur monotone et commit atomique sur l'octet `0`). Voir [rapport PASS 07](reports/PASS_07_EMBODIMENT.md).
+- **Tests natifs C99 (`tests/test_storage.c`, GCC 16.1.0 strict) :** vecteur CRC-16 `0x29B1`, round-trip, alternance ping-pong, corruption 1 bit, **176 / 176 coupures d'alimentation simulées** à chaque offset d'écriture, double corruption et rejet de version inconnue.
+- **Validation 3 sessions PyBoy 2.9.0 (`eve_e6.gbc`, GBDK-2020 4.6.0 / SDCC 4.6.2) :** boot à froid + 2 sauvegardes sur appui **START** (`seq = 1` tick 32, `seq = 2` tick 48) → redémarrage à chaud depuis `.sav` avec parité bit à bit exacte des `162` o et poursuite `+16` ticks identique à une exécution continue → corruption volontaire du Slot B dans `.sav` et repli exact sur le Slot A (`seq = 1`, tick 32).
+- **Budgets SM83 finaux (E0–E6 réunis) :** `6 412` o ROM banque 0 (39 %), `382` o WRAM basse + `255` o pile (`0x55`/`0xAA`, total `637` o = 15,6 % de 4 Kio), `e6_save_state` ~`532k` T-cycles (~127 ms, uniquement sur appui START), boucle normale ~`38 %` de 6 trames.
+- **Jalon atteint :** l'ensemble de la feuille de route **E0 → E6** est implémenté, vérifié et documenté en natif et en émulation SM83 ; seule la validation physique sur cartouche de développement MBC5+SRAM et console ModRetro Chromatic reste en attente de matériel dédié.
+
 ## 2026-12-12 — PASS 06 / E5 Symbiosis (contingence couplée à l'organisme + coexistence SM83)
 
 - Après fusion de `docs/e5-chambre-echo` dans `main` (`ed7e217`), campagne pré-enregistrée (`e9c1091`) en deux volets couplant le noyau E2/E4 de 64 octets (canal moteur observable `em_t = (x[8] >= 84)`, canal sensoriel unique `u[0] = 128·y_t`, sans étiquette de source) au prédicteur de contingence en ligne E5. Voir [rapport PASS 06](reports/PASS_06_SYMBIOSIS.md).

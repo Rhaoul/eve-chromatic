@@ -1,0 +1,37 @@
+{
+  "rom_sha256": "1b2dca636cf71db717afe77a79471a33fcd83636c0dac36f82984c51b9c0ea55",
+  "sav_bytes": 8192,
+  "sav_sha256": "9359452ad94f167cc224fdab916ff3178d8121c02cac177ee5b421992edd451f",
+  "initial_sp": "E000",
+  "static_end": "C21E",
+  "stack_written_bytes": 255,
+  "vram_tile_checks_s1": 63,
+  "vram_tile_checks_s2": 15,
+  "session1_cold_boot_status": 0,
+  "session1_save1_tick": 32,
+  "session1_save2_tick": 48,
+  "session2_resumed_tick": 48,
+  "session2_exact_resume_match": true,
+  "session2_plus16_continuous_parity": true,
+  "session3_fallback_status": 1,
+  "session3_fallback_seq": 1,
+  "session3_fallback_tick": 32,
+  "session3_exact_fallback_match": true,
+  "t_cycles": {
+    "e6_load_state_cold": 8996,
+    "e6_load_state_warm": 673672,
+    "e6_load_state_fallback": 672760,
+    "e6_save_state_min_max": [
+      530816,
+      532416
+    ],
+    "e2_step_max": 91980,
+    "e5_online_step_max": 22872,
+    "e2_render_max": 42732
+  },
+  "ticks_per_second_s1": 9.64837,
+  "interval_t_cycles_min_max_s1": [
+    307208,
+    956800
+  ]
+}

@@ -4,7 +4,7 @@ CPPFLAGS ?=
 CORE = core/eve.c
 HDR = core/eve.h
 PYTHON ?= python3
-.PHONY: all test sanitize demo runner campaign basins verify-pass01 pass01b verify-pass01b pass02 verify-pass02 pass02b verify-pass02b pass03 verify-pass03 pass04 verify-pass04 pass05 verify-pass05 pass06 verify-pass06 clean
+.PHONY: all test test-storage sanitize demo runner campaign basins verify-pass01 pass01b verify-pass01b pass02 verify-pass02 pass02b verify-pass02b pass03 verify-pass03 pass04 verify-pass04 pass05 verify-pass05 pass06 verify-pass06 clean
 all: build/test_eve build/eve_demo
 build:
 	mkdir -p build
@@ -14,6 +14,10 @@ build/eve_demo: $(CORE) $(HDR) platforms/native/demo.c | build
 	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c99 -Icore $(CORE) platforms/native/demo.c -o $@
 test: build/test_eve
 	./build/test_eve
+build/test_storage: platforms/gbc/storage.c platforms/gbc/storage.h tests/test_storage.c | build
+	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c99 -Iplatforms/gbc platforms/gbc/storage.c tests/test_storage.c -o $@
+test-storage: build/test_storage
+	./build/test_storage
 sanitize: | build
 	$(CC) $(CPPFLAGS) -std=c99 -Wall -Wextra -Werror -pedantic -g -fsanitize=address,undefined -Icore $(CORE) tests/test_eve.c -o build/test_sanitize
 	./build/test_sanitize
