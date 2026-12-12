@@ -6,9 +6,15 @@ PARITY_DIR := build/gbc-parity
 GBC_FLAGS := -msm83:gb -debug -Wf--std-c99 -Icore
 GBC_OBJECTS := $(GBC_DIR)/eve.o $(GBC_DIR)/main.o $(GBC_DIR)/parity.o
 
-.PHONY: gbc gbc-reference gbc-compare
+.PHONY: gbc gbc-reference gbc-compare gbc-e2
 gbc: $(GBC_DIR)/eve.gbc
 	test "$$(wc -c < $<)" -eq 32768
+
+gbc-e2: $(GBC_DIR)/eve_e2.gbc
+	test "$$(wc -c < $<)" -eq 32768
+
+$(GBC_DIR)/eve_e2.gbc: $(GBC_SRC)/e2_main.c $(GBC_SRC)/gbc.mk | $(GBC_DIR)
+	"$(LCC)" -msm83:gb -debug -Wl-m -Wm-yS -Wm-yC -Wm-yo2 -Wm-yt0 -Wf--std-c99 -DE2_GBC -o $@ $<
 
 $(GBC_DIR) $(PARITY_DIR):
 	mkdir -p $@

@@ -1,0 +1,51 @@
+{
+  "rom_sha256": "6a22dc1851ffd779d9dfbb6cd0060c88cded1360911b8fcd429164cf5dc1028b",
+  "snapshots_sha256": "402257f847fa3ab83227950e38464fb6330efeae79992ff303bf3a7c481d7515",
+  "snapshots_bytes": 1008,
+  "initial_sp": "E000",
+  "bank_start": "D000",
+  "static_end": "C517",
+  "stack_written_bytes": 129,
+  "interactive_ticks": 64,
+  "vram_tile_checks": 64,
+  "intervals": 63,
+  "frames_min_max": [
+    7,
+    7
+  ],
+  "interval_t_cycles_min_max": [
+    491496,
+    491632
+  ],
+  "ticks_per_second": 8.5325,
+  "e2_step_t_cycles": {
+    "min": 76292,
+    "max": 80880,
+    "mean": 78262.7
+  },
+  "e2_env_apply_t_cycles": {
+    "min": 6732,
+    "max": 6732,
+    "mean": 6732.0
+  },
+  "e2_render_t_cycles": {
+    "min": 40988,
+    "max": 41596,
+    "mean": 41333.5
+  },
+  "vblank_during_call": {
+    "e2_step": 64,
+    "e2_env_apply": 0,
+    "e2_render": 0
+  },
+  "interactive_observations": {
+    "after_silence_sum_e": 2464,
+    "after_silence_bias_w": 0,
+    "after_right_sum_e": 2285,
+    "after_right_bias_w": 3,
+    "after_famine_sum_e": 1299,
+    "after_famine_bias_w": 6,
+    "after_recovery_sum_e": 1653,
+    "after_recovery_bias_w": 6
+  }
+}
