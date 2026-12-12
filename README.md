@@ -6,33 +6,47 @@
 
 EVE est un projet de jeu expérimental et de recherche en vie artificielle, destiné à la ModRetro Chromatic classique (compatibilité Game Boy Color), en C99. Le joueur découvre un organisme singulier dont l'histoire peut transformer son organisation. À terme, l'organisme pourrait distinguer une source interactive de son environnement sans recevoir d'étiquette « joueur ».
 
-**État : E0 / Genesis — prototype témoin.** Le noyau actuel est un anneau déterministe de 16 cellules. Il propage des signaux et accumule puis dissipe une charge réfractaire. PASS 01 mesure son verrouillage et compare cinq variantes sous les mêmes entrées. [Rapport PASS 01](docs/reports/PASS_01_GENESIS.md)
+**État : feuille de route E0–E6 validée en C99 natif et en émulation SM83 (PyBoy 2.9.0) — validation matérielle sur console Chromatic et cartouche de développement encore en attente.** Le témoin d'origine `core/eve.c` (E0) reste inchangé pour préserver la reproductibilité de PASS 01 ; les étapes E1 à E6 ont été conduites par campagnes pré-enregistrées avec parité bit à bit C99 / Python / SM83, contrôles, ablations et résultats négatifs conservés.
 
-## Démarrage (PC)
+## État des passes (E0–E6)
 
-Sur Linux ou un environnement Make + compilateur C99 :
+| Étape | Passe & rapports | Résultat vérifié (natif & émulation SM83) |
+|---|---|---|
+| **E0 Genesis** | [PASS 01](docs/reports/PASS_01_GENESIS.md) · [PASS 01 GBC](docs/reports/PASS_01_GBC.md) · [PASS 01b](docs/reports/PASS_01B_INHIBITION.md) | Témoin 16 cellules caractérisé (verrou dès amplitude 44) ; frontière d'inhibition `k = 3 → 4` sur 280 trajectoires ; parité SM83 432 o. |
+| **E1 Metabolism** | [PASS 02](docs/reports/PASS_02_METABOLISM.md) · [PASS 02b](docs/reports/PASS_02B_METABOLISM.md) · [PASS 02b GBC](docs/reports/PASS_02B_GBC.md) | Résultat négatif initial (emballement `1,5x`), puis homéostasie bornée à gain sous-critique et conservation exacte (8/8 `random-shock` vs 0/8 contrôle) ; parité SM83 816 o (`68k` T-cycles). |
+| **E2 Mycelium** | [PASS 03](docs/reports/PASS_03_MYCELIUM.md) · [PASS 03 GBC](docs/reports/PASS_03_GBC.md) | Plasticité locale conservatrice `w_L + w_R = 64` (64 o/anneau), différenciation structurale et première ROM interactive en tuiles (`make gbc-e2`, 4 palettes CGB). |
+| **E3 Memory** | [PASS 04](docs/reports/PASS_04_MEMORY.md) | Rétention structurale `w_L` (`88–100 %` après silence/famine/bruit) et mise en évidence d'une mémoire métabolique lente `e_i` + limite du rappel brut sous bruit. |
+| **E4 Individuation** | [PASS 05](docs/reports/PASS_05_INDIVIDUATION.md) | 4 environnements stochastiques appariés (128 impulsions, 256 ticks de silence) : `sep_ratio = 2,6724` (`p = 0,000999`) et `32/32` LOO-1NN comportemental sur `D_rel` (vs `1,0313` / `13/32` en `frozen`). |
+| **E5 Symbiosis** | [Chambre d'écho](missions/E5_CHAMBRE_ECHO.md) · [PASS 06](docs/reports/PASS_06_SYMBIOSIS.md) | Contrôle de rejeu exact couplé au canal moteur réel de l'anneau (`64/64` sélections `ℓ* = 3`, contraste `+0,0672`) ; coexistence SM83 complète (`eve_e5.gbc`, `38,9 %` de 6 trames à `9,955` ticks/s). |
+| **E6 Embodiment** | [PASS 07](docs/reports/PASS_07_EMBODIMENT.md) | ROM MBC5 + 8 Kio SRAM (`make gbc-e6`, `6 412` o ROM banque 0, `637` o WRAM+pile), format `"EVE1"` + CRC-16 + double slot ping-pong : `176/176` coupures simulées et 3 sessions `.sav` validées sous PyBoy. |
+
+## Démarrage et vérifications (PC)
+
+Sur Linux/MSYS2 avec GNU Make, un compilateur C99 et Python 3 :
 ```sh
 make test
+make test-storage
 make sanitize
-make demo
+make verify-pass01 verify-pass01b verify-pass02 verify-pass02b verify-pass03 verify-pass04 verify-pass05 verify-pass06
 ```
 
-Le dernier produit un CSV de traces sur stdout (la compilation peut afficher ses commandes). Pour un CSV seul après compilation : `./build/eve_demo > trace.csv`.
-
-Sur Windows avec GCC ou Clang, on peut compiler directement :
+Sur Windows avec GCC ou Clang sans Make :
 ```sh
-gcc -std=c99 -Wall -Wextra -Werror -pedantic -Icore core/eve.c tests/test_eve.c -o test_eve.exe
-./test_eve.exe
+gcc -std=c99 -O2 -Wall -Wextra -Werror -pedantic -Icore core/eve.c tests/test_eve.c -o build/test_eve.exe
+./build/test_eve.exe
+gcc -std=c99 -O2 -Wall -Wextra -Werror -pedantic -Iplatforms/gbc platforms/gbc/storage.c tests/test_storage.c -o build/test_storage.exe
+./build/test_storage.exe
 ```
 
-## Rejouer PASS 01
+## ROMs Game Boy Color (GBDK-2020)
 
+Avec GBDK-2020 (`GBDK_HOME`) et PyBoy 2.9.0 :
 ```sh
-make verify-pass01
-./build/eve_runner control pulse 1 128 128 > build/pilot_00_runner.csv
+make gbc      # ROM diagnostic témoin E0 (PASS 01)
+make gbc-e2   # ROM interactive E2 en tuiles (4 palettes CGB)
+make gbc-e5   # ROM coexistence E2/E4 + prédicteur E5 temps réel
+make gbc-e6   # ROM candidate MBC5 + 8 Kio SRAM avec sauvegarde START (PASS 07)
 ```
-
-`make verify-pass01` requiert Python 3 et compare la campagne et les recensements aux données du dépôt. Le diagnostic utilise `make gbc` avec GBDK-2020. Les commandes de construction, la comparaison canonique et les mesures sur cible figurent dans le [rapport Game Boy Color](docs/reports/PASS_01_GBC.md).
 
 ## Documents de référence
 
@@ -40,10 +54,10 @@ make verify-pass01
 - [Architecture et habitat](docs/ARCHITECTURE.md) : contraintes, frontières et héritage.
 - [Protocoles et feuille de route](docs/EXPERIMENTS.md) : E0 à E6, contrôles et critères.
 - [Mission Codex PASS 01](missions/PASS_01_GENESIS.md) : caractérisation E0 et diagnostic GBC (livrée).
-- [Banc E5 — La Chambre d’écho](missions/E5_CHAMBRE_ECHO.md) : instrumentation de contingence et mesures SM83 en banc isolé (hors noyau).
-- [Journal](docs/JOURNAL.md) : état des preuves et décisions.
+- [Banc E5 — La Chambre d’écho](missions/E5_CHAMBRE_ECHO.md) : instrumentation de contingence et mesures SM83.
+- [Journal](docs/JOURNAL.md) : historique chronologique complet des preuves, résultats négatifs et décisions.
 - [AGENTS.md](AGENTS.md) : règles de travail pour agents et contributeurs.
 
-Aucun service externe, aucune édition Codex de la console, aucun firmware alternatif ne doit être nécessaire à l'exécution de la future ROM standard. Le moyen de transfert et la sauvegarde physique restent à valider.
+Aucun service externe, aucune édition Codex de la console, aucun firmware alternatif n'est nécessaire à l'exécution des ROMs standard. Le transfert et la sauvegarde physique sur cartouche de développement MBC5+SRAM et console ModRetro Chromatic restent à valider matériellement.
 
 Une ROM commune. Une mémoire singulière. Une relation dont l'histoire n'est pas écrite à l'avance.
