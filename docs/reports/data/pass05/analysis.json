@@ -1,0 +1,98 @@
+{
+  "plastic": {
+    "d_w": {
+      "mean_intra": 60.47,
+      "mean_inter": 427.41,
+      "sep_ratio": 7.0677
+    },
+    "d_raw": {
+      "mean_intra": 1507.62,
+      "mean_inter": 2845.16,
+      "sep_ratio": 1.8872,
+      "loo_1nn_correct": 32,
+      "loo_1nn_total": 32
+    },
+    "d_rel": {
+      "mean_intra": 738.86,
+      "mean_inter": 1974.52,
+      "sep_ratio": 2.6724,
+      "p_perm": 0.000999,
+      "loo_1nn_correct": 32,
+      "loo_1nn_total": 32,
+      "confusion": {
+        "env-cw": {
+          "env-cw": 8,
+          "env-ccw": 0,
+          "env-hotspot0": 0,
+          "env-hotspot8": 0
+        },
+        "env-ccw": {
+          "env-cw": 0,
+          "env-ccw": 8,
+          "env-hotspot0": 0,
+          "env-hotspot8": 0
+        },
+        "env-hotspot0": {
+          "env-cw": 0,
+          "env-ccw": 0,
+          "env-hotspot0": 8,
+          "env-hotspot8": 0
+        },
+        "env-hotspot8": {
+          "env-cw": 0,
+          "env-ccw": 0,
+          "env-hotspot0": 0,
+          "env-hotspot8": 8
+        }
+      }
+    }
+  },
+  "frozen": {
+    "d_w": {
+      "mean_intra": 0.0,
+      "mean_inter": 0.0,
+      "sep_ratio": null
+    },
+    "d_raw": {
+      "mean_intra": 1169.6,
+      "mean_inter": 1317.06,
+      "sep_ratio": 1.1261,
+      "loo_1nn_correct": 22,
+      "loo_1nn_total": 32
+    },
+    "d_rel": {
+      "mean_intra": 630.58,
+      "mean_inter": 650.35,
+      "sep_ratio": 1.0313,
+      "p_perm": 0.004995,
+      "loo_1nn_correct": 13,
+      "loo_1nn_total": 32,
+      "confusion": {
+        "env-cw": {
+          "env-cw": 5,
+          "env-ccw": 1,
+          "env-hotspot0": 1,
+          "env-hotspot8": 1
+        },
+        "env-ccw": {
+          "env-cw": 3,
+          "env-ccw": 1,
+          "env-hotspot0": 3,
+          "env-hotspot8": 1
+        },
+        "env-hotspot0": {
+          "env-cw": 1,
+          "env-ccw": 2,
+          "env-hotspot0": 3,
+          "env-hotspot8": 2
+        },
+        "env-hotspot8": {
+          "env-cw": 2,
+          "env-ccw": 1,
+          "env-hotspot0": 1,
+          "env-hotspot8": 4
+        }
+      }
+    }
+  }
+}

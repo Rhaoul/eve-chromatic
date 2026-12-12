@@ -1,5 +1,11 @@
 # Journal de recherche
 
+## 2026-12-12 — PASS 05 / E4 Individuation (clôture E4, levée des prérequis E5)
+
+- Campagne pré-enregistrée (`d7f1ac3`) de 64 trajectoires continues sur 896 ticks (`4` environnements stochastiques appariés à 128 impulsions × `8` graines inédites `601..608` × `2` bras `plastic` / `frozen`, latence de 256 ticks de silence, puis batterie commune de 4 sondes). Conservation exacte `64/64`, parité bit à bit C99 (GCC 16.1.0) / Python 3.12.9 sur `526 336` octets. Voir [rapport PASS 05](reports/PASS_05_INDIVIDUATION.md).
+- **Tous les critères pré-enregistrés sont satisfaits :** sur la réponse relative à la ligne de base pré-sonde `D_rel` (purement comportementale, sans accès à `w_L`), `plastic` atteint **`sep_ratio = 2,6724`** (`p_perm = 0,000999`) et **32 / 32 (100 %)** en classification aveugle LOO-1NN (zéro confusion sur la matrice 4×4), contre **`sep_ratio = 1,0313`** et **13 / 32 (40,6 %)** pour `frozen`. Sur les poids internes `w_L`, `sep_ratio = 7,0677`.
+- **Clôture E4 :** la lignée principale E0 → E1 → E2 → E3 → E4 est complète. Les prérequis E3/E4 de [La Chambre d’écho](../missions/E5_CHAMBRE_ECHO.md) sont désormais satisfaits pour engager **E5 (Symbiosis)** et la jonction avec `docs/e5-chambre-echo`.
+
 ## 2026-12-12 — PASS 04 / E3 Memory (rétention structurale, mémoire métabolique et limites du rappel)
 
 - Campagne pré-enregistrée (`fa2284d`) de 300 trajectoires continues sur 896 ticks (`5` histoires × `10` latences `lat-silence`, `lat-famine`, `8` graines `lat-noise` × `3` bras `memory` / `reset` / `frozen` × `2` sondes finales communes). Conservation exacte `300/300`, contrôle `reset` `D_L1 == 0` sur `60/60` paires, parité bit à bit C99 (GCC 16.1.0) / Python 3.12.9 sur `2 467 200` octets. Voir [rapport PASS 04](reports/PASS_04_MEMORY.md).
