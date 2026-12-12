@@ -1,0 +1,16 @@
+confirmation.json text eol=lf
+selection.json text eol=lf
+robustness.json text eol=lf
+catalogue_abstention.json text eol=lf
+weak_copy_duration.json text eol=lf
+calibration_*.json text eol=lf
+safety_*.json text eol=lf
+large_frozen_test.json text eol=lf
+weak_law_transfer.json text eol=lf
+changing_delay.json text eol=lf
+sliding_window.json text eol=lf
+window_sizes.json text eol=lf
+three_choices.json text eol=lf
+two_choices.json text eol=lf
+window_3072.json text eol=lf
+sliced_probe.json text eol=lf

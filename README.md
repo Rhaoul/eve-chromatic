@@ -39,7 +39,8 @@ make verify-pass01
 - [Manifeste](docs/MANIFESTE.md) : axiomes et identité du jeu.
 - [Architecture et habitat](docs/ARCHITECTURE.md) : contraintes, frontières et héritage.
 - [Protocoles et feuille de route](docs/EXPERIMENTS.md) : E0 à E6, contrôles et critères.
-- [Mission Codex PASS 01](missions/PASS_01_GENESIS.md) : prochaine itération concrète.
+- [Mission Codex PASS 01](missions/PASS_01_GENESIS.md) : caractérisation E0 et diagnostic GBC (livrée).
+- [Banc E5 — La Chambre d’écho](missions/E5_CHAMBRE_ECHO.md) : instrumentation de contingence et mesures SM83 en banc isolé (hors noyau).
 - [Journal](docs/JOURNAL.md) : état des preuves et décisions.
 - [AGENTS.md](AGENTS.md) : règles de travail pour agents et contributeurs.
 
