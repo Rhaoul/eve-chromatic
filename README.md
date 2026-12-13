@@ -19,6 +19,7 @@ EVE est un projet de jeu expérimental et de recherche en vie artificielle, dest
 | **E4 Individuation** | [PASS 05](docs/reports/PASS_05_INDIVIDUATION.md) | 4 environnements stochastiques appariés (128 impulsions, 256 ticks de silence) : `sep_ratio = 2,6724` (`p = 0,000999`) et `32/32` LOO-1NN comportemental sur `D_rel` (vs `1,0313` / `13/32` en `frozen`). |
 | **E5 Symbiosis** | [Chambre d'écho](missions/E5_CHAMBRE_ECHO.md) · [PASS 06](docs/reports/PASS_06_SYMBIOSIS.md) | Contrôle de rejeu exact couplé au canal moteur réel de l'anneau (`64/64` sélections `ℓ* = 3`, contraste `+0,0672`) ; coexistence SM83 complète (`eve_e5.gbc`, `38,9 %` de 6 trames à `9,955` ticks/s). |
 | **E6 Embodiment** | [PASS 07](docs/reports/PASS_07_EMBODIMENT.md) | ROM MBC5 + 8 Kio SRAM (`make gbc-e6`, `6 412` o ROM banque 0, `637` o WRAM+pile), format `"EVE1"` + CRC-16 + double slot ping-pong : `176/176` coupures simulées et 3 sessions `.sav` validées sous PyBoy. |
+| **PASS 08 (Boucle fermée)** | [PASS 08](docs/reports/PASS_08_CLOSED_LOOP.md) | Oubli EWMA 16 bits + abstention (`0,00 %` faux verrouillages sur 4 contrôles) + rétroaction motrice cellule `8` (`C_x8 = +1,9104`, `p = 0,000999`, réadaptation `59/64` en bascule/reconnexion) ; cible isolée SM83 `make gbc-p08` (`42,69 %` de 6 trames, `470` o WRAM+pile). |
 
 ## Démarrage et vérifications (PC)
 
@@ -27,7 +28,7 @@ Sur Linux/MSYS2 avec GNU Make, un compilateur C99 et Python 3 :
 make test
 make test-storage
 make sanitize
-make verify-pass01 verify-pass01b verify-pass02 verify-pass02b verify-pass03 verify-pass04 verify-pass05 verify-pass06
+make verify-pass01 verify-pass01b verify-pass02 verify-pass02b verify-pass03 verify-pass04 verify-pass05 verify-pass06 verify-pass08
 ```
 
 Sur Windows avec GCC ou Clang sans Make :
@@ -46,6 +47,7 @@ make gbc      # ROM diagnostic témoin E0 (PASS 01)
 make gbc-e2   # ROM interactive E2 en tuiles (4 palettes CGB)
 make gbc-e5   # ROM coexistence E2/E4 + prédicteur E5 temps réel
 make gbc-e6   # ROM candidate MBC5 + 8 Kio SRAM avec sauvegarde START (PASS 07)
+make gbc-p08  # ROM isolée boucle fermée E5 → canal moteur + oubli/abstention (PASS 08)
 ```
 
 ## Documents de référence

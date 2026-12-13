@@ -1,5 +1,15 @@
 # Journal de recherche
 
+## 2026-12-13 — PASS 08 / Boucle fermée relationnelle (oubli, abstention et rétroaction motrice SM83)
+
+- Campagne pré-enregistrée (`a86aa24`) en deux volets dotant le prédicteur E5 d'un **oubli exponentiel 16 bits** (`err_ewma[9]`, `τ = 128` ticks), d'une **porte d'abstention à hystérésis** (`M_on = 1536`, `M_off = 768`, `K = 16`) et d'une **rétroaction motrice bornée sur la cellule `8`** (`u[8] = 64 + (omega >> 2)`), sans étiquette de source. Voir [rapport PASS 08](reports/PASS_08_CLOSED_LOOP.md).
+- **Volet A (`896` essais, `64` graines inédites `801..864`, parité C99 / Python sur `75 776` o, conservation `896/896`, viabilité `100 %`) :**
+  - **A1 (stationnaire apparié)** : `64 / 64` verrouillages `ℓ = 3` en `reactive-d3` (`omega` fin moy. `201,77`) et **`0,00 %` de faux verrouillages** sur chacun des 4 contrôles (`replay-exact`, `shifted`, `periodic`, `noise`).
+  - **Conséquence fonctionnelle (`closed-loop` vs ablation `open-loop`)** : contraste moteur **`C_x8 = +1,9104`** (IC 95 % `[+1,4076 ; +2,4132]`, `p_perm = 0,000999`), `C_em = +0,0493`, `C_dw = +28,97` (`60,78` vs `31,81`) et sonde post-session à `omega = 0` **`C_dprobe = +23,33`** (`39,84` vs `16,52`).
+  - **A2 (interventions)** : `switch-d3-d5` **`59 / 64`** (`108,8` ticks moy.) et `decouple-reconnect` **`62 / 64` → `59 / 64`** en `closed-loop` (vs `64/64` en `open-loop`, limite dynamique due au surcroît de charge réfractaire locale sur `5/64` graines).
+- **Volet B (cible isolée SM83 `eve_p08.gbc`, PyBoy 2.9.0 CGB vitesse normale ; `eve_e6.gbc` et `storage.c` v1 intacts) :** parité 3 voies exacte sur `144` o en boucle fermée verrouillée (`active_lag = 3`, `omega = 140`), ROM banque 0 `5 383` o, WRAM basse `339` o + `131` o pile (total `470` o = 11,5 % de 4 Kio), coût cumulé par tick `≤ 179 892` T-cycles (**42,69 %** de 6 trames), cadence **`9,95455` ticks/s** et `64/64` contrôles VRAM conformes.
+- **Prochaine étape (PASS 09) :** expression Chromatic en tuiles et synthèse sonore 8-bit APU dérivée des variables actives (`x`, `r`, `e`, `w_L`, `omega`), sans scripts narratifs.
+
 ## 2026-12-13 — PASS 07 / E6 Embodiment (persistance MBC5+SRAM et validation émulateur)
 
 - Campagne pré-enregistrée (`a39caae`) validant la persistance cartouche **MBC5 + 8 Kio SRAM + Battery (`0x1B`)** en format binaire explicite versionné (`"EVE1"`, v1, `162` o de payload petit-boutiste, **CRC-16/CCITT-FALSE**, double slot ping-pong `0xA000`/`0xA100` avec compteur monotone et commit atomique sur l'octet `0`). Voir [rapport PASS 07](reports/PASS_07_EMBODIMENT.md).

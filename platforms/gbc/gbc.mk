@@ -6,7 +6,7 @@ PARITY_DIR := build/gbc-parity
 GBC_FLAGS := -msm83:gb -debug -Wf--std-c99 -Icore
 GBC_OBJECTS := $(GBC_DIR)/eve.o $(GBC_DIR)/main.o $(GBC_DIR)/parity.o
 
-.PHONY: gbc gbc-reference gbc-compare gbc-e2 gbc-e5 gbc-e6
+.PHONY: gbc gbc-reference gbc-compare gbc-e2 gbc-e5 gbc-e6 gbc-p08
 gbc: $(GBC_DIR)/eve.gbc
 	test "$$(wc -c < $<)" -eq 32768
 
@@ -19,6 +19,9 @@ gbc-e5: $(GBC_DIR)/eve_e5.gbc
 gbc-e6: $(GBC_DIR)/eve_e6.gbc
 	test "$$(wc -c < $<)" -eq 32768
 
+gbc-p08: $(GBC_DIR)/eve_p08.gbc
+	test "$$(wc -c < $<)" -eq 32768
+
 $(GBC_DIR)/eve_e2.gbc: $(GBC_SRC)/e2_main.c $(GBC_SRC)/gbc.mk | $(GBC_DIR)
 	"$(LCC)" -msm83:gb -debug -Wl-m -Wm-yS -Wm-yC -Wm-yo2 -Wm-yt0 -Wf--std-c99 -DE2_GBC -o $@ $<
 
@@ -27,6 +30,9 @@ $(GBC_DIR)/eve_e5.gbc: $(GBC_SRC)/e5_main.c $(GBC_SRC)/gbc.mk | $(GBC_DIR)
 
 $(GBC_DIR)/eve_e6.gbc: $(GBC_SRC)/e6_main.c $(GBC_SRC)/storage.c $(GBC_SRC)/storage.h $(GBC_SRC)/gbc.mk | $(GBC_DIR)
 	"$(LCC)" -msm83:gb -debug -Wl-m -Wm-yS -Wm-yC -Wm-yo2 -Wm-yt0x1B -Wm-ya1 -Wf--std-c99 -I$(GBC_SRC) -o $@ $(GBC_SRC)/e6_main.c $(GBC_SRC)/storage.c
+
+$(GBC_DIR)/eve_p08.gbc: $(GBC_SRC)/p08_main.c $(GBC_SRC)/gbc.mk | $(GBC_DIR)
+	"$(LCC)" -msm83:gb -debug -Wl-m -Wm-yS -Wm-yC -Wm-yo2 -Wm-yt0 -Wf--std-c99 -DP08_GBC -o $@ $<
 
 $(GBC_DIR) $(PARITY_DIR):
 	mkdir -p $@
