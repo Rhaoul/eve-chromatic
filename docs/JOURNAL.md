@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## 2026-12-14 — PASS 09 / Expression Chromatic (anneau en tuiles CGB + synthèse APU 4 canaux)
+
+- Campagne pré-enregistrée (`c547ab1`) sur cible isolée `make gbc-p09` ([p09_main.c](../platforms/gbc/p09_main.c) ; `eve_e6.gbc`, `eve_p08.gbc` et `storage.c` v1 intacts) ajoutant une projection en lecture seule (zéro script narratif, zéro badge) : anneau organique 16 cellules + arêtes `w_L` + palettes dynamiques `(e, r)` + halo `omega` (bascule `SELECT` vers vue diagnostic) et synthèse matérielle APU 8-bit sur les 4 canaux (`CH1` moteur/`omega`, `CH2` biais `w_L`/volume `e`, `CH3` Wave RAM vivante `x[0..15]`, `CH4` bruit réfractaire `r`, mute `B`). Voir [rapport PASS 09](reports/PASS_09_EXPRESSION.md).
+- **Invariance et signatures (PyBoy 2.9.0 `sound_emulated=True`) :** parité 3 voies exacte sur `144` o identique à PASS 08 ; en `reactive-d3` live (`A`, `220` ticks), `active_lag = 3`, `omega = 201,28`, halo VRAM `6,84`, sweep CH1 `100 %`, duty `50 %`, vs `replay-exact` (`active_lag = 255`, halo `0,0`, sweep `0 %`, duty `12,5 %`) ; en `famine` (`BAS`), `NR22` chute de `10,53` à `4,28` et le `RMS` audio de `10,36` à `4,26` ; sous `B` (mute), `NR51 = 0x00` et `RMS = 0,0` exact.
+- **Budgets SM83 (4 canaux APU + anneau en tuiles) :** ROM banque 0 `7 093` o (43 %), WRAM basse `341` o + pile `139` o (`480` o = 11,7 % de 4 Kio), coût cumulé par tick `≤ 219 932` T-cycles (**52,20 %** de 6 trames), cadence exacte **`[6, 6]` trames (`9,95466` ticks/s)** et `64/64` contrôles VRAM conformes. Lanceur interactif ajouté (`experiments/play_p09.py`).
+- **Prochaine étape (PASS 10) :** écoute interactive de `eve_p09.gbc`, puis unification éventuelle en ROM candidate MBC5+SRAM (`"EVE1"` v2) prête pour la validation physique sur Chromatic.
+
 ## 2026-12-13 — PASS 08 / Boucle fermée relationnelle (oubli, abstention et rétroaction motrice SM83)
 
 - Campagne pré-enregistrée (`a86aa24`) en deux volets dotant le prédicteur E5 d'un **oubli exponentiel 16 bits** (`err_ewma[9]`, `τ = 128` ticks), d'une **porte d'abstention à hystérésis** (`M_on = 1536`, `M_off = 768`, `K = 16`) et d'une **rétroaction motrice bornée sur la cellule `8`** (`u[8] = 64 + (omega >> 2)`), sans étiquette de source. Voir [rapport PASS 08](reports/PASS_08_CLOSED_LOOP.md).
