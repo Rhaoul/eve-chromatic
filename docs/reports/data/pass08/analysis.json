@@ -1,0 +1,396 @@
+{
+  "a1": {
+    "closed-loop": {
+      "reactive-d3": {
+        "active_lag_counts": {
+          "3": 64
+        },
+        "lag3_hits": 64,
+        "abstention_hits": 0,
+        "false_lock_rate_128_512": {
+          "mean": 0.984253,
+          "sd": 0.040056,
+          "ci95_low": 0.974247,
+          "ci95_high": 0.994259
+        },
+        "mean_x8_256_512": {
+          "mean": 70.409851,
+          "sd": 2.343162,
+          "ci95_low": 69.824547,
+          "ci95_high": 70.995155
+        },
+        "em_rate_256_512": {
+          "mean": 0.483948,
+          "sd": 0.023696,
+          "ci95_low": 0.478029,
+          "ci95_high": 0.489867
+        },
+        "omega_end_mean": 201.77
+      },
+      "replay-exact": {
+        "active_lag_counts": {
+          "255": 64
+        },
+        "lag3_hits": 0,
+        "abstention_hits": 64,
+        "false_lock_rate_128_512": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "mean_x8_256_512": {
+          "mean": 68.281128,
+          "sd": 0.968982,
+          "ci95_low": 68.039083,
+          "ci95_high": 68.523173
+        },
+        "em_rate_256_512": {
+          "mean": 0.42395,
+          "sd": 0.020363,
+          "ci95_low": 0.418864,
+          "ci95_high": 0.429037
+        },
+        "omega_end_mean": 0.0
+      },
+      "shifted": {
+        "active_lag_counts": {
+          "255": 64
+        },
+        "lag3_hits": 0,
+        "abstention_hits": 64,
+        "false_lock_rate_128_512": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "mean_x8_256_512": {
+          "mean": 68.498047,
+          "sd": 0.770792,
+          "ci95_low": 68.305509,
+          "ci95_high": 68.690585
+        },
+        "em_rate_256_512": {
+          "mean": 0.433716,
+          "sd": 0.016381,
+          "ci95_low": 0.429624,
+          "ci95_high": 0.437808
+        },
+        "omega_end_mean": 0.0
+      },
+      "periodic": {
+        "active_lag_counts": {
+          "255": 64
+        },
+        "lag3_hits": 0,
+        "abstention_hits": 64,
+        "false_lock_rate_128_512": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "mean_x8_256_512": {
+          "mean": 68.505798,
+          "sd": 0.781411,
+          "ci95_low": 68.310608,
+          "ci95_high": 68.700989
+        },
+        "em_rate_256_512": {
+          "mean": 0.433533,
+          "sd": 0.016711,
+          "ci95_low": 0.429358,
+          "ci95_high": 0.437707
+        },
+        "omega_end_mean": 0.0
+      },
+      "noise": {
+        "active_lag_counts": {
+          "255": 64
+        },
+        "lag3_hits": 0,
+        "abstention_hits": 64,
+        "false_lock_rate_128_512": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "mean_x8_256_512": {
+          "mean": 68.493958,
+          "sd": 0.761475,
+          "ci95_low": 68.303747,
+          "ci95_high": 68.684168
+        },
+        "em_rate_256_512": {
+          "mean": 0.433777,
+          "sd": 0.017026,
+          "ci95_low": 0.429524,
+          "ci95_high": 0.43803
+        },
+        "omega_end_mean": 0.0
+      },
+      "pairs_reactive_minus_replay": {
+        "dx8": {
+          "mean": 2.128723,
+          "sd": 2.423697,
+          "ci95_low": 1.523302,
+          "ci95_high": 2.734145
+        },
+        "dem": {
+          "mean": 0.059998,
+          "sd": 0.030737,
+          "ci95_low": 0.05232,
+          "ci95_high": 0.067675
+        },
+        "dw": {
+          "mean": 60.78125,
+          "sd": 26.464993,
+          "ci95_low": 54.170492,
+          "ci95_high": 67.392008
+        },
+        "dprobe": {
+          "mean": 39.84375,
+          "sd": 27.718665,
+          "ci95_low": 32.919833,
+          "ci95_high": 46.767667
+        }
+      }
+    },
+    "open-loop": {
+      "reactive-d3": {
+        "active_lag_counts": {
+          "3": 64
+        },
+        "lag3_hits": 64,
+        "abstention_hits": 0,
+        "false_lock_rate_128_512": {
+          "mean": 0.984253,
+          "sd": 0.040056,
+          "ci95_low": 0.974247,
+          "ci95_high": 0.994259
+        },
+        "mean_x8_256_512": {
+          "mean": 68.501831,
+          "sd": 0.756186,
+          "ci95_low": 68.312941,
+          "ci95_high": 68.690721
+        },
+        "em_rate_256_512": {
+          "mean": 0.43457,
+          "sd": 0.016877,
+          "ci95_low": 0.430355,
+          "ci95_high": 0.438786
+        },
+        "omega_end_mean": 195.62
+      },
+      "replay-exact": {
+        "active_lag_counts": {
+          "255": 64
+        },
+        "lag3_hits": 0,
+        "abstention_hits": 64,
+        "false_lock_rate_128_512": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "mean_x8_256_512": {
+          "mean": 68.283508,
+          "sd": 0.965414,
+          "ci95_low": 68.042355,
+          "ci95_high": 68.524661
+        },
+        "em_rate_256_512": {
+          "mean": 0.423889,
+          "sd": 0.020529,
+          "ci95_low": 0.418761,
+          "ci95_high": 0.429017
+        },
+        "omega_end_mean": 0.0
+      },
+      "shifted": {
+        "active_lag_counts": {
+          "255": 64
+        },
+        "lag3_hits": 0,
+        "abstention_hits": 64,
+        "false_lock_rate_128_512": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "mean_x8_256_512": {
+          "mean": 68.502686,
+          "sd": 0.754303,
+          "ci95_low": 68.314266,
+          "ci95_high": 68.691105
+        },
+        "em_rate_256_512": {
+          "mean": 0.433899,
+          "sd": 0.016371,
+          "ci95_low": 0.429809,
+          "ci95_high": 0.437988
+        },
+        "omega_end_mean": 0.0
+      },
+      "periodic": {
+        "active_lag_counts": {
+          "255": 64
+        },
+        "lag3_hits": 0,
+        "abstention_hits": 64,
+        "false_lock_rate_128_512": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "mean_x8_256_512": {
+          "mean": 68.505798,
+          "sd": 0.781411,
+          "ci95_low": 68.310608,
+          "ci95_high": 68.700989
+        },
+        "em_rate_256_512": {
+          "mean": 0.433533,
+          "sd": 0.016711,
+          "ci95_low": 0.429358,
+          "ci95_high": 0.437707
+        },
+        "omega_end_mean": 0.0
+      },
+      "noise": {
+        "active_lag_counts": {
+          "255": 64
+        },
+        "lag3_hits": 0,
+        "abstention_hits": 64,
+        "false_lock_rate_128_512": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0
+        },
+        "mean_x8_256_512": {
+          "mean": 68.493958,
+          "sd": 0.761475,
+          "ci95_low": 68.303747,
+          "ci95_high": 68.684168
+        },
+        "em_rate_256_512": {
+          "mean": 0.433777,
+          "sd": 0.017026,
+          "ci95_low": 0.429524,
+          "ci95_high": 0.43803
+        },
+        "omega_end_mean": 0.0
+      },
+      "pairs_reactive_minus_replay": {
+        "dx8": {
+          "mean": 0.218323,
+          "sd": 1.163511,
+          "ci95_low": -0.072314,
+          "ci95_high": 0.508959
+        },
+        "dem": {
+          "mean": 0.010681,
+          "sd": 0.026587,
+          "ci95_low": 0.00404,
+          "ci95_high": 0.017322
+        },
+        "dw": {
+          "mean": 31.8125,
+          "sd": 15.811263,
+          "ci95_low": 27.862964,
+          "ci95_high": 35.762036
+        },
+        "dprobe": {
+          "mean": 16.515625,
+          "sd": 8.199869,
+          "ci95_low": 14.467359,
+          "ci95_high": 18.563891
+        }
+      }
+    }
+  },
+  "a2": {
+    "closed-loop": {
+      "switch_d3_d5": {
+        "lag3_at_512": 64,
+        "lag5_at_1024": 59,
+        "switch_latency_mean": 108.8,
+        "switch_latency_max": 163,
+        "lag5_tail_rate": 0.921875
+      },
+      "decouple_reconnect": {
+        "lag3_at_512": 64,
+        "abstain_at_1024": 62,
+        "lag3_at_1536": 59,
+        "unlock_latency_mean": 170.27,
+        "relock_latency_mean": 109.08
+      }
+    },
+    "open-loop": {
+      "switch_d3_d5": {
+        "lag3_at_512": 64,
+        "lag5_at_1024": 64,
+        "switch_latency_mean": 112.41,
+        "switch_latency_max": 214,
+        "lag5_tail_rate": 1.0
+      },
+      "decouple_reconnect": {
+        "lag3_at_512": 64,
+        "abstain_at_1024": 64,
+        "lag3_at_1536": 64,
+        "unlock_latency_mean": 163.22,
+        "relock_latency_mean": 110.41
+      }
+    }
+  },
+  "contrasts_closed_minus_open": {
+    "dx8": {
+      "mean": 1.9104,
+      "sd": 2.012677,
+      "ci95_low": 1.407649,
+      "ci95_high": 2.413152,
+      "p_perm": 0.000999
+    },
+    "dem": {
+      "mean": 0.049316,
+      "sd": 0.01786,
+      "ci95_low": 0.044855,
+      "ci95_high": 0.053778,
+      "p_perm": 0.000999
+    },
+    "dw": {
+      "mean": 28.96875,
+      "sd": 22.176757,
+      "ci95_low": 23.429161,
+      "ci95_high": 34.508339,
+      "p_perm": 0.000999
+    },
+    "dprobe": {
+      "mean": 23.328125,
+      "sd": 29.023283,
+      "ci95_low": 16.078325,
+      "ci95_high": 30.577925,
+      "p_perm": 0.000999
+    }
+  },
+  "criteria": {
+    "a1_lag3_ge_56": true,
+    "a1_false_lock_controls_le_5pct": true,
+    "a2_switch_lag5_ge_56": true,
+    "a2_decouple_abstain_ge_56": true,
+    "a2_reconnect_lag3_ge_56": true,
+    "c_x8_ci95_low_gt_0": true,
+    "c_x8_p_perm_lt_001": true
+  },
+  "raw_sha256": "011dc23df17454a9c16d24d7a1cb2585035db78c104ac0220b642d77aad5ec9c",
+  "raw_bytes": 75776,
+  "total_runs": 896
+}

@@ -1,0 +1,56 @@
+{
+  "rom_sha256": "694c0d2866e5c791a4a2b3340c8bd91919270f7fbd9787f8cd1cfca608453e13",
+  "parity_sha256": "385c1a6a03b7ab1fa77499c20782d9482d4ced1f1376f99f1b982d66822d7220",
+  "parity_bytes": 144,
+  "boot_active_lag": 3,
+  "boot_omega": 140,
+  "initial_sp": "E000",
+  "static_end": "C1F3",
+  "stack_written_bytes": 131,
+  "paced_ticks": 64,
+  "vram_tile_checks": 64,
+  "intervals": 63,
+  "frames_min_max": [
+    6,
+    7
+  ],
+  "interval_t_cycles_min_max": [
+    421288,
+    421404
+  ],
+  "ticks_per_second": 9.95455,
+  "t_cycles": {
+    "e2_step": {
+      "min": 85984,
+      "max": 91984,
+      "mean": 88457.2
+    },
+    "e2_env_apply": {
+      "min": 6732,
+      "max": 6732,
+      "mean": 6732.0
+    },
+    "e5_closed_loop_step": {
+      "min": 38532,
+      "max": 40156,
+      "mean": 39017.3
+    },
+    "e2_render": {
+      "min": 40548,
+      "max": 43052,
+      "mean": 41904.2
+    }
+  },
+  "total_per_tick_t_cycles": {
+    "min": 173548,
+    "max": 179892,
+    "mean": 176110.8,
+    "pct_of_6_frames_max": 42.69
+  },
+  "vblank_during_call": {
+    "e2_step": 64,
+    "e2_env_apply": 0,
+    "e5_closed_loop_step": 13,
+    "e2_render": 51
+  }
+}

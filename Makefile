@@ -4,7 +4,7 @@ CPPFLAGS ?=
 CORE = core/eve.c
 HDR = core/eve.h
 PYTHON ?= python3
-.PHONY: all test test-storage sanitize demo runner campaign basins verify-pass01 pass01b verify-pass01b pass02 verify-pass02 pass02b verify-pass02b pass03 verify-pass03 pass04 verify-pass04 pass05 verify-pass05 pass06 verify-pass06 clean
+.PHONY: all test test-storage sanitize demo runner campaign basins verify-pass01 pass01b verify-pass01b pass02 verify-pass02 pass02b verify-pass02b pass03 verify-pass03 pass04 verify-pass04 pass05 verify-pass05 pass06 verify-pass06 pass08 verify-pass08 clean
 all: build/test_eve build/eve_demo
 build:
 	mkdir -p build
@@ -89,6 +89,14 @@ pass06: build/eve_pass06
 verify-pass06: pass06
 	cmp build/pass06/summary.csv docs/reports/data/pass06/summary.csv
 	cmp build/pass06/analysis.json docs/reports/data/pass06/analysis.json
+build/eve_pass08: $(HDR) platforms/native/pass08_runner.c | build
+	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c99 -Icore platforms/native/pass08_runner.c -o $@
+pass08: build/eve_pass08
+	$(PYTHON) experiments/e5_pass08.py --runner ./build/eve_pass08 --out build/pass08
+verify-pass08: pass08
+	cmp build/pass08/a1_summary.csv docs/reports/data/pass08/a1_summary.csv
+	cmp build/pass08/a2_summary.csv docs/reports/data/pass08/a2_summary.csv
+	cmp build/pass08/analysis.json docs/reports/data/pass08/analysis.json
 clean:
 	rm -rf build
 
