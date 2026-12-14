@@ -1,8 +1,8 @@
 """Launch eve_p09.gbc interactively in PyBoy (window + 4-channel GBC APU audio).
 
 Controls (PyBoy default keyboard mapping):
-  A      (Z / A)      : stimulus pulse on sensory cell 0
-  B      (X / S)      : toggle hardware audio mute (NR51)
+  A      (A key)      : stimulus pulse on sensory cell 0
+  B      (S key)      : toggle hardware audio mute (NR51)
   LEFT / RIGHT (Arrows): drive directional wave along the 16-cell ring
   DOWN   (Down Arrow) : induce famine (regen = 0)
   SELECT (Backspace)  : toggle organic ring view <-> 4-row diagnostic view
@@ -22,8 +22,8 @@ def main():
         "rom",
         type=Path,
         nargs="?",
-        default=Path("build/p09-gbc/eve_p09.gbc"),
-        help="Path to eve_p09.gbc (default: build/p09-gbc/eve_p09.gbc)",
+        default=Path("build/gbc/eve_p09.gbc"),
+        help="Path to eve_p09.gbc (default: build/gbc/eve_p09.gbc)",
     )
     parser.add_argument("--scale", type=int, default=4, help="Window scale factor")
     args = parser.parse_args()
