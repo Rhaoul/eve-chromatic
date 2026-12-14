@@ -1,0 +1,110 @@
+{
+  "rom_sha256": "b484d62a19e1e449e4024a8a7cfe905b6378e38ddab7995eee61adf9c60914b0",
+  "parity_sha256": "385c1a6a03b7ab1fa77499c20782d9482d4ced1f1376f99f1b982d66822d7220",
+  "parity_bytes": 144,
+  "boot_active_lag": 3,
+  "boot_omega": 140,
+  "initial_sp": "E000",
+  "static_end": "C1F5",
+  "stack_written_bytes": 139,
+  "paced_ticks": 64,
+  "vram_tile_checks": 64,
+  "wave_ram_checks": 1,
+  "select_view_toggle_ok": true,
+  "mute_nr51": 0,
+  "mute_rms": 0.0,
+  "active_rms_mean": 8.637,
+  "intervals": 63,
+  "frames_min_max": [
+    6,
+    6
+  ],
+  "interval_t_cycles_min_max": [
+    421144,
+    421440
+  ],
+  "ticks_per_second": 9.95466,
+  "t_cycles": {
+    "e2_step": {
+      "min": 85984,
+      "max": 91984,
+      "mean": 88633.4
+    },
+    "e2_env_apply": {
+      "min": 6732,
+      "max": 6732,
+      "mean": 6732.0
+    },
+    "e5_closed_loop_step": {
+      "min": 38532,
+      "max": 40160,
+      "mean": 39055.6
+    },
+    "p09_render": {
+      "min": 53324,
+      "max": 55932,
+      "mean": 54924.1
+    },
+    "p09_audio_step": {
+      "min": 26672,
+      "max": 26872,
+      "mean": 26797.4
+    }
+  },
+  "total_per_tick_t_cycles": {
+    "min": 213268,
+    "max": 219932,
+    "mean": 216142.5,
+    "pct_of_6_frames_max": 52.2
+  },
+  "vblank_during_call": {
+    "e2_step": 64,
+    "e2_env_apply": 0,
+    "e5_closed_loop_step": 15,
+    "p09_render": 48,
+    "p09_audio_step": 64
+  },
+  "regime_signatures": {
+    "reactive_d3": {
+      "final_active_lag": 3,
+      "omega_mean": 201.28,
+      "halo_tile_mean": 6.84,
+      "nr10_sweep_nonzero_frac": 1.0,
+      "nr11_duty_mean": 2.0,
+      "nr22_vol_mean": 10.0,
+      "mean_e_end": 173.94,
+      "pcm_rms_mean": 10.362
+    },
+    "replay_exact": {
+      "final_active_lag": 255,
+      "omega_mean": 0.0,
+      "halo_tile_mean": 0.0,
+      "nr10_sweep_nonzero_frac": 0.0,
+      "nr11_duty_mean": 0.0,
+      "nr22_vol_mean": 10.531,
+      "mean_e_end": 180.5,
+      "pcm_rms_mean": 10.348
+    },
+    "famine": {
+      "final_active_lag": 255,
+      "omega_mean": 0.0,
+      "halo_tile_mean": 0.0,
+      "nr10_sweep_nonzero_frac": 0.0,
+      "nr11_duty_mean": 0.0,
+      "nr22_vol_mean": 4.281,
+      "mean_e_end": 21.69,
+      "pcm_rms_mean": 4.262
+    },
+    "tape_len": 220,
+    "tape_sha256": "5292c8755c00e2cc5fe0d0189ed1fb090bb07608961bb856439bfc65fb03485b"
+  },
+  "criteria": {
+    "parity_3way_144B": true,
+    "reactive_sweep_and_halo_active": true,
+    "replay_sweep_and_halo_silent": true,
+    "famine_ch2_vol_drops": true,
+    "mute_exact_zero_pcm": true,
+    "cpu_le_55pct": true,
+    "vram_64_of_64": true
+  }
+}

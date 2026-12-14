@@ -20,6 +20,7 @@ EVE est un projet de jeu expérimental et de recherche en vie artificielle, dest
 | **E5 Symbiosis** | [Chambre d'écho](missions/E5_CHAMBRE_ECHO.md) · [PASS 06](docs/reports/PASS_06_SYMBIOSIS.md) | Contrôle de rejeu exact couplé au canal moteur réel de l'anneau (`64/64` sélections `ℓ* = 3`, contraste `+0,0672`) ; coexistence SM83 complète (`eve_e5.gbc`, `38,9 %` de 6 trames à `9,955` ticks/s). |
 | **E6 Embodiment** | [PASS 07](docs/reports/PASS_07_EMBODIMENT.md) | ROM MBC5 + 8 Kio SRAM (`make gbc-e6`, `6 412` o ROM banque 0, `637` o WRAM+pile), format `"EVE1"` + CRC-16 + double slot ping-pong : `176/176` coupures simulées et 3 sessions `.sav` validées sous PyBoy. |
 | **PASS 08 (Boucle fermée)** | [PASS 08](docs/reports/PASS_08_CLOSED_LOOP.md) | Oubli EWMA 16 bits + abstention (`0,00 %` faux verrouillages sur 4 contrôles) + rétroaction motrice cellule `8` (`C_x8 = +1,9104`, `p = 0,000999`, réadaptation `59/64` en bascule/reconnexion) ; cible isolée SM83 `make gbc-p08` (`42,69 %` de 6 trames, `470` o WRAM+pile). |
+| **PASS 09 (Expression Chromatic)** | [PASS 09](docs/reports/PASS_09_EXPRESSION.md) | Projection lecture seule en anneau CGB (bascule `SELECT`) + synthèse APU 8-bit 4 canaux (`CH1` moteur/`omega`, `CH2` `w_L`/`e`, `CH3` Wave RAM `x[0..15]`, `CH4` `r`, mute `B`) : parité `144` o invariante, signatures VRAM/APU/PCM distinctes (`reactive` / `replay` / `famine`), `make gbc-p09` (`52,20 %` de 6 trames, `[6, 6]` trames, `480` o WRAM+pile). |
 
 ## Démarrage et vérifications (PC)
 
@@ -48,6 +49,7 @@ make gbc-e2   # ROM interactive E2 en tuiles (4 palettes CGB)
 make gbc-e5   # ROM coexistence E2/E4 + prédicteur E5 temps réel
 make gbc-e6   # ROM candidate MBC5 + 8 Kio SRAM avec sauvegarde START (PASS 07)
 make gbc-p08  # ROM isolée boucle fermée E5 → canal moteur + oubli/abstention (PASS 08)
+make gbc-p09  # ROM isolée expression Chromatic : anneau tuiles + APU 4 canaux (PASS 09)
 ```
 
 ## Documents de référence
