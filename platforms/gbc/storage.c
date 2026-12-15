@@ -53,8 +53,8 @@ void eve_storage_encode_slot(uint8_t slot_buf[EVE_STORAGE_USED_LEN],
     for (i = 0u; i < EVE_STORAGE_PAYLOAD_LEN; ++i) {
         slot_buf[12u + i] = payload[i];
     }
-    crc = eve_crc16(slot_buf, 174u);
-    put_u16_le(slot_buf + 174, crc);
+    crc = eve_crc16(slot_buf, EVE_STORAGE_CRC_OFF);
+    put_u16_le(slot_buf + EVE_STORAGE_CRC_OFF, crc);
 }
 
 uint8_t eve_storage_validate_slot(const uint8_t *slot, uint32_t *seq_out) {
@@ -70,8 +70,8 @@ uint8_t eve_storage_validate_slot(const uint8_t *slot, uint32_t *seq_out) {
     }
     seq = get_u32_le(slot + 8);
     if (seq == 0u) return 0u;
-    stored_crc = get_u16_le(slot + 174);
-    calc_crc = eve_crc16(slot, 174u);
+    stored_crc = get_u16_le(slot + EVE_STORAGE_CRC_OFF);
+    calc_crc = eve_crc16(slot, EVE_STORAGE_CRC_OFF);
     if (stored_crc != calc_crc) return 0u;
     if (seq_out) *seq_out = seq;
     return 1u;

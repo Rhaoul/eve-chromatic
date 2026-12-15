@@ -1,0 +1,280 @@
+{
+  "rom_sha256": "78b284e24c5fb04a71bedaa443f464e2d41ee37decf6673869a8ca17772d0133",
+  "sav_sha256": "8c2fa456432e508919699e22b4a3cfce06d37856b1b1f3d48d67174e06ae2061",
+  "session1_cold_double_save": {
+    "mode": "cold_and_double_save",
+    "boot_meta": {
+      "last_seq": 0,
+      "last_slot": 255,
+      "boot_status": 0
+    },
+    "boot_tick": 0,
+    "boot_payload_sha256": "f0213880c5ddd937c33823be6431c715603c2a28ae56a6b9e0f1df0f61e10b05",
+    "static_end": "C218",
+    "save1_tick": 32,
+    "save1_meta": {
+      "last_seq": 1,
+      "last_slot": 0,
+      "boot_status": 0
+    },
+    "save1_payload_sha256": "441f39aed17e0d8ec94cc02e159379c2e22bcf17e1329e2dc115051ca4684a61",
+    "save2_tick": 48,
+    "save2_meta": {
+      "last_seq": 2,
+      "last_slot": 1,
+      "boot_status": 0
+    },
+    "save2_payload_sha256": "bce2ffe43e8df446120c29e9cad294907e35f985f8c54f84a29f9f731edb372c",
+    "continued_tick": 64,
+    "continued_payload_sha256": "c85c91b5eff66c6002380eeac8a5661e735836a90d394d1081a5e6f0f0d6162e",
+    "stack_written_bytes": 244,
+    "vram_tile_checks": 63,
+    "t_cycles": {
+      "p10_load_state": {
+        "min": 8964,
+        "max": 8964,
+        "mean": 8964.0,
+        "calls": 1
+      },
+      "p10_save_state": {
+        "min": 496772,
+        "max": 497372,
+        "mean": 497072.0,
+        "calls": 2
+      },
+      "e2_step": {
+        "min": 85496,
+        "max": 92248,
+        "mean": 88262.5,
+        "calls": 64
+      },
+      "e2_env_apply": {
+        "min": 6732,
+        "max": 6740,
+        "mean": 6734.6,
+        "calls": 64
+      },
+      "e5_closed_loop_step": {
+        "min": 38532,
+        "max": 40420,
+        "mean": 39227.6,
+        "calls": 64
+      },
+      "p10_render": {
+        "min": 45180,
+        "max": 49204,
+        "mean": 46644.0,
+        "calls": 63
+      },
+      "p10_audio_step": {
+        "min": 24572,
+        "max": 27808,
+        "mean": 26365.5,
+        "calls": 63
+      }
+    }
+  },
+  "session2_warm_resume": {
+    "mode": "warm_resume",
+    "boot_meta": {
+      "last_seq": 2,
+      "last_slot": 1,
+      "boot_status": 2
+    },
+    "boot_tick": 48,
+    "boot_payload_sha256": "bce2ffe43e8df446120c29e9cad294907e35f985f8c54f84a29f9f731edb372c",
+    "static_end": "C218",
+    "after_16_tick": 64,
+    "after_16_payload_sha256": "c85c91b5eff66c6002380eeac8a5661e735836a90d394d1081a5e6f0f0d6162e",
+    "stack_written_bytes": 129,
+    "vram_tile_checks": 15,
+    "t_cycles": {
+      "p10_load_state": {
+        "min": 606536,
+        "max": 606536,
+        "mean": 606536.0,
+        "calls": 1
+      },
+      "e2_step": {
+        "min": 85496,
+        "max": 88532,
+        "mean": 87098.5,
+        "calls": 16
+      },
+      "e2_env_apply": {
+        "min": 6740,
+        "max": 6740,
+        "mean": 6740.0,
+        "calls": 16
+      },
+      "e5_closed_loop_step": {
+        "min": 38644,
+        "max": 38760,
+        "mean": 38697.0,
+        "calls": 16
+      },
+      "p10_render": {
+        "min": 46424,
+        "max": 47100,
+        "mean": 46810.4,
+        "calls": 15
+      },
+      "p10_audio_step": {
+        "min": 24572,
+        "max": 27724,
+        "mean": 25585.6,
+        "calls": 15
+      }
+    }
+  },
+  "session3_corrupt_slot_b_fallback": {
+    "mode": "corrupt_slot_b",
+    "boot_meta": {
+      "last_seq": 1,
+      "last_slot": 0,
+      "boot_status": 1
+    },
+    "boot_tick": 32,
+    "boot_payload_sha256": "441f39aed17e0d8ec94cc02e159379c2e22bcf17e1329e2dc115051ca4684a61",
+    "static_end": "C218",
+    "stack_written_bytes": 129,
+    "vram_tile_checks": 3,
+    "t_cycles": {
+      "p10_load_state": {
+        "min": 606904,
+        "max": 606904,
+        "mean": 606904.0,
+        "calls": 1
+      },
+      "e2_step": {
+        "min": 86832,
+        "max": 90000,
+        "mean": 88840.0,
+        "calls": 4
+      },
+      "e2_env_apply": {
+        "min": 6732,
+        "max": 6732,
+        "mean": 6732.0,
+        "calls": 4
+      },
+      "e5_closed_loop_step": {
+        "min": 38800,
+        "max": 40340,
+        "mean": 39928.0,
+        "calls": 4
+      },
+      "p10_render": {
+        "min": 45704,
+        "max": 45820,
+        "mean": 45757.3,
+        "calls": 3
+      },
+      "p10_audio_step": {
+        "min": 26580,
+        "max": 27984,
+        "mean": 27073.3,
+        "calls": 3
+      }
+    }
+  },
+  "budget_and_latch": {
+    "static_end": "C218",
+    "stack_written_bytes": 131,
+    "paced_ticks": 64,
+    "vram_tile_checks": 64,
+    "short_tap_2frame_captured": true,
+    "select_view_toggle_ok": true,
+    "mute_nr51": 0,
+    "mute_rms": 0.0,
+    "frames_min_max": [
+      6,
+      6
+    ],
+    "interval_t_cycles_min_max": [
+      421124,
+      421396
+    ],
+    "ticks_per_second": 9.95467,
+    "t_cycles": {
+      "e2_step": {
+        "min": 86252,
+        "max": 92252,
+        "mean": 88901.4
+      },
+      "e2_env_apply": {
+        "min": 6732,
+        "max": 6732,
+        "mean": 6732.0
+      },
+      "e5_closed_loop_step": {
+        "min": 38532,
+        "max": 40444,
+        "mean": 39525.4
+      },
+      "p10_render": {
+        "min": 46324,
+        "max": 49204,
+        "mean": 47404.8
+      },
+      "p10_audio_step": {
+        "min": 19128,
+        "max": 27808,
+        "mean": 25404.5
+      }
+    },
+    "total_per_tick_t_cycles": {
+      "min": 198932,
+      "max": 212820,
+      "mean": 207968.0,
+      "pct_of_6_frames_max": 50.51
+    }
+  },
+  "regime_signatures": {
+    "reactive_d3": {
+      "final_active_lag": 3,
+      "omega_mean": 79.09,
+      "halo_tile_mean": 2.97,
+      "em_tile_active_frac": 0.281,
+      "nr10_sweep_nonzero_frac": 1.0,
+      "nr11_duty_mean": 1.0,
+      "nr22_vol_mean": 5.0,
+      "mean_e_end": 174.56,
+      "pcm_rms_mean": 4.887
+    },
+    "replay_exact": {
+      "final_active_lag": 255,
+      "omega_mean": 0.0,
+      "halo_tile_mean": 0.0,
+      "em_tile_active_frac": 0.344,
+      "nr10_sweep_nonzero_frac": 0.0,
+      "nr11_duty_mean": 0.0,
+      "nr22_vol_mean": 5.0,
+      "mean_e_end": 177.75,
+      "pcm_rms_mean": 5.868
+    },
+    "famine": {
+      "final_active_lag": 255,
+      "omega_mean": 0.0,
+      "halo_tile_mean": 0.0,
+      "em_tile_active_frac": 0.469,
+      "nr10_sweep_nonzero_frac": 0.0,
+      "nr11_duty_mean": 0.0,
+      "nr22_vol_mean": 1.906,
+      "mean_e_end": 21.69,
+      "pcm_rms_mean": 3.027
+    },
+    "tape_len": 220,
+    "tape_sha256": "ec4a25b97fbec4b49441cdaf4edcdfe8b78f060ace7e23407f39c4dc87858e5b"
+  },
+  "criteria": {
+    "sram_3sessions_parity_and_fallback": true,
+    "short_tap_2frame_captured": true,
+    "reactive_sweep_and_halo_active": true,
+    "replay_sweep_and_halo_silent": true,
+    "famine_ch2_vol_drops": true,
+    "mute_exact_zero_pcm": true,
+    "cpu_le_55pct": true,
+    "vram_64_of_64": true
+  }
+}
