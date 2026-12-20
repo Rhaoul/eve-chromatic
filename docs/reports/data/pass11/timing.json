@@ -1,0 +1,147 @@
+{
+  "arms": {
+    "A": {
+      "active": 24050,
+      "candidates": 2,
+      "changes": 0,
+      "dropped": 4,
+      "exits": 4,
+      "final_active": 24,
+      "first_elapsed": [
+        572,
+        677.0,
+        725
+      ],
+      "first_windows": [
+        0,
+        4,
+        0
+      ],
+      "recovered": 2,
+      "recovery_delay": [
+        88,
+        111.0,
+        134
+      ],
+      "return_delay": [
+        66,
+        142.0,
+        176
+      ],
+      "returned": 4,
+      "silence": [
+        78,
+        117.0,
+        195
+      ]
+    },
+    "B": {
+      "active": 13464,
+      "candidates": 24,
+      "changes": 0,
+      "dropped": 24,
+      "exits": 24,
+      "final_active": 0,
+      "first_elapsed": [
+        446,
+        567.0,
+        571
+      ],
+      "first_windows": [
+        0,
+        24,
+        0
+      ],
+      "recovered": 0,
+      "recovery_delay": null,
+      "return_delay": null,
+      "returned": 0,
+      "silence": [
+        124,
+        124.0,
+        124
+      ]
+    },
+    "G": {
+      "active": 16935,
+      "candidates": 24,
+      "changes": 0,
+      "dropped": 24,
+      "exits": 24,
+      "final_active": 24,
+      "first_elapsed": [
+        496,
+        517.0,
+        519
+      ],
+      "first_windows": [
+        0,
+        24,
+        0
+      ],
+      "recovered": 24,
+      "recovery_delay": [
+        67,
+        67.0,
+        67
+      ],
+      "return_delay": [
+        315,
+        317.0,
+        338
+      ],
+      "returned": 24,
+      "silence": [
+        511,
+        511.0,
+        511
+      ]
+    },
+    "P": {
+      "active": 24576,
+      "candidates": 0,
+      "changes": 0,
+      "dropped": 0,
+      "exits": 0,
+      "final_active": 24,
+      "first_elapsed": null,
+      "first_windows": [
+        0,
+        0,
+        0
+      ],
+      "recovered": 0,
+      "recovery_delay": null,
+      "return_delay": null,
+      "returned": 0,
+      "silence": [
+        31,
+        31.0,
+        31
+      ]
+    }
+  },
+  "contrasts": {
+    "AP": {
+      "00": 20,
+      "01": 0,
+      "10": 4,
+      "11": 0
+    },
+    "BP": {
+      "00": 0,
+      "01": 0,
+      "10": 24,
+      "11": 0
+    },
+    "GP": {
+      "00": 0,
+      "01": 0,
+      "10": 24,
+      "11": 0
+    }
+  },
+  "eligible": 24,
+  "historical_failures": 96,
+  "verdict": "confirmed"
+}

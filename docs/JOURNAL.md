@@ -1,5 +1,10 @@
 # Journal de recherche
 
+## PASS 11 — Organisation temporelle à quantité égale
+
+- [Préenregistrement](reports/PASS_11_TEMPS_PROTOCOL.md) puis [96 essais sur 24 graines](reports/PASS_11_TEMPS.md). À 32 émissions et 32 copies reçues par bras, le délai 3 persiste en rythme régulier. Avec le grand silence, les 24 essais décrochent puis retrouvent ce délai au tick 1 010, après 16 confirmations consécutives.
+- Quatre pertes réversibles sur les bandes aléatoires. Les salves provoquent 24 pertes sans retour dans la fenêtre. La cadence historique en fin audio échoue sur les 96 traces, la lecture à phase fixe reste conforme. ROM et oubli inchangés.
+
 ## PASS 11 — Raréfaction sous copie continue
 
 - [Préenregistrement](reports/PASS_11_RAREFACTION_PROTOCOL.md) puis [144 essais appariés](reports/PASS_11_RAREFACTION.md). Sur les 24 graines, le canal à une émission par bloc de 64 décroche et le canal à 32 tient. Les deux signaux constants décrochent également. Le partenaire copie sans interruption au délai 3.
