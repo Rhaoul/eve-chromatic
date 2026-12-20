@@ -1,5 +1,10 @@
 # Journal de recherche
 
+## PASS 11 — Confirmation à phase fixe
+
+- [Préenregistrement](reports/PASS_11_PHASE_PROTOCOL.md) publié avant essai, puis [résultats](reports/PASS_11_PHASE.md) sur 40 nouvelles graines. Les 105 600 lectures à phase fixe reproduisent l'état de fin audio. Les 105 512 intervalles de lecture sont de six VBlank. La cadence historique échoue sur les 88 traces.
+- Aucune modification du témoin ni de l'oubli. Aucun déclenchement dans les 24 rejeux sur jumeaux. Une seule perte pendant la coupure parmi les sept directs initialement verrouillés, sans reprise observée. La raréfaction des émissions avant les rechutes mérite un contrôle indépendant.
+
 ## PASS 11 — Vérification du banc PyBoy
 
 - [Rapport et reproduction](reports/PASS_11_BANC.md). Cinq conditions synthétiques, 11 traces de 1 200 ticks. Les trois copies synchronisées reproduisent chaque état, aucun des trois jumeaux ne se verrouille et les 11 reprises concordent.

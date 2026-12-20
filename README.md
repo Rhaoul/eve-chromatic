@@ -56,7 +56,7 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
-- [PASS 11 — Contingence vécue](docs/reports/PASS_11_PROTOCOL.md) · [Rejeu synchronisé et jumeau](docs/reports/PASS_11_REJEU.md) · [Banc synthétique](docs/reports/PASS_11_BANC.md). Entrées et états reproduits. Cadence de lecture en fin audio hors critère sur 11/11 traces. Pilote humain en attente.
+- [PASS 11 — Contingence vécue](docs/reports/PASS_11_PROTOCOL.md) · [Rejeu synchronisé et jumeau](docs/reports/PASS_11_REJEU.md) · [Banc initial](docs/reports/PASS_11_BANC.md) · [Confirmation à phase fixe](docs/reports/PASS_11_PHASE.md). Sur 88 nouvelles traces synthétiques, lecture fixe conforme dans 88 cas, intervalle entre retours audio irrégulier dans les 88. Pilote humain en attente.
 
 - [Manifeste](docs/MANIFESTE.md) : axiomes et identité du jeu.
 - [Architecture et habitat](docs/ARCHITECTURE.md) : contraintes, frontières et héritage.
