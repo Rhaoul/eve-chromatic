@@ -47,19 +47,18 @@ def inspect(folder, row, k, tape):
     return data, carry
 
 
-def block(job):
+def paired_block(job, arms, make_tape, inspect_trace):
     root, number = job
     root = root / str(number)
     root.mkdir()
     records, errors, earlier = [], [], []
-    for k in (*ORDER, CONTROL):
-        arm = f"k{k}" if k else "regular"
+    for k, arm in arms:
         try:
             verify()
-            tape = schedule(k)
+            tape = make_tape(k)
             row, common, _ = run_arm(root, number, arm, tape)
             verify()
-            data, carry = inspect(root / arm, row, k, tape)
+            data, carry = inspect_trace(root / arm, row, k, tape)
             for other, old, initial in earlier:
                 first = next(i for i, (a, b) in enumerate(zip(tape, other)) if a != b)
                 length = (START + first) * 148
@@ -71,6 +70,11 @@ def block(job):
             write(root / "errors.json", errors)
     print(number, len(records), errors, flush=True)
     return records, errors
+
+
+def block(job):
+    arms = [(k, f"k{k}" if k else "regular") for k in (*ORDER, CONTROL)]
+    return paired_block(job, arms, schedule, inspect)
 
 
 def report(groups):
