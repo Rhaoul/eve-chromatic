@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [PASS 11 — Position du silence](docs/reports/PASS_11_POSITION.md). À quantité et transitions constantes, déplacer le silence de 511 ticks de la 6ᵉ à la 26ᵉ impulsion réduit le maintien de 79,5 ticks en médiane appariée. Le délai 3 revient à la 67ᵉ occasion dans les 120 essais.
+
 - [PASS 11 — Organisation temporelle à quantité égale](docs/reports/PASS_11_TEMPS.md). Avec 32 bits actifs sur 1 024, aucune perte en rythme régulier. Un silence central de 511 ticks entraîne 24 pertes puis 24 retours au délai 3. Huit salves de quatre ticks entraînent 24 pertes sans retour observé.
 
 - [PASS 11 — Raréfaction sous copie continue](docs/reports/PASS_11_RAREFACTION.md). Sur 24 graines appariées, une émission imposée par bloc de 64 ticks entraîne 24 rechutes contre zéro à 32 émissions. Le signal constamment actif décroche aussi. L'amincissement des émissions naturelles évite sept rechutes.

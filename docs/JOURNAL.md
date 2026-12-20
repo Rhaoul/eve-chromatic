@@ -1,5 +1,10 @@
 # Journal de recherche
 
+## PASS 11 — Position du silence
+
+- [Préenregistrement](reports/PASS_11_POSITION_PROTOCOL.md) puis [120 essais appariés](reports/PASS_11_POSITION.md) sur 24 graines. La fenêtre de reprise a été corrigée de 97 à 96 ticks avant acquisition pour égaliser les entrées. Le maintien pendant le silence diminue à chacune des cinq positions successives sur toutes les graines.
+- Les 120 essais décrochent puis retrouvent le délai 3 à la même occasion relative. La position agit ici sur la durée de maintien. La phase fixe reste conforme, la cadence en fin audio échoue sur les 120 traces. ROM et oubli inchangés.
+
 ## PASS 11 — Organisation temporelle à quantité égale
 
 - [Préenregistrement](reports/PASS_11_TEMPS_PROTOCOL.md) puis [96 essais sur 24 graines](reports/PASS_11_TEMPS.md). À 32 émissions et 32 copies reçues par bras, le délai 3 persiste en rythme régulier. Avec le grand silence, les 24 essais décrochent puis retrouvent ce délai au tick 1 010, après 16 confirmations consécutives.
