@@ -1,0 +1,101 @@
+{
+  "arms": {
+    "D": {
+      "active": 24576,
+      "dropped": 0,
+      "emissions": 12288,
+      "first_range": null,
+      "returned": 0
+    },
+    "N": {
+      "active": 16863,
+      "dropped": 18,
+      "emissions": 4275,
+      "first_range": [
+        263,
+        570.0,
+        995
+      ],
+      "returned": 0
+    },
+    "R": {
+      "active": 18177,
+      "dropped": 24,
+      "emissions": 384,
+      "first_range": [
+        620,
+        742.0,
+        930
+      ],
+      "returned": 0
+    },
+    "T": {
+      "active": 17556,
+      "dropped": 11,
+      "emissions": 426,
+      "first_range": [
+        263,
+        398,
+        421
+      ],
+      "returned": 0
+    },
+    "U": {
+      "active": 8630,
+      "dropped": 24,
+      "emissions": 24576,
+      "first_range": [
+        279,
+        363.5,
+        370
+      ],
+      "returned": 0
+    },
+    "Z": {
+      "active": 8614,
+      "dropped": 24,
+      "emissions": 0,
+      "first_range": [
+        263,
+        363.5,
+        373
+      ],
+      "returned": 0
+    }
+  },
+  "contrasts": {
+    "ND": {
+      "00": 6,
+      "01": 0,
+      "10": 18,
+      "11": 0
+    },
+    "RD": {
+      "00": 0,
+      "01": 0,
+      "10": 24,
+      "11": 0
+    },
+    "TN": {
+      "00": 6,
+      "01": 7,
+      "10": 0,
+      "11": 11
+    },
+    "UD": {
+      "00": 0,
+      "01": 0,
+      "10": 24,
+      "11": 0
+    },
+    "ZD": {
+      "00": 0,
+      "01": 0,
+      "10": 24,
+      "11": 0
+    }
+  },
+  "eligible": 24,
+  "historical_failures": 144,
+  "verdict": "confirmed"
+}

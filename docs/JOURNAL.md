@@ -1,5 +1,10 @@
 # Journal de recherche
 
+## PASS 11 — Raréfaction sous copie continue
+
+- [Préenregistrement](reports/PASS_11_RAREFACTION_PROTOCOL.md) puis [144 essais appariés](reports/PASS_11_RAREFACTION.md). Sur les 24 graines, le canal à une émission par bloc de 64 décroche et le canal à 32 tient. Les deux signaux constants décrochent également. Le partenaire copie sans interruption au délai 3.
+- 18 pertes naturelles, toutes évitées avec le canal dense. L'amincissement en boucle fermée laisse 11 pertes et en évite sept. La fréquence seule ne suffit pas à caractériser les trajectoires. Prochaine question possible — que change l'espacement des émissions à nombre de bits actifs égal ?
+
 ## PASS 11 — Confirmation à phase fixe
 
 - [Préenregistrement](reports/PASS_11_PHASE_PROTOCOL.md) publié avant essai, puis [résultats](reports/PASS_11_PHASE.md) sur 40 nouvelles graines. Les 105 600 lectures à phase fixe reproduisent l'état de fin audio. Les 105 512 intervalles de lecture sont de six VBlank. La cadence historique échoue sur les 88 traces.

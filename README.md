@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [PASS 11 — Raréfaction sous copie continue](docs/reports/PASS_11_RAREFACTION.md). Sur 24 graines appariées, une émission imposée par bloc de 64 ticks entraîne 24 rechutes contre zéro à 32 émissions. Le signal constamment actif décroche aussi. L'amincissement des émissions naturelles évite sept rechutes.
+
 - [PASS 11 — Contingence vécue](docs/reports/PASS_11_PROTOCOL.md) · [Rejeu synchronisé et jumeau](docs/reports/PASS_11_REJEU.md) · [Banc initial](docs/reports/PASS_11_BANC.md) · [Confirmation à phase fixe](docs/reports/PASS_11_PHASE.md). Sur 88 nouvelles traces synthétiques, lecture fixe conforme dans 88 cas, intervalle entre retours audio irrégulier dans les 88. Pilote humain en attente.
 
 - [Manifeste](docs/MANIFESTE.md) : axiomes et identité du jeu.
