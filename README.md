@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [PASS 11 — Direct à phase fixe sous PyBoy](docs/reports/PASS_11_DIRECT.md). Trois prises synthétiques en temps réel et six rejeux reproduisent les traces de référence. Le rapport détaille la procédure de première visite libre. Aucune session humaine à ce stade.
+
 - [PASS 11 — Ordre des intervalles](docs/reports/PASS_11_ORDRE.md). À quantité et âge moyen identiques, l'inversion principale raccourcit le maintien de 1 à 2 ticks sur les 24 graines. La seconde inversion laisse six paires à égalité. La récupération reste identique.
 
 - [PASS 11 — Proximité des impulsions](docs/reports/PASS_11_PROXIMITE.md). À coupure fixe, rapprocher les impulsions prolonge le maintien de 56 ticks en médiane sur 24 paires. Les 144 essais retrouvent le délai 3 à la même occasion après la reprise.

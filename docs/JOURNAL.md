@@ -1,5 +1,10 @@
 # Journal de recherche
 
+## PASS 11 — Direct à phase fixe
+
+- Après [préenregistrement](reports/PASS_11_DIRECT_PROTOCOL.md), les [trois prises SDL synthétiques et leurs six rejeux](reports/PASS_11_DIRECT.md) reproduisent les neuf références. Les 3 597 intervalles mesurés en direct respectent la tolérance d'une trame.
+- La cadence en fin audio échoue toujours sur les neuf traces. La première visite libre reste à faire avec les périphériques réels. ROM et oubli inchangés.
+
 ## PASS 11 — Ordre des intervalles
 
 - [Préenregistrement](reports/PASS_11_ORDRE_PROTOCOL.md) puis [144 essais appariés](reports/PASS_11_ORDRE.md). B inverse les intervalles de A et raccourcit le maintien de 1 tick sur 16 graines et de 2 ticks sur huit. L'inversion D/C produit six égalités. Le retour au délai 3 tombe au tick 1 010 dans chaque session.

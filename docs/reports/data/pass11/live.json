@@ -1,0 +1,278 @@
+{
+  "I": {
+    "host": {
+      "frames": {
+        "count": 7199,
+        "elapsed_ns": 120530718200,
+        "maximum_ns": 17694000,
+        "median_ns": 16704100,
+        "minimum_ns": 15892700,
+        "outside_one_frame": 0,
+        "p99_ns": 17223400,
+        "target_ns": 120530740494
+      },
+      "passed": true,
+      "pcm_seen": true,
+      "ticks": {
+        "count": 1199,
+        "elapsed_ns": 120446711300,
+        "maximum_ns": 101144600,
+        "median_ns": 100462600,
+        "minimum_ns": 99668600,
+        "outside_one_frame": 0,
+        "p99_ns": 100912100,
+        "target_ns": 120447026964
+      },
+      "video_seen": true
+    },
+    "traces": {
+      "J": {
+        "after16_sha256": "03be4c64aa69e2b3e818ed8370547bf194e1ead43179206d7d7425eda4cb2d49",
+        "audio_intervals": {
+          "5": 47,
+          "6": 1106,
+          "7": 46
+        },
+        "phase": {
+          "fixed_sha256": "51087e5931fb3af0bb368c029fee6ce1d21edd97e5fdabe67785af8a52afd113",
+          "intervals": 1199,
+          "margins": {
+            "2": 450,
+            "3": 750
+          }
+        },
+        "save_tick": 1200,
+        "sram_sha256": "86df27dce5aff695c0896e3045cd807d99809e57fbf9956a8a41befd15911f60",
+        "strict_pass": false,
+        "y_count": 466,
+        "y_sha256": "dc9dbccc436ec07ceead72779af455f95d6dd9576ed2954504ac29087959f670"
+      },
+      "S": {
+        "after16_sha256": "fdaf3591c8bf80af5d94cbd8f4d141f80d7eaaead5dd3c4d9539d83cf6e8b54f",
+        "audio_intervals": {
+          "5": 91,
+          "6": 1017,
+          "7": 91
+        },
+        "phase": {
+          "fixed_sha256": "cb4d1fcbeeedadbd40afafb8785db816f6eebefac6202e441e0bb4bc89415373",
+          "intervals": 1199,
+          "margins": {
+            "2": 858,
+            "3": 342
+          }
+        },
+        "save_tick": 1200,
+        "sram_sha256": "d3f4c291ed3d70404b2c1a8d5a0012fcac19b9936a0e11708736fad3927423ee",
+        "strict_pass": false,
+        "y_count": 466,
+        "y_sha256": "dc9dbccc436ec07ceead72779af455f95d6dd9576ed2954504ac29087959f670"
+      },
+      "direct": {
+        "after16_sha256": "fdaf3591c8bf80af5d94cbd8f4d141f80d7eaaead5dd3c4d9539d83cf6e8b54f",
+        "audio_intervals": {
+          "5": 91,
+          "6": 1017,
+          "7": 91
+        },
+        "phase": {
+          "fixed_sha256": "cb4d1fcbeeedadbd40afafb8785db816f6eebefac6202e441e0bb4bc89415373",
+          "intervals": 1199,
+          "margins": {
+            "2": 858,
+            "3": 342
+          }
+        },
+        "save_tick": 1200,
+        "sram_sha256": "d3f4c291ed3d70404b2c1a8d5a0012fcac19b9936a0e11708736fad3927423ee",
+        "strict_pass": false,
+        "y_count": 466,
+        "y_sha256": "dc9dbccc436ec07ceead72779af455f95d6dd9576ed2954504ac29087959f670"
+      }
+    }
+  },
+  "L": {
+    "host": {
+      "frames": {
+        "count": 7199,
+        "elapsed_ns": 120530637400,
+        "maximum_ns": 18144700,
+        "median_ns": 16704600,
+        "minimum_ns": 15245000,
+        "outside_one_frame": 0,
+        "p99_ns": 17223600,
+        "target_ns": 120530740494
+      },
+      "passed": true,
+      "pcm_seen": true,
+      "ticks": {
+        "count": 1199,
+        "elapsed_ns": 120447066700,
+        "maximum_ns": 101714300,
+        "median_ns": 100464300,
+        "minimum_ns": 99013100,
+        "outside_one_frame": 0,
+        "p99_ns": 100937900,
+        "target_ns": 120447026964
+      },
+      "video_seen": true
+    },
+    "traces": {
+      "J": {
+        "after16_sha256": "56871a3e75476f0ac6d2b0700243a2f8f7aa450c3e6684c1613c48fe6b6c07f7",
+        "audio_intervals": {
+          "5": 108,
+          "6": 983,
+          "7": 108
+        },
+        "phase": {
+          "fixed_sha256": "d8e316b051fbad8ff20018b599915b140532a01f89e4e9bcbfe5c19e4e77759a",
+          "intervals": 1199,
+          "margins": {
+            "2": 986,
+            "3": 214
+          }
+        },
+        "save_tick": 1200,
+        "sram_sha256": "b8e61f81bfc9bab2bb391002e728473adf7b85dd06fcecf1845da631baf58c0e",
+        "strict_pass": false,
+        "y_count": 116,
+        "y_sha256": "3a34e9bfe581dbee0f18a01aaea417d46af4fa70aa0c60e7c9ff4e8088b0eef5"
+      },
+      "S": {
+        "after16_sha256": "ce5a164983b93778a0991a2270c329e3e6e7f06c12e43a35c452e6674160d17c",
+        "audio_intervals": {
+          "5": 101,
+          "6": 998,
+          "7": 100
+        },
+        "phase": {
+          "fixed_sha256": "73610565a6ffe1b0627ad542be291d2fa4cb8971cf68e6a3361e3d056925ac0a",
+          "intervals": 1199,
+          "margins": {
+            "2": 1006,
+            "3": 194
+          }
+        },
+        "save_tick": 1200,
+        "sram_sha256": "ef15392d115905766f28eede90fbebcda6694be10ffb0f7be32dc49499859919",
+        "strict_pass": false,
+        "y_count": 116,
+        "y_sha256": "3a34e9bfe581dbee0f18a01aaea417d46af4fa70aa0c60e7c9ff4e8088b0eef5"
+      },
+      "direct": {
+        "after16_sha256": "ce5a164983b93778a0991a2270c329e3e6e7f06c12e43a35c452e6674160d17c",
+        "audio_intervals": {
+          "5": 101,
+          "6": 998,
+          "7": 100
+        },
+        "phase": {
+          "fixed_sha256": "73610565a6ffe1b0627ad542be291d2fa4cb8971cf68e6a3361e3d056925ac0a",
+          "intervals": 1199,
+          "margins": {
+            "2": 1006,
+            "3": 194
+          }
+        },
+        "save_tick": 1200,
+        "sram_sha256": "ef15392d115905766f28eede90fbebcda6694be10ffb0f7be32dc49499859919",
+        "strict_pass": false,
+        "y_count": 116,
+        "y_sha256": "3a34e9bfe581dbee0f18a01aaea417d46af4fa70aa0c60e7c9ff4e8088b0eef5"
+      }
+    }
+  },
+  "R": {
+    "host": {
+      "frames": {
+        "count": 7199,
+        "elapsed_ns": 120531076000,
+        "maximum_ns": 17648100,
+        "median_ns": 16702600,
+        "minimum_ns": 15949700,
+        "outside_one_frame": 0,
+        "p99_ns": 17231600,
+        "target_ns": 120530740494
+      },
+      "passed": true,
+      "pcm_seen": true,
+      "ticks": {
+        "count": 1199,
+        "elapsed_ns": 120447072300,
+        "maximum_ns": 101308300,
+        "median_ns": 100459900,
+        "minimum_ns": 99710600,
+        "outside_one_frame": 0,
+        "p99_ns": 100961400,
+        "target_ns": 120447026964
+      },
+      "video_seen": true
+    },
+    "traces": {
+      "J": {
+        "after16_sha256": "e864c260cf1e73bbc95a644ae4976b1ac9e8fc97b90d3607dc7975721b5c9951",
+        "audio_intervals": {
+          "5": 24,
+          "6": 1152,
+          "7": 23
+        },
+        "phase": {
+          "fixed_sha256": "354a8596bc7469df4dc404499079008b8cb163891c1a243a36d9e4c397f7c51e",
+          "intervals": 1199,
+          "margins": {
+            "2": 443,
+            "3": 757
+          }
+        },
+        "save_tick": 1200,
+        "sram_sha256": "34e4661afd13174ffaad524d69b9ff40281d375eef30354d356890f1ab460b21",
+        "strict_pass": false,
+        "y_count": 259,
+        "y_sha256": "c750de87e7583b2ddf7883985de76e543fcea581b5bf442c82a6cce3b2ee2ea2"
+      },
+      "S": {
+        "after16_sha256": "5e4af70f8e34b100df6e0e3bffb5c2e3b4c6a4b798acc569bf03ba58e4b0ce56",
+        "audio_intervals": {
+          "5": 12,
+          "6": 1176,
+          "7": 11
+        },
+        "phase": {
+          "fixed_sha256": "b1dce73f25315273252beb1e22bdce166108ca4e5b059ddb77fa9c034f7e1390",
+          "intervals": 1199,
+          "margins": {
+            "2": 489,
+            "3": 711
+          }
+        },
+        "save_tick": 1200,
+        "sram_sha256": "d429126fd6714b504bef6252129c6c957f298400500eae5eacfaa51688c50f50",
+        "strict_pass": false,
+        "y_count": 259,
+        "y_sha256": "c750de87e7583b2ddf7883985de76e543fcea581b5bf442c82a6cce3b2ee2ea2"
+      },
+      "direct": {
+        "after16_sha256": "5e4af70f8e34b100df6e0e3bffb5c2e3b4c6a4b798acc569bf03ba58e4b0ce56",
+        "audio_intervals": {
+          "5": 12,
+          "6": 1176,
+          "7": 11
+        },
+        "phase": {
+          "fixed_sha256": "b1dce73f25315273252beb1e22bdce166108ca4e5b059ddb77fa9c034f7e1390",
+          "intervals": 1199,
+          "margins": {
+            "2": 489,
+            "3": 711
+          }
+        },
+        "save_tick": 1200,
+        "sram_sha256": "d429126fd6714b504bef6252129c6c957f298400500eae5eacfaa51688c50f50",
+        "strict_pass": false,
+        "y_count": 259,
+        "y_sha256": "c750de87e7583b2ddf7883985de76e543fcea581b5bf442c82a6cce3b2ee2ea2"
+      }
+    }
+  }
+}
