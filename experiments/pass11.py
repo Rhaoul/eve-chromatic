@@ -16,6 +16,7 @@ ROM = Path("build/gbc/eve_p10.gbc")
 SHA = "78b284e24c5fb04a71bedaa443f464e2d41ee37decf6673869a8ca17772d0133"
 SYM = "3b7bf53fe066962ba9cbbed786b32851abe81bc31717414ed539acfa83b12d1c"
 N = 1200
+FRAME_NS = 70224 * 1_000_000_000 // 4194304
 MARKS = (480, 720, N)
 
 
@@ -67,7 +68,9 @@ class Session:
             sound_volume=80 if interactive else 0,
             log_level="ERROR",
         )
-        gb.set_emulation_speed(int(interactive))
+        # Pace the SDL path ourselves, independently of PyBoy's audio queue.
+        gb.set_emulation_speed(0)
+        self.epoch = None
         self.addr = {
             n: gb.symbol_lookup("_p10_" + n)[1]
             for n in ("frames", "ready", "rng_endo", "save_count", "organism", "pred", "pool")
@@ -121,12 +124,18 @@ class Session:
         self.snapshot = self.state()
 
     def advance(self, a=0):
+        if self.live and self.epoch is None:
+            self.epoch = time.perf_counter_ns()
         if self.held != a:
             (self.gb.button_press if a else self.gb.button_release)("a")
             self.held = a
         self.frame += 1
         check(self.frame < 7600, "frame timeout")
         check(self.gb.tick(1, self.live, True), "emulator stopped")
+        if self.live:
+            remaining = self.epoch + self.frame * FRAME_NS - time.perf_counter_ns()
+            if remaining > 0:
+                time.sleep(remaining / 1_000_000_000)
 
     def resume_check(self, folder):
         if self.held:
@@ -172,7 +181,7 @@ class Keyboard:
         # SDL can lose and regain focus while creating the window, before boot.
         self.startup = True
 
-    def poll(self):
+    def poll(self, frame=None, rows=None):
         s = self.sdl
         focused = True
         for e in self.events():
@@ -228,7 +237,11 @@ def capture(session, folder, kind, tape, keyboard, phase=None):
             if tape is not None:
                 raw, a = tape[k]
             else:
-                raw = keyboard.poll() if keyboard else synthetic(kind, t, (k - 1) % 6, s.rows)
+                raw = (
+                    keyboard.poll(k, s.rows)
+                    if keyboard
+                    else synthetic(kind, t, (k - 1) % 6, s.rows)
+                )
                 a = 0 if kind == "I" and 481 <= t <= 720 else raw
             ns = time.perf_counter_ns()
             s.advance(a)
@@ -315,16 +328,24 @@ def inspect_trace(s, frames, kind, folder):
     )
 
 
-def run(folder, kind, number, arm, tape=None, live=False, phase_factory=None):
+def run(
+    folder, kind, number, arm, tape=None, live=False, phase_factory=None, keyboard_factory=Keyboard
+):
+    if live and phase_factory is None:
+        from pass11_live import LivePhase
+
+        phase_factory = LivePhase
     folder.mkdir()
     phase = phase_factory() if phase_factory else None
     s = Session(seed(number, arm == "J"), interactive=live)
     try:
-        frames = capture(s, folder, kind, tape, Keyboard() if live else None, phase)
+        frames = capture(s, folder, kind, tape, keyboard_factory() if live else None, phase)
         rows = list(s.rows)
         summary = inspect_trace(s, frames, kind, folder)
         if phase is not None:
             summary["phase"] = phase.report(summary["trace_sha256"])
+        if live:
+            summary["host"] = phase.host_report(folder)
         summary.update(s.resume_check(folder))
         write(folder / "result.json", summary)
         return frames, rows, s.initial, summary
@@ -383,6 +404,7 @@ def synthetic_case(out, kind, number=None, phase_factory=None):
 
 
 def load_record(folder):
+    check(not (folder / "direct/incomplete.json").exists(), "incomplete record")
     meta = json.loads((folder / "session.json").read_text())
     check(meta["rom"] == SHA, "record ROM")
     d = folder / "direct"
@@ -402,6 +424,9 @@ def load_record(folder):
         "record inputs",
     )
     check(initial[144:] == seed(meta["seed"]), "record seed")
+    if meta.get("fixed_phase"):
+        check((d / "fixed.bin").read_bytes() == data, "fixed trace mismatch")
+        check(stats["phase"]["fixed_sha256"] == digest(data), "fixed digest mismatch")
     return meta, (frames, [data[i : i + 148] for i in range(0, len(data), 148)], initial, stats)
 
 
@@ -418,11 +443,15 @@ def main():
     if args.arm and not args.replay:
         parser.error("--arm requires --replay")
     args.out.mkdir(parents=True)
+    if args.record or args.replay:
+        from pass11_phase import Phase
     if args.record:
         i, kind = args.record
         check(i in list("12345678") and kind in ("L", "R", "I"), "visit 1..8, condition L/R/I")
         number = 11001 + 3 * (int(i) - 1) + "LRI".index(kind)
-        write(args.out / "session.json", dict(seed=number, condition=kind, rom=SHA))
+        write(
+            args.out / "session.json", dict(seed=number, condition=kind, rom=SHA, fixed_phase=True)
+        )
         direct = run(args.out / "direct", kind, number, "direct", live=True)
         results = {kind: {"direct": direct[3]}}
     elif args.replay:
@@ -430,13 +459,17 @@ def main():
         kind, number = meta["condition"], meta["seed"]
         results = {kind: {"direct": direct[3]}}
         for arm in [args.arm] if args.arm else ["S", "J"]:
-            replay = run(args.out / arm, kind, number, arm, direct[0])
+            replay = run(args.out / arm, kind, number, arm, direct[0], phase_factory=Phase)
             results[kind][arm] = compare(direct, replay, arm)
     else:
         cases = [args.case] if args.case else ["off", "on", "L", "R", "I"]
         results = {k: synthetic_case(args.out, k) for k in cases}
     verify()
     write(args.out / "summary.json", results)
+    if args.record or args.replay:
+        if not results[kind]["direct"].get("host", {}).get("passed", True):
+            raise SystemExit("FAIL: host timing; see summary.json")
+        return
     if not all(r["strict_pass"] for v in results.values() for k, r in v.items() if k != "seed"):
         raise SystemExit("FAIL: audio cadence; see summary.json")
 
