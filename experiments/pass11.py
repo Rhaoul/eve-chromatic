@@ -211,7 +211,7 @@ def synthetic(kind, t, phase, rows):
     return int(t >= 4 and rows[t - 4][32] >= 84)
 
 
-def capture(session, folder, kind, tape, keyboard):
+def capture(session, folder, kind, tape, keyboard, phase=None):
     s = session
     frames = []
     start = time.perf_counter_ns()
@@ -240,6 +240,8 @@ def capture(session, folder, kind, tape, keyboard):
             check(vb == len(frames) % 256, f"VBlank {k}: {vb}")
             if len(frames) % 6 == 0:
                 n = len(frames) // 6
+                if phase is not None:
+                    phase.sample(s, n, vb)
                 check(len(s.rows) == n and s.state() == s.rows[-1], f"phase check {n}")
     return frames
 
@@ -313,13 +315,16 @@ def inspect_trace(s, frames, kind, folder):
     )
 
 
-def run(folder, kind, number, arm, tape=None, live=False):
+def run(folder, kind, number, arm, tape=None, live=False, phase_factory=None):
     folder.mkdir()
+    phase = phase_factory() if phase_factory else None
     s = Session(seed(number, arm == "J"), interactive=live)
     try:
-        frames = capture(s, folder, kind, tape, Keyboard() if live else None)
+        frames = capture(s, folder, kind, tape, Keyboard() if live else None, phase)
         rows = list(s.rows)
         summary = inspect_trace(s, frames, kind, folder)
+        if phase is not None:
+            summary["phase"] = phase.report(summary["trace_sha256"])
         summary.update(s.resume_check(folder))
         write(folder / "result.json", summary)
         return frames, rows, s.initial, summary
@@ -329,6 +334,8 @@ def run(folder, kind, number, arm, tape=None, live=False):
     finally:
         if not s.saved:
             s.gb.stop(save=False)
+        if phase is not None:
+            phase.archive(folder)
         (folder / "trace.bin").write_bytes(b"".join(s.rows[:N]))
         if s.initial:
             (folder / "initial.bin").write_bytes(s.initial)
@@ -347,12 +354,13 @@ def compare(ref, replay, arm):
     return dict(summary, distance_direct=[distance(rows[n - 1], other[n - 1]) for n in MARKS])
 
 
-def synthetic_case(out, kind):
-    number = 21001 + ("L", "R", "I", "off", "on").index(kind)
+def synthetic_case(out, kind, number=None, phase_factory=None):
+    if number is None:
+        number = 21001 + ("L", "R", "I", "off", "on").index(kind)
     root = out / kind
     root.mkdir()
     write(root / "session.json", dict(seed=number, condition=kind, rom=SHA, synthetic=True))
-    direct = run(root / "direct", kind, number, "direct")
+    direct = run(root / "direct", kind, number, "direct", phase_factory=phase_factory)
     frames, rows, _, stats = direct
     result = {"seed": number, "direct": stats}
     if kind == "L":
@@ -367,7 +375,8 @@ def synthetic_case(out, kind):
         check(stats["y_count"] == (N if kind == "on" else 0), kind)
     else:
         for arm in ("S", "J"):
-            result[arm] = compare(direct, run(root / arm, kind, number, arm, frames), arm)
+            replay = run(root / arm, kind, number, arm, frames, phase_factory=phase_factory)
+            result[arm] = compare(direct, replay, arm)
     write(root / "summary.json", result)
     print(kind, stats["locked"], stats["audio_intervals"], flush=True)
     return result
