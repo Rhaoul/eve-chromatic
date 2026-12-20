@@ -19,7 +19,7 @@ def schedule(m):
     return unit * m + bytes(496) + unit * (32 - m) + bytes(16)
 
 
-def measure(folder, row, m, tape):
+def measure(folder, row, m, tape, expected_gaps=None):
     data = (folder / "trace.bin").read_bytes()
     check(data == (folder / "fixed.bin").read_bytes(), "fixed state")
     bits, exits = audit(data, str(m), None, tape)
@@ -30,7 +30,9 @@ def measure(folder, row, m, tape):
     ones = [t for t in range(START + 1, N + 1) if bits[t - 1]]
     gaps = [b - a - 1 for a, b in zip(ones, ones[1:])]
     check(len(ones) == 32 and ones[0] == 192 and ones[-1] == 1184, "endpoints")
-    check(sorted(gaps) == [15] * 30 + [511] and gaps[m - 1] == 511, "spacing")
+    if expected_gaps is None:
+        expected_gaps = [15] * 30 + [511]
+    check(sorted(gaps) == expected_gaps and gaps[m - 1] == 511, "spacing")
     up, down = (post.count(pair) for pair in (b"\x00\x01", b"\x01\x00"))
     check(up == down == 32, "transitions")
     y = data[133::148]
@@ -114,7 +116,7 @@ def differences(values):
     )
 
 
-def summarize(groups):
+def summarize(groups, positions=POSITIONS):
     paired = [g for g in groups if g[0]["lag176"] == g[0]["lag_before"] == g[-1]["lag_before"] == 3]
     primary = differences([g[-1]["held"] - g[0]["held"] for g in paired])
     recovery = differences(
@@ -127,7 +129,7 @@ def summarize(groups):
     n = len(paired)
     strong = 5 * max(primary["negative"], primary["positive"]) >= 4 * n
     arms = {}
-    for i, m in enumerate(POSITIONS):
+    for i, m in enumerate(positions):
         rows = [g[i] for g in groups]
         agg = {
             key: span([r[key] for r in rows if r[key] is not None])
