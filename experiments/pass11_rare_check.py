@@ -7,7 +7,7 @@ import struct
 import sys
 
 
-def audit(data, arm, dense):
+def audit(data, arm, dense, schedule=None):
     assert len(data) == 1200 * 148
     p = [128] * 34
     err = [16384] * 9
@@ -17,7 +17,9 @@ def audit(data, arm, dense):
     effective = bytes(x & 1 for x in data[132::148])
     assert data[133::148] == bytes(3) + effective[:-3]
     assert effective[:176] == bytes(x >= 84 for x in natural[:176])
-    if arm in ("N", "T"):
+    if schedule is not None:
+        assert effective[176:] == schedule
+    elif arm in ("N", "T"):
         index = 0
         for x, e in zip(natural[176:], effective[176:]):
             assert e == (x >= 84 and (arm == "N" or index % 16 == 0))

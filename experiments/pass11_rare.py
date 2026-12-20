@@ -31,8 +31,9 @@ def ranks(number):
 
 
 class Channel(Session):
-    def __init__(self, number, arm):
+    def __init__(self, number, arm, schedule=None):
         super().__init__(seed(number))
+        self.schedule = schedule
         self.arm = arm
         self.rank = ranks(number)
         self.raw = []
@@ -52,7 +53,9 @@ class Channel(Session):
         self.raw.append(x)
         bit = int(x >= 84)
         if i >= START:
-            if self.arm in ("D", "R"):
+            if self.schedule is not None:
+                bit = self.schedule[i - START]
+            elif self.arm in ("D", "R"):
                 bit = int(self.rank[i - START] < (32 if self.arm == "D" else 1))
             elif self.arm in ("Z", "U"):
                 bit = int(self.arm == "U")
@@ -93,7 +96,9 @@ def describe(s, folder):
     check(em == bytes(s.effective) and em[:START] == natural[:START], "emission")
     check(bytes(r[133] for r in rows) == bytes(3) + em[:-3], "copy")
     post = em[START:]
-    if s.arm == "N":
+    if s.schedule is not None:
+        check(post == s.schedule, "effective schedule")
+    elif s.arm == "N":
         check(em == natural, "natural")
     elif s.arm == "T":
         keep = set([i for i in range(START, N) if natural[i]][::16])
@@ -136,10 +141,10 @@ def describe(s, folder):
     )
 
 
-def run_arm(root, number, arm):
+def run_arm(root, number, arm, schedule=None):
     folder = root / arm
     folder.mkdir()
-    s = Channel(number, arm)
+    s = Channel(number, arm, schedule)
     phase = Phase()
     try:
         frames = capture(s, folder, "copy", s, None, phase)
