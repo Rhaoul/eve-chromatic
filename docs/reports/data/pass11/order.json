@@ -1,0 +1,330 @@
+{
+  "BA": {
+    "held": {
+      "equal": 0,
+      "n": 24,
+      "negative": 24,
+      "positive": 0,
+      "range_median": [
+        -2,
+        -1.0,
+        -1
+      ]
+    },
+    "recovery": {
+      "equal": 24,
+      "n": 24,
+      "negative": 0,
+      "positive": 0,
+      "range_median": [
+        0,
+        0.0,
+        0
+      ]
+    }
+  },
+  "DC": {
+    "held": {
+      "equal": 6,
+      "n": 24,
+      "negative": 18,
+      "positive": 0,
+      "range_median": [
+        -2,
+        -1.0,
+        0
+      ]
+    },
+    "recovery": {
+      "equal": 24,
+      "n": 24,
+      "negative": 0,
+      "positive": 0,
+      "range_median": [
+        0,
+        0.0,
+        0
+      ]
+    }
+  },
+  "FE": {
+    "held": {
+      "equal": 0,
+      "n": 24,
+      "negative": 0,
+      "positive": 24,
+      "range_median": [
+        7,
+        7.0,
+        8
+      ]
+    },
+    "recovery": {
+      "equal": 24,
+      "n": 24,
+      "negative": 0,
+      "positive": 0,
+      "range_median": [
+        0,
+        0.0,
+        0
+      ]
+    }
+  },
+  "arms": {
+    "A": {
+      "censored": 0,
+      "changes": 0,
+      "drops": 24,
+      "during_returns": 0,
+      "final3": 24,
+      "gain435": [
+        4860,
+        5576.0,
+        5688
+      ],
+      "gain_before": [
+        4532,
+        5266.0,
+        5381
+      ],
+      "gain_end": [
+        47,
+        63.0,
+        65
+      ],
+      "held": [
+        239,
+        258.0,
+        260
+      ],
+      "locked": 24,
+      "loss_latency": [
+        240,
+        259.0,
+        261
+      ],
+      "losses": 24,
+      "prior": 0,
+      "recovered": 24,
+      "recovery96": [
+        67,
+        67.0,
+        67
+      ],
+      "recovery_eligible": 24
+    },
+    "B": {
+      "censored": 0,
+      "changes": 0,
+      "drops": 24,
+      "during_returns": 0,
+      "final3": 24,
+      "gain435": [
+        4825,
+        5542.0,
+        5649
+      ],
+      "gain_before": [
+        4477,
+        5211.0,
+        5321
+      ],
+      "gain_end": [
+        46,
+        62.0,
+        64
+      ],
+      "held": [
+        238,
+        256.0,
+        259
+      ],
+      "locked": 24,
+      "loss_latency": [
+        239,
+        257.0,
+        260
+      ],
+      "losses": 24,
+      "prior": 0,
+      "recovered": 24,
+      "recovery96": [
+        67,
+        67.0,
+        67
+      ],
+      "recovery_eligible": 24
+    },
+    "C": {
+      "censored": 0,
+      "changes": 0,
+      "drops": 24,
+      "during_returns": 0,
+      "final3": 24,
+      "gain435": [
+        4917,
+        5634.0,
+        5742
+      ],
+      "gain_before": [
+        4595,
+        5328.0,
+        5439
+      ],
+      "gain_end": [
+        49,
+        64.0,
+        66
+      ],
+      "held": [
+        241,
+        259.0,
+        261
+      ],
+      "locked": 24,
+      "loss_latency": [
+        242,
+        260.0,
+        262
+      ],
+      "losses": 24,
+      "prior": 0,
+      "recovered": 24,
+      "recovery96": [
+        67,
+        67.0,
+        67
+      ],
+      "recovery_eligible": 24
+    },
+    "D": {
+      "censored": 0,
+      "changes": 0,
+      "drops": 24,
+      "during_returns": 0,
+      "final3": 24,
+      "gain435": [
+        4893,
+        5605.0,
+        5717
+      ],
+      "gain_before": [
+        4561,
+        5291.0,
+        5406
+      ],
+      "gain_end": [
+        48,
+        63.0,
+        66
+      ],
+      "held": [
+        240,
+        258.0,
+        261
+      ],
+      "locked": 24,
+      "loss_latency": [
+        241,
+        259.0,
+        262
+      ],
+      "losses": 24,
+      "prior": 0,
+      "recovered": 24,
+      "recovery96": [
+        67,
+        67.0,
+        67
+      ],
+      "recovery_eligible": 24
+    },
+    "E": {
+      "censored": 0,
+      "changes": 0,
+      "drops": 24,
+      "during_returns": 0,
+      "final3": 24,
+      "gain435": [
+        4785,
+        5500.0,
+        5615
+      ],
+      "gain_before": [
+        4436,
+        5169.0,
+        5286
+      ],
+      "gain_end": [
+        45,
+        61.0,
+        63
+      ],
+      "held": [
+        237,
+        255.0,
+        258
+      ],
+      "locked": 24,
+      "loss_latency": [
+        238,
+        256.0,
+        259
+      ],
+      "losses": 24,
+      "prior": 0,
+      "recovered": 24,
+      "recovery96": [
+        67,
+        67.0,
+        67
+      ],
+      "recovery_eligible": 24
+    },
+    "F": {
+      "censored": 0,
+      "changes": 0,
+      "drops": 24,
+      "during_returns": 0,
+      "final3": 24,
+      "gain435": [
+        5072,
+        5787.0,
+        5893
+      ],
+      "gain_before": [
+        4753,
+        5484.0,
+        5593
+      ],
+      "gain_end": [
+        52,
+        67.0,
+        69
+      ],
+      "held": [
+        245,
+        262.0,
+        265
+      ],
+      "locked": 24,
+      "loss_latency": [
+        246,
+        263.0,
+        266
+      ],
+      "losses": 24,
+      "prior": 0,
+      "recovered": 24,
+      "recovery96": [
+        67,
+        67.0,
+        67
+      ],
+      "recovery_eligible": 24
+    }
+  },
+  "historical_failures": 144,
+  "primary_verdict": "confirmed"
+}

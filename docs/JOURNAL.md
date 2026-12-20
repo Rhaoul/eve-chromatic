@@ -1,5 +1,10 @@
 # Journal de recherche
 
+## PASS 11 — Ordre des intervalles
+
+- [Préenregistrement](reports/PASS_11_ORDRE_PROTOCOL.md) puis [144 essais appariés](reports/PASS_11_ORDRE.md). B inverse les intervalles de A et raccourcit le maintien de 1 tick sur 16 graines et de 2 ticks sur huit. L'inversion D/C produit six égalités. Le retour au délai 3 tombe au tick 1 010 dans chaque session.
+- Le contraste entre séquences symétriques atteint 7 à 8 ticks, avec une dispersion différente. La lecture à phase fixe demeure conforme malgré l'échec de cadence en fin audio. ROM et oubli inchangés.
+
 ## PASS 11 — Proximité à coupure fixe
 
 - [Préenregistrement](reports/PASS_11_PROXIMITE_PROTOCOL.md) puis [144 essais appariés](reports/PASS_11_PROXIMITE.md). Parmi les cinq historiques de mêmes espacements réordonnés, le maintien augmente avec la proximité sur les 24 graines. Écart médian de +56 ticks entre les extrêmes, récupération identique.

@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [PASS 11 — Ordre des intervalles](docs/reports/PASS_11_ORDRE.md). À quantité et âge moyen identiques, l'inversion principale raccourcit le maintien de 1 à 2 ticks sur les 24 graines. La seconde inversion laisse six paires à égalité. La récupération reste identique.
+
 - [PASS 11 — Proximité des impulsions](docs/reports/PASS_11_PROXIMITE.md). À coupure fixe, rapprocher les impulsions prolonge le maintien de 56 ticks en médiane sur 24 paires. Les 144 essais retrouvent le délai 3 à la même occasion après la reprise.
 
 - [PASS 11 — Position du silence](docs/reports/PASS_11_POSITION.md). À quantité et transitions constantes, déplacer le silence de 511 ticks de la 6ᵉ à la 26ᵉ impulsion réduit le maintien de 79,5 ticks en médiane appariée. Le délai 3 revient à la 67ᵉ occasion dans les 120 essais.
