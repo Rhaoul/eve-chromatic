@@ -1,5 +1,11 @@
 # Journal de recherche
 
+## PASS 11 — Vérification du banc PyBoy
+
+- [Rapport et reproduction](reports/PASS_11_BANC.md). Cinq conditions synthétiques, 11 traces de 1 200 ticks. Les trois copies synchronisées reproduisent chaque état, aucun des trois jumeaux ne se verrouille et les 11 reprises concordent.
+- Le délai 3 demeure actif pendant toute la coupure de 240 ticks. Aucune récupération mesurable. La source réactive continue perd son verrouillage au tick 918 dans un autre essai.
+- Le critère de six VBlank entre lectures au retour audio échoue sur toutes les traces malgré une cadence d'entrée exacte. Le contrôle complémentaire à phase fixe reproduit les 13 200 états. À préenregistrer et revérifier avant essai humain. ROM et seuils inchangés.
+
 ## PASS 11 — Contingence vécue · protocole préparé
 
 - [Pilote humain prévu](reports/PASS_11_PROTOCOL.md). PASS 10 reste le témoin. Seuils inchangés, cinq conditions, aucune donnée humaine collectée.

@@ -1,0 +1,532 @@
+{
+  "I": {
+    "J": {
+      "active480": false,
+      "active720": false,
+      "after16_sha256": "03be4c64aa69e2b3e818ed8370547bf194e1ead43179206d7d7425eda4cb2d49",
+      "audio_intervals": {
+        "5": 47,
+        "6": 1106,
+        "7": 46
+      },
+      "changes": 0,
+      "distance_direct": [
+        88,
+        98,
+        142
+      ],
+      "drops": 0,
+      "entries": 0,
+      "first": null,
+      "first_bad_audio": 115,
+      "frames": 7200,
+      "initial_sha256": "3ad0fe5a7763169c2b25d30354408f59e42b24c8639be73a5e9d04b2d38e9b9a",
+      "lag_counts": {
+        "255": 1200
+      },
+      "locked": 0,
+      "longest": 0,
+      "loss": null,
+      "omega_sum": 0,
+      "phase_locked": [
+        0,
+        0,
+        0
+      ],
+      "raw_sha256": "59437de62829de63e121506d4c549dac8917e6044d29df981e714c46dd6a526a",
+      "recovery": null,
+      "save_tick": 1200,
+      "sram_sha256": "86df27dce5aff695c0896e3045cd807d99809e57fbf9956a8a41befd15911f60",
+      "strict_pass": false,
+      "tape_sha256": "bb089d200dc7bce38538a022f381b0a1f67fff40bc94bd3826c811871273f66d",
+      "trace_sha256": "51087e5931fb3af0bb368c029fee6ce1d21edd97e5fdabe67785af8a52afd113",
+      "weight_distance": [
+        226,
+        222,
+        210
+      ],
+      "y_count": 466,
+      "y_sha256": "dc9dbccc436ec07ceead72779af455f95d6dd9576ed2954504ac29087959f670"
+    },
+    "S": {
+      "active480": true,
+      "active720": true,
+      "after16_sha256": "fdaf3591c8bf80af5d94cbd8f4d141f80d7eaaead5dd3c4d9539d83cf6e8b54f",
+      "audio_intervals": {
+        "5": 91,
+        "6": 1017,
+        "7": 91
+      },
+      "changes": 0,
+      "distance_direct": [
+        0,
+        0,
+        0
+      ],
+      "drops": 0,
+      "entries": 1,
+      "first": 43,
+      "first_bad_audio": 5,
+      "frames": 7200,
+      "initial_sha256": "a3f7763c0590f589723e79f1f1b9c7bb161ab31a59c136aaa539e515d8fbfb44",
+      "lag_counts": {
+        "3": 1158,
+        "255": 42
+      },
+      "locked": 1158,
+      "longest": 1158,
+      "loss": null,
+      "omega_sum": 279535,
+      "phase_locked": [
+        438,
+        240,
+        480
+      ],
+      "raw_sha256": "59437de62829de63e121506d4c549dac8917e6044d29df981e714c46dd6a526a",
+      "recovery": null,
+      "save_tick": 1200,
+      "sram_sha256": "d3f4c291ed3d70404b2c1a8d5a0012fcac19b9936a0e11708736fad3927423ee",
+      "strict_pass": false,
+      "tape_sha256": "bb089d200dc7bce38538a022f381b0a1f67fff40bc94bd3826c811871273f66d",
+      "trace_sha256": "cb4d1fcbeeedadbd40afafb8785db816f6eebefac6202e441e0bb4bc89415373",
+      "weight_distance": [
+        234,
+        224,
+        212
+      ],
+      "y_count": 466,
+      "y_sha256": "dc9dbccc436ec07ceead72779af455f95d6dd9576ed2954504ac29087959f670"
+    },
+    "direct": {
+      "active480": true,
+      "active720": true,
+      "after16_sha256": "fdaf3591c8bf80af5d94cbd8f4d141f80d7eaaead5dd3c4d9539d83cf6e8b54f",
+      "audio_intervals": {
+        "5": 91,
+        "6": 1017,
+        "7": 91
+      },
+      "changes": 0,
+      "drops": 0,
+      "entries": 1,
+      "first": 43,
+      "first_bad_audio": 5,
+      "frames": 7200,
+      "initial_sha256": "a3f7763c0590f589723e79f1f1b9c7bb161ab31a59c136aaa539e515d8fbfb44",
+      "lag_counts": {
+        "3": 1158,
+        "255": 42
+      },
+      "locked": 1158,
+      "longest": 1158,
+      "loss": null,
+      "omega_sum": 279535,
+      "phase_locked": [
+        438,
+        240,
+        480
+      ],
+      "raw_sha256": "59437de62829de63e121506d4c549dac8917e6044d29df981e714c46dd6a526a",
+      "recovery": null,
+      "save_tick": 1200,
+      "sram_sha256": "d3f4c291ed3d70404b2c1a8d5a0012fcac19b9936a0e11708736fad3927423ee",
+      "strict_pass": false,
+      "tape_sha256": "bb089d200dc7bce38538a022f381b0a1f67fff40bc94bd3826c811871273f66d",
+      "trace_sha256": "cb4d1fcbeeedadbd40afafb8785db816f6eebefac6202e441e0bb4bc89415373",
+      "weight_distance": [
+        234,
+        224,
+        212
+      ],
+      "y_count": 466,
+      "y_sha256": "dc9dbccc436ec07ceead72779af455f95d6dd9576ed2954504ac29087959f670"
+    },
+    "seed": 21003
+  },
+  "L": {
+    "J": {
+      "active480": false,
+      "active720": false,
+      "after16_sha256": "56871a3e75476f0ac6d2b0700243a2f8f7aa450c3e6684c1613c48fe6b6c07f7",
+      "audio_intervals": {
+        "5": 108,
+        "6": 983,
+        "7": 108
+      },
+      "changes": 0,
+      "distance_direct": [
+        2,
+        8,
+        2
+      ],
+      "drops": 0,
+      "entries": 0,
+      "first": null,
+      "first_bad_audio": 69,
+      "frames": 7200,
+      "initial_sha256": "5feb56f7b8f14e33884904e2c28f4fed7d2e8dbe884c03b6ba8a97cbe9560332",
+      "lag_counts": {
+        "255": 1200
+      },
+      "locked": 0,
+      "longest": 0,
+      "loss": null,
+      "omega_sum": 0,
+      "phase_locked": [
+        0,
+        0,
+        0
+      ],
+      "raw_sha256": "dc8db9f31bb774fafffa70879b14763900f8d1ba1fcb1d7fad9419c69cc2c078",
+      "recovery": null,
+      "save_tick": 1200,
+      "sram_sha256": "b8e61f81bfc9bab2bb391002e728473adf7b85dd06fcecf1845da631baf58c0e",
+      "strict_pass": false,
+      "tape_sha256": "dc8db9f31bb774fafffa70879b14763900f8d1ba1fcb1d7fad9419c69cc2c078",
+      "trace_sha256": "d8e316b051fbad8ff20018b599915b140532a01f89e4e9bcbfe5c19e4e77759a",
+      "weight_distance": [
+        302,
+        306,
+        318
+      ],
+      "y_count": 116,
+      "y_sha256": "3a34e9bfe581dbee0f18a01aaea417d46af4fa70aa0c60e7c9ff4e8088b0eef5"
+    },
+    "S": {
+      "active480": false,
+      "active720": false,
+      "after16_sha256": "ce5a164983b93778a0991a2270c329e3e6e7f06c12e43a35c452e6674160d17c",
+      "audio_intervals": {
+        "5": 101,
+        "6": 998,
+        "7": 100
+      },
+      "changes": 0,
+      "distance_direct": [
+        0,
+        0,
+        0
+      ],
+      "drops": 0,
+      "entries": 0,
+      "first": null,
+      "first_bad_audio": 7,
+      "frames": 7200,
+      "initial_sha256": "b26f7ccdba3df8055731690da3e05e8664c7e35a89335afe1567ea70659f0ab0",
+      "lag_counts": {
+        "255": 1200
+      },
+      "locked": 0,
+      "longest": 0,
+      "loss": null,
+      "omega_sum": 0,
+      "phase_locked": [
+        0,
+        0,
+        0
+      ],
+      "raw_sha256": "dc8db9f31bb774fafffa70879b14763900f8d1ba1fcb1d7fad9419c69cc2c078",
+      "recovery": null,
+      "save_tick": 1200,
+      "sram_sha256": "ef15392d115905766f28eede90fbebcda6694be10ffb0f7be32dc49499859919",
+      "strict_pass": false,
+      "tape_sha256": "dc8db9f31bb774fafffa70879b14763900f8d1ba1fcb1d7fad9419c69cc2c078",
+      "trace_sha256": "73610565a6ffe1b0627ad542be291d2fa4cb8971cf68e6a3361e3d056925ac0a",
+      "weight_distance": [
+        304,
+        306,
+        320
+      ],
+      "y_count": 116,
+      "y_sha256": "3a34e9bfe581dbee0f18a01aaea417d46af4fa70aa0c60e7c9ff4e8088b0eef5"
+    },
+    "direct": {
+      "active480": false,
+      "active720": false,
+      "after16_sha256": "ce5a164983b93778a0991a2270c329e3e6e7f06c12e43a35c452e6674160d17c",
+      "audio_intervals": {
+        "5": 101,
+        "6": 998,
+        "7": 100
+      },
+      "changes": 0,
+      "drops": 0,
+      "entries": 0,
+      "first": null,
+      "first_bad_audio": 7,
+      "frames": 7200,
+      "initial_sha256": "b26f7ccdba3df8055731690da3e05e8664c7e35a89335afe1567ea70659f0ab0",
+      "lag_counts": {
+        "255": 1200
+      },
+      "locked": 0,
+      "longest": 0,
+      "loss": null,
+      "omega_sum": 0,
+      "phase_locked": [
+        0,
+        0,
+        0
+      ],
+      "pulse_phases": {
+        "0": 17,
+        "1": 17,
+        "2": 17,
+        "3": 17,
+        "4": 16,
+        "5": 16
+      },
+      "raw_sha256": "dc8db9f31bb774fafffa70879b14763900f8d1ba1fcb1d7fad9419c69cc2c078",
+      "recovery": null,
+      "save_tick": 1200,
+      "sram_sha256": "ef15392d115905766f28eede90fbebcda6694be10ffb0f7be32dc49499859919",
+      "strict_pass": false,
+      "tape_sha256": "dc8db9f31bb774fafffa70879b14763900f8d1ba1fcb1d7fad9419c69cc2c078",
+      "trace_sha256": "73610565a6ffe1b0627ad542be291d2fa4cb8971cf68e6a3361e3d056925ac0a",
+      "weight_distance": [
+        304,
+        306,
+        320
+      ],
+      "y_count": 116,
+      "y_sha256": "3a34e9bfe581dbee0f18a01aaea417d46af4fa70aa0c60e7c9ff4e8088b0eef5"
+    },
+    "seed": 21001
+  },
+  "R": {
+    "J": {
+      "active480": false,
+      "active720": false,
+      "after16_sha256": "e864c260cf1e73bbc95a644ae4976b1ac9e8fc97b90d3607dc7975721b5c9951",
+      "audio_intervals": {
+        "5": 24,
+        "6": 1152,
+        "7": 23
+      },
+      "changes": 0,
+      "distance_direct": [
+        94,
+        214,
+        210
+      ],
+      "drops": 0,
+      "entries": 0,
+      "first": null,
+      "first_bad_audio": 32,
+      "frames": 7200,
+      "initial_sha256": "afe8a0867716631432c44d6ebd32748ffd2a1190e7b98c07f06b085dec5b49c4",
+      "lag_counts": {
+        "255": 1200
+      },
+      "locked": 0,
+      "longest": 0,
+      "loss": null,
+      "omega_sum": 0,
+      "phase_locked": [
+        0,
+        0,
+        0
+      ],
+      "raw_sha256": "020313f019320bd3cdc4c5d13f90ba49f256d38ccd99acb8f3b3f9d7ea59de9e",
+      "recovery": null,
+      "save_tick": 1200,
+      "sram_sha256": "34e4661afd13174ffaad524d69b9ff40281d375eef30354d356890f1ab460b21",
+      "strict_pass": false,
+      "tape_sha256": "020313f019320bd3cdc4c5d13f90ba49f256d38ccd99acb8f3b3f9d7ea59de9e",
+      "trace_sha256": "354a8596bc7469df4dc404499079008b8cb163891c1a243a36d9e4c397f7c51e",
+      "weight_distance": [
+        230,
+        232,
+        228
+      ],
+      "y_count": 259,
+      "y_sha256": "c750de87e7583b2ddf7883985de76e543fcea581b5bf442c82a6cce3b2ee2ea2"
+    },
+    "S": {
+      "active480": true,
+      "active720": true,
+      "after16_sha256": "5e4af70f8e34b100df6e0e3bffb5c2e3b4c6a4b798acc569bf03ba58e4b0ce56",
+      "audio_intervals": {
+        "5": 12,
+        "6": 1176,
+        "7": 11
+      },
+      "changes": 0,
+      "distance_direct": [
+        0,
+        0,
+        0
+      ],
+      "drops": 1,
+      "entries": 1,
+      "first": 42,
+      "first_bad_audio": 38,
+      "frames": 7200,
+      "initial_sha256": "0f79641251c95deab8b7cc912ce7de8da2a1d4115c13be1175d4752d53999da0",
+      "lag_counts": {
+        "3": 876,
+        "255": 324
+      },
+      "locked": 876,
+      "longest": 876,
+      "loss": null,
+      "omega_sum": 184427,
+      "phase_locked": [
+        439,
+        240,
+        197
+      ],
+      "raw_sha256": "020313f019320bd3cdc4c5d13f90ba49f256d38ccd99acb8f3b3f9d7ea59de9e",
+      "recovery": null,
+      "save_tick": 1200,
+      "sram_sha256": "d429126fd6714b504bef6252129c6c957f298400500eae5eacfaa51688c50f50",
+      "strict_pass": false,
+      "tape_sha256": "020313f019320bd3cdc4c5d13f90ba49f256d38ccd99acb8f3b3f9d7ea59de9e",
+      "trace_sha256": "b1dce73f25315273252beb1e22bdce166108ca4e5b059ddb77fa9c034f7e1390",
+      "weight_distance": [
+        236,
+        138,
+        138
+      ],
+      "y_count": 259,
+      "y_sha256": "c750de87e7583b2ddf7883985de76e543fcea581b5bf442c82a6cce3b2ee2ea2"
+    },
+    "direct": {
+      "active480": true,
+      "active720": true,
+      "after16_sha256": "5e4af70f8e34b100df6e0e3bffb5c2e3b4c6a4b798acc569bf03ba58e4b0ce56",
+      "audio_intervals": {
+        "5": 12,
+        "6": 1176,
+        "7": 11
+      },
+      "changes": 0,
+      "drops": 1,
+      "entries": 1,
+      "first": 42,
+      "first_bad_audio": 38,
+      "frames": 7200,
+      "initial_sha256": "0f79641251c95deab8b7cc912ce7de8da2a1d4115c13be1175d4752d53999da0",
+      "lag_counts": {
+        "3": 876,
+        "255": 324
+      },
+      "locked": 876,
+      "longest": 876,
+      "loss": null,
+      "omega_sum": 184427,
+      "phase_locked": [
+        439,
+        240,
+        197
+      ],
+      "raw_sha256": "020313f019320bd3cdc4c5d13f90ba49f256d38ccd99acb8f3b3f9d7ea59de9e",
+      "recovery": null,
+      "save_tick": 1200,
+      "sram_sha256": "d429126fd6714b504bef6252129c6c957f298400500eae5eacfaa51688c50f50",
+      "strict_pass": false,
+      "tape_sha256": "020313f019320bd3cdc4c5d13f90ba49f256d38ccd99acb8f3b3f9d7ea59de9e",
+      "trace_sha256": "b1dce73f25315273252beb1e22bdce166108ca4e5b059ddb77fa9c034f7e1390",
+      "weight_distance": [
+        236,
+        138,
+        138
+      ],
+      "y_count": 259,
+      "y_sha256": "c750de87e7583b2ddf7883985de76e543fcea581b5bf442c82a6cce3b2ee2ea2"
+    },
+    "seed": 21002
+  },
+  "off": {
+    "direct": {
+      "active480": false,
+      "active720": false,
+      "after16_sha256": "7e844f5ebec339541b6be733e4c8737c794e7557e1068f7aa4defdaa4dd7dbc3",
+      "audio_intervals": {
+        "5": 56,
+        "6": 1087,
+        "7": 56
+      },
+      "changes": 0,
+      "drops": 0,
+      "entries": 0,
+      "first": null,
+      "first_bad_audio": 16,
+      "frames": 7200,
+      "initial_sha256": "202f8ff37d83c49f2bcd9c67caf847d627f940bd461b5ff843c44fe4473aa3c2",
+      "lag_counts": {
+        "255": 1200
+      },
+      "locked": 0,
+      "longest": 0,
+      "loss": null,
+      "omega_sum": 0,
+      "phase_locked": [
+        0,
+        0,
+        0
+      ],
+      "raw_sha256": "e4331b4b5dff91084b34db4018c5905a016cdf9c0d74d02c0d5af88dabfc6bc6",
+      "recovery": null,
+      "save_tick": 1200,
+      "sram_sha256": "c3bbcb5faa2d970643374f2da3c7b7229e57dd77d7e10ce7d28d76926ad24845",
+      "strict_pass": false,
+      "tape_sha256": "e4331b4b5dff91084b34db4018c5905a016cdf9c0d74d02c0d5af88dabfc6bc6",
+      "trace_sha256": "fc1bf524d8d17aa92bb9940f32ff40faef8bf7392e932475335da3ffe40f34cf",
+      "weight_distance": [
+        160,
+        192,
+        192
+      ],
+      "y_count": 0,
+      "y_sha256": "655a3ef0465a9f30fddf25f4dde0c19a05c6f9069b83961800c1944165955273"
+    },
+    "seed": 21004
+  },
+  "on": {
+    "direct": {
+      "active480": false,
+      "active720": false,
+      "after16_sha256": "c83e3408bcec39a874a41c0bda366a3a180e5c26ff77e619d72cf804698a2beb",
+      "audio_intervals": {
+        "5": 148,
+        "6": 903,
+        "7": 148
+      },
+      "changes": 0,
+      "drops": 0,
+      "entries": 0,
+      "first": null,
+      "first_bad_audio": 16,
+      "frames": 7200,
+      "initial_sha256": "030d1d9775def50c4f2ea4223fe9d0c7da88a502a832a79db8df252eb9c70db8",
+      "lag_counts": {
+        "255": 1200
+      },
+      "locked": 0,
+      "longest": 0,
+      "loss": null,
+      "omega_sum": 0,
+      "phase_locked": [
+        0,
+        0,
+        0
+      ],
+      "raw_sha256": "a795fdc2556dac3bbaaba47041418a57527e75344894af5dd75de77a2e96977d",
+      "recovery": null,
+      "save_tick": 1200,
+      "sram_sha256": "4f95d77c3611b670a04cf60d58c3d795bec42f57b37848da0cd28f3f888647f8",
+      "strict_pass": false,
+      "tape_sha256": "a795fdc2556dac3bbaaba47041418a57527e75344894af5dd75de77a2e96977d",
+      "trace_sha256": "3a2404f66472be38eded3730d9e20b10b265b4463c359de5564e9f60f1ca2076",
+      "weight_distance": [
+        214,
+        212,
+        236
+      ],
+      "y_count": 1200,
+      "y_sha256": "64bf4e7fe668627a965187e536da3baef5a3ae007bd0fd657421b3ff7bea9127"
+    },
+    "seed": 21005
+  }
+}
