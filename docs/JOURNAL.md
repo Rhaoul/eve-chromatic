@@ -1,5 +1,11 @@
 # Journal de recherche
 
+## PASS 11 — Contingence vécue · protocole préparé
+
+- [Pilote humain prévu](reports/PASS_11_PROTOCOL.md). PASS 10 reste le témoin. Seuils inchangés, cinq conditions, aucune donnée humaine collectée.
+- [Contrôle préalable sous PyBoy](reports/PASS_11_REJEU.md). Sur une bande synthétique de 220 ticks, la copie synchronisée à état identique reproduit les 137 ticks verrouillés et chaque état canonique. Le rejeu décalé de PASS 10 et le jumeau à séquence endogène distincte de type PASS 08 donnent chacun 0/220. Le jumeau est retenu pour mesurer les faux déclenchements.
+- Prochaine étape avant acquisition humaine — vérifier l'enregistrement des entrées par trame, la coupure et la reprise sur des bandes synthétiques complètes.
+
 ## 2026-12-14 — PASS 10 / ROM unifiée candidate MBC5+SRAM (`"EVE1"` v2), APU harmonique et latch joypad
 
 - Campagne pré-enregistrée (`93e1845`) unifiant dans une ROM candidate **MBC5 + 8 Kio SRAM + Battery (`0x1B`)** (`make gbc-p10`, [p10_main.c](../platforms/gbc/p10_main.c)) la boucle fermée PASS 08, l'expression Chromatic PASS 09 affinée en **projection harmonique pentatonique (Do mineur `C3..C6`, 4 canaux APU + cache Wave RAM + repère moteur `em_t`)**, un **latch `joypad()` matériel en interruption VBlank** capturant les appuis courts `< 100 ms`, et la persistance ping-pong CRC-16 **`"EVE1"` v2 (`148` o)** (`eve_e6.gbc` et `tests/test_storage.c` v1 intacts). Voir [rapport PASS 10](reports/PASS_10_UNIFIED.md).

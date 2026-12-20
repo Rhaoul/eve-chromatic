@@ -1,0 +1,87 @@
+--- a/probe.py
++++ b/probe.py
+@@ -389,5 +389,5 @@
+
+ def run_regime_signatures(rom_path):
+-    def run_session(mode, tape_in=None):
++    def run_session(mode, tape_in=None, offset=0, twin=False):
+         gb = PyBoy(str(rom_path), ram_file=io.BytesIO(bytes([0xFF] * 8192)),
+                    symbols=str(rom_path.with_suffix(".sym")),
+@@ -399,4 +399,20 @@
+             organism = addr("_p10_organism")
+             pred = addr("_p10_pred")
++            boots = []
++            def loaded(_):
++                boots.append(True)
++                initial = read_live_payload(gb, addr)
++                assert int.from_bytes(initial[140:144], "little") == 0
++                assert int.from_bytes(initial[144:], "little") == ((801*0x9e3779b9 & 0xffffffff)^0x11223344)
++                if twin:
++                    seed = ((801*0x85ebca6b) & 0xffffffff)^0x55667788
++                    for i, b in enumerate(seed.to_bytes(4, "little")):
++                        gb.memory[addr("_p10_rng_endo")+i] = b
++                    assert read_live_payload(gb, addr) == initial[:144]+seed.to_bytes(4, "little")
++            def loading(_):
++                sp = gb.register_file.SP
++                ret = gb.memory[sp] | (gb.memory[sp+1]<<8)
++                gb.hook_register(0, ret, loaded, None)
++            gb.hook_register(0, addr("_p10_load_state"), loading, None)
+             for _ in range(200):
+                 gb.tick(1, False, True)
+@@ -404,4 +420,5 @@
+                     break
+
++            assert gb.memory[ready] == 1
+             rng_src = ((801 * 0xC2B2AE35) & 0xFFFFFFFF) ^ 0x99AABBCC
+             ext_hist = 0
+@@ -410,5 +427,6 @@
+             step_idx = [0]
+             desired_a = [0]
+-            offset = 17 if mode == "replay-exact" else 0
++            trace = []
++            assert len(boots) == 1
+             target_ticks = 220 if mode in ("reactive-d3", "replay-exact") else 32
+             samples = []
+@@ -422,4 +440,5 @@
+                     return
+                 in_audio[0] = False
++                trace.append(read_live_payload(gb, addr))
+                 t = step_idx[0]
+                 step_idx[0] += 1
+@@ -499,19 +518,24 @@
+                 "mean_e_end": round(samples[-1]["mean_e"], 2),
+                 "pcm_rms_mean": round(sum(pcm_vals) / len(pcm_vals), 3),
+-            }, tape
++            }, tape, trace
+         finally:
+             gb.stop(save=False)
+
+-    sig_reactive, tape = run_session("reactive-d3")
+-    sig_replay, _ = run_session("replay-exact", tape_in=tape)
+-    sig_famine, _ = run_session("famine")
+-    return {
+-        "reactive_d3": sig_reactive,
+-        "replay_exact": sig_replay,
+-        "famine": sig_famine,
+-        "tape_len": len(tape),
+-        "tape_sha256": hashlib.sha256(bytes(tape)).hexdigest(),
+-    }
+-
++    sig, tape, live = run_session("reactive-d3")
++    result = {"tape_sha256": hashlib.sha256(bytes(tape)).hexdigest()}
++    for name, shift, twin in [("live",0,False), ("shift17",17,False),
++                              ("sync",0,False), ("twin",0,True)]:
++        s, _, rows = (sig,tape,live) if name=="live" else run_session(
++            "replay-exact", tape, shift, twin)
++        assert len(rows)==220+shift
++        assert all(int.from_bytes(r[140:144],"little")==i+1 for i,r in enumerate(rows))
++        y = bytes(r[133] for r in rows[shift:])
++        assert y == bytes(r[133] for r in live)
++        if name=="sync":
++            assert rows == live
++        result[name] = dict(s, ticks=len(rows), y_sha256=hashlib.sha256(y).hexdigest(),
++            locked=sum(r[136]!=255 for r in rows[shift:]),
++            trace_sha256=hashlib.sha256(b"".join(rows)).hexdigest())
++    return result
+
+ def main():

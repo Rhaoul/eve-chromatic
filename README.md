@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [PASS 11 — Contingence vécue](docs/reports/PASS_11_PROTOCOL.md) · [Contrôle du rejeu synchronisé et du jumeau](docs/reports/PASS_11_REJEU.md). Protocole préparé, pilote humain à venir.
+
 - [Manifeste](docs/MANIFESTE.md) : axiomes et identité du jeu.
 - [Architecture et habitat](docs/ARCHITECTURE.md) : contraintes, frontières et héritage.
 - [Protocoles et feuille de route](docs/EXPERIMENTS.md) : E0 à E6, contrôles et critères.

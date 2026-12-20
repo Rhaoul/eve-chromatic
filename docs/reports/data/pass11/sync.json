@@ -1,0 +1,63 @@
+{
+  "tape_sha256": "ec4a25b97fbec4b49441cdaf4edcdfe8b78f060ace7e23407f39c4dc87858e5b",
+  "live": {
+    "final_active_lag": 3,
+    "omega_mean": 79.09,
+    "halo_tile_mean": 2.97,
+    "em_tile_active_frac": 0.281,
+    "nr10_sweep_nonzero_frac": 1.0,
+    "nr11_duty_mean": 1.0,
+    "nr22_vol_mean": 5.0,
+    "mean_e_end": 174.56,
+    "pcm_rms_mean": 4.887,
+    "ticks": 220,
+    "y_sha256": "6d6330564a0910f26edac44177c2051e970c6f80a6b102659b350dd0702c24b6",
+    "locked": 137,
+    "trace_sha256": "a04e1e35ce2b33b46cbbf0659e19adf364167780c9c56c06d185d3d362a81894"
+  },
+  "shift17": {
+    "final_active_lag": 255,
+    "omega_mean": 0.0,
+    "halo_tile_mean": 0.0,
+    "em_tile_active_frac": 0.344,
+    "nr10_sweep_nonzero_frac": 0.0,
+    "nr11_duty_mean": 0.0,
+    "nr22_vol_mean": 5.0,
+    "mean_e_end": 177.75,
+    "pcm_rms_mean": 5.868,
+    "ticks": 237,
+    "y_sha256": "6d6330564a0910f26edac44177c2051e970c6f80a6b102659b350dd0702c24b6",
+    "locked": 0,
+    "trace_sha256": "594547cbfeb7242a1e893f77e64e12134b8a05cc53fb232e4123dfdead2b532f"
+  },
+  "sync": {
+    "final_active_lag": 3,
+    "omega_mean": 79.09,
+    "halo_tile_mean": 2.97,
+    "em_tile_active_frac": 0.281,
+    "nr10_sweep_nonzero_frac": 1.0,
+    "nr11_duty_mean": 1.0,
+    "nr22_vol_mean": 5.0,
+    "mean_e_end": 174.56,
+    "pcm_rms_mean": 4.887,
+    "ticks": 220,
+    "y_sha256": "6d6330564a0910f26edac44177c2051e970c6f80a6b102659b350dd0702c24b6",
+    "locked": 137,
+    "trace_sha256": "a04e1e35ce2b33b46cbbf0659e19adf364167780c9c56c06d185d3d362a81894"
+  },
+  "twin": {
+    "final_active_lag": 255,
+    "omega_mean": 0.0,
+    "halo_tile_mean": 0.0,
+    "em_tile_active_frac": 0.312,
+    "nr10_sweep_nonzero_frac": 0.0,
+    "nr11_duty_mean": 0.0,
+    "nr22_vol_mean": 5.0,
+    "mean_e_end": 174.19,
+    "pcm_rms_mean": 5.644,
+    "ticks": 220,
+    "y_sha256": "6d6330564a0910f26edac44177c2051e970c6f80a6b102659b350dd0702c24b6",
+    "locked": 0,
+    "trace_sha256": "4823c212b0feb029d57437776389378bd29bb3a203a5615e667633e59013a4ab"
+  }
+}
