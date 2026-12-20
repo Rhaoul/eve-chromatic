@@ -1,5 +1,10 @@
 # Journal de recherche
 
+## PASS 11 — Proximité à coupure fixe
+
+- [Préenregistrement](reports/PASS_11_PROXIMITE_PROTOCOL.md) puis [144 essais appariés](reports/PASS_11_PROXIMITE.md). Parmi les cinq historiques de mêmes espacements réordonnés, le maintien augmente avec la proximité sur les 24 graines. Écart médian de +56 ticks entre les extrêmes, récupération identique.
+- À âge moyen égal, le calendrier central tient trois ticks de plus en médiane que le témoin régulier. L'écart de gain entre les deux extrêmes à la coupure vient surtout de l'erreur de base. La lecture à phase fixe demeure conforme malgré l'échec du critère historique de cadence audio. ROM et oubli inchangés.
+
 ## PASS 11 — Position du silence
 
 - [Préenregistrement](reports/PASS_11_POSITION_PROTOCOL.md) puis [120 essais appariés](reports/PASS_11_POSITION.md) sur 24 graines. La fenêtre de reprise a été corrigée de 97 à 96 ticks avant acquisition pour égaliser les entrées. Le maintien pendant le silence diminue à chacune des cinq positions successives sur toutes les graines.
