@@ -1,5 +1,10 @@
 # Journal de recherche
 
+## Mémoire courte et instants critiques
+
+- [Préenregistrement f2229df](reports/MEMOIRE_LOCALE_PROTOCOL.md) puis [comparaison sur 64 graines](reports/MEMOIRE_LOCALE.md). La règle E retrouve les 559 cibles et émet 1 579 fausses alertes, soit 127 de plus que M. Son gain de rappel vient de la prise en compte des cellules encore actives. La mémoire filtre une partie des erreurs.
+- Les trois valeurs précédentes ne lèvent aucun des douze conflits. Les huit bits réduisent le minimum empirique de 165 à 161 erreurs. Parité de 36 117 états intacts sous PyBoy. Aucun changement de cible.
+
 ## Prédicteurs locaux · banc PASS 10
 
 - [Protocole 83bbb13](reports/PREDICTEURS_PROTOCOL.md) puis [sept règles entières](reports/PREDICTEURS.md). La règle principale M conserve les 483 détections du témoin énergétique et réduit les faux positifs de 3 997 à 1 494. Elle alerte sur 15,22 % des trajectoires sans cible et manque 26 cas S16 encore actifs.
