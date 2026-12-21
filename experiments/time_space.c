@@ -1,0 +1,82 @@
+/* C99 host instrument. The six alternatives are measured side by side. */
+#include "controls.h"
+
+static uint8_t tables[6][64];
+
+static uint8_t intensity(Local a) {
+    return (uint8_t)(((uint16_t)a.w*a.g + (64u-a.w)*(uint16_t)a.h) >> 6);
+}
+
+static void record(uint32_t number, char history, int dose, int d) {
+    int end = history == 'P' ? 255 : (history == 'R' ? 223 : 0);
+    int prefix = history == 'C' ? 0 : 256;
+    int offset = prefix + dose;
+    uint8_t past = 0;
+    p10_cold_init();
+    p10_rng_endo = (number * UINT32_C(0x9e3779b9)) ^ UINT32_C(0x11223344);
+    override_reads = 0;
+    Local prev = observe();
+    for (int t = 1; t <= offset+d+32; t++) {
+        Local a = observe();
+        uint8_t c = intensity(a);
+        uint8_t shifted = (uint8_t)((past << 1) | (c >= 64));
+        if (t <= offset+d) {
+            printf("%02x",(unsigned)c);
+        } else {
+            if (t == offset+d+1) putchar('\n');
+            const E2Cell *cells = p10_organism.cells;
+            uint8_t l = cells[14].signal, r = cells[2].signal;
+            uint8_t feature[6] = {c, intensity(prev), (uint8_t)(c-intensity(prev)),
+                (uint8_t)(past ^ shifted), (uint8_t)(((uint16_t)l+r)>>1),
+                (uint8_t)(l>r ? l-r : r-l)};
+            /* Only M,Z,A,F,E are retained. None uses the historical bit register. */
+            uint16_t controls = alerts(a,prev,0) & 79u;
+            uint8_t choices = 0;
+            if (controls & 8u) {
+                unsigned row = (controls & 1u) ? 0u : 32u;
+                for (int k=0;k<6;k++) {
+                    if (tables[k][row + (feature[k]>>3)] & (1u<<(feature[k]&7)))
+                        choices |= (uint8_t)(1u<<k);
+                }
+            }
+            printf("%u,%u",(unsigned)controls,(unsigned)choices);
+            emit(a);
+            emit(prev);
+            printf(",%d,%d",l,r);
+            for (int k=0;k<6;k++) printf(",%d",feature[k]);
+            putchar('\n');
+        }
+        past=shifted;
+        prev=a;
+        step((t <= prefix && end && t > end-12 && t <= end) ||
+             (t > prefix && t <= offset) || t == offset+d);
+    }
+}
+
+int main(int argc, char **argv) {
+    if (argc!=3 || (strcmp(argv[1],"predict") && strcmp(argv[1],"label"))) return 2;
+    int scoring=!strcmp(argv[1],"label");
+    int test=strcmp(argv[2],"calibration")!=0;
+    if (test) {
+        FILE *f=fopen(argv[2],"rb");
+        if (!f || fread(tables,1,sizeof tables,f)!=sizeof tables || fgetc(f)!=EOF) return 2;
+        fclose(f);
+    }
+    const char history[]="RSSPC";
+    const int dose[]={12,15,16,4,14};
+    uint32_t first=test ? 738001u : 737001u;
+    for (uint32_t s=first;s<first+64u;s++) {
+        for (int k=0;k<5;k++) {
+            if (scoring) {
+                prepare(s,history[k],dose[k]);
+                int base=reference(0,0);
+                assert(reference(1,0)==base);
+            }
+            for (int d=1;d<=32;d++) {
+                if (scoring) labels(d,s==first && k==0);
+                else record(s,history[k],dose[k],d);
+            }
+        }
+    }
+    return ferror(stdout)!=0;
+}

@@ -1,5 +1,9 @@
 # Journal de recherche
 
+## Mémoire temporelle ou perception spatiale à budget égal
+
+[Préenregistrement 811094f](reports/TEMPS_ESPACE_PROTOCOL.md) puis [résultats et données](reports/TEMPS_ESPACE.md) sur 64 nouvelles graines après 64 graines de calibration séparées. La moyenne spatiale V1 réduit le minimum empirique d’erreurs de 133 à 108 face à T1 et les trajectoires faussement alertées en C14 de 315 à 7 sur 2 048. Le critère principal échoue avec 262/546 détections et 7/21 en S16. La compression du vecteur local dans la table crée des ambiguïtés en C14. Banc seul, noyau, ROM et oubli inchangés.
+
 ## Mémoire courte et instants critiques
 
 - [Préenregistrement f2229df](reports/MEMOIRE_LOCALE_PROTOCOL.md) puis [comparaison sur 64 graines](reports/MEMOIRE_LOCALE.md). La règle E retrouve les 559 cibles et émet 1 579 fausses alertes, soit 127 de plus que M. Son gain de rappel vient de la prise en compte des cellules encore actives. La mémoire filtre une partie des erreurs.
