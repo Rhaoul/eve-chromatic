@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Voisins et fragmentation](docs/reports/VOISINS.md). En R12, rejouer vers la cellule 0 les signaux des voisins sans impulsion rend continues les 27 fenêtres fragmentées. En P4, ce même rejeu crée 11 fragmentations. Ablations sur hôte uniquement.
+
 - [Fenêtre de récupération](docs/reports/RECUPERATION.md). Une impulsion prévient l'extinction en P4 aux délais 12 à 19 sur 64 nouvelles graines. Certaines histoires donnent jusqu'à trois plages séparées. [Carte interactive à ouvrir localement](docs/reports/data/recovery/map.html).
 
 - [Extinction cellulaire sous stimulation](docs/reports/EXTINCTION.md). Sur 64 graines, la première dose létale en continu varie de 4 à 15 ticks selon l'histoire. L'alternance 1/1 préserve la cellule dans la grille testée. Certains rythmes produisent des inversions à dose croissante.

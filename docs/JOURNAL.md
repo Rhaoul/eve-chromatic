@@ -1,5 +1,10 @@
 # Journal de recherche
 
+## Fragmentation des fenêtres · ablation des voisins
+
+- [Préenregistrement 92d3cb4](reports/VOISINS_PROTOCOL.md) puis [sept conditions sur 64 nouvelles graines](reports/VOISINS.md). En R12, le rejeu des deux voisins comble les 84 trous, sans retirer de succès aux 27 fenêtres fragmentées. En S16, 24 des 25 fenêtres disparaissent. En P4, 11 fragmentations apparaissent.
+- Seule la référence intacte est exécutée sous PyBoy, avec 37 298 états identiques au C99. Les substitutions de lectures restent dans le banc hôte.
+
 ## Fenêtre de récupération · banc PASS 10
 
 - [Préenregistrement 93e59f7](reports/RECUPERATION_PROTOCOL.md) puis [carte sur 64 graines](reports/RECUPERATION.md). Sur 768 témoins voués à l'extinction, 310 ont au moins un délai efficace et 458 n'en ont aucun dans les 32 positions testées. La reprise du prélèvement peut être transitoire.
