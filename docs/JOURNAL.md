@@ -1,5 +1,10 @@
 # Journal de recherche
 
+## Fenêtre de récupération · banc PASS 10
+
+- [Préenregistrement 93e59f7](reports/RECUPERATION_PROTOCOL.md) puis [carte sur 64 graines](reports/RECUPERATION.md). Sur 768 témoins voués à l'extinction, 310 ont au moins un délai efficace et 458 n'en ont aucun dans les 32 positions testées. La reprise du prélèvement peut être transitoire.
+- 26 220 états prévus et 10 948 états exploratoires concordent sous PyBoy. Aucun changement de la cible ni de l'oubli.
+
 ## Extinction cellulaire · banc PASS 10
 
 - [Protocole 02bdb01](reports/EXTINCTION_PROTOCOL.md) puis [123 136 essais synthétiques](reports/EXTINCTION.md). Le silence peut être réversible. L'extinction locale devient irréversible quand signal et énergie sont nuls ensemble. Les 21 952 extinctions en maintien continu arrivent après le dernier bit actif.

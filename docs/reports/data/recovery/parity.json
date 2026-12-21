@@ -1,0 +1,457 @@
+{
+  "csv_sha256": "fff0193926bef5d34000c5d85f5f88d5d662332e2deca54d4073f010d61f4cca",
+  "tests": [
+    {
+      "seed": 732001,
+      "history": "C",
+      "dose": 14,
+      "delay": 0,
+      "death": 21,
+      "ticks": 528,
+      "sha256": "c668c2ed27b6c6e0df1876fe99ee80f9d6dc0cc3e3744ce3e21f5290f30987b3"
+    },
+    {
+      "seed": 732001,
+      "history": "C",
+      "dose": 14,
+      "delay": 1,
+      "death": 19,
+      "ticks": 528,
+      "sha256": "3940c6d19b26123547ed5da2056dad46bac36e8ccb0fab1ff5b2be3b865d0679"
+    },
+    {
+      "seed": 732001,
+      "history": "C",
+      "dose": 14,
+      "delay": 11,
+      "death": 23,
+      "ticks": 528,
+      "sha256": "536491086339201f2c3923dbf742a6fe6f125bf631ecb524ca8df659ff3c4377"
+    },
+    {
+      "seed": 732001,
+      "history": "C",
+      "dose": 14,
+      "delay": 12,
+      "death": 0,
+      "ticks": 528,
+      "sha256": "381072f7217b52169962f2722322d4aba7e386ff1e05699e4b596ac6a4af5e0e"
+    },
+    {
+      "seed": 732001,
+      "history": "C",
+      "dose": 14,
+      "delay": 13,
+      "death": 0,
+      "ticks": 528,
+      "sha256": "85766ca4577cdd053ccc1ae1fa0a069059983a96640daeef53331f7bae6c2918"
+    },
+    {
+      "seed": 732001,
+      "history": "C",
+      "dose": 14,
+      "delay": 19,
+      "death": 0,
+      "ticks": 528,
+      "sha256": "db9295510987b4550fb598ee48a12cdc43d56e4f3e869ecd67b8f4812c220580"
+    },
+    {
+      "seed": 732001,
+      "history": "C",
+      "dose": 14,
+      "delay": 20,
+      "death": 21,
+      "ticks": 528,
+      "sha256": "9dfbac787b55a8a0308596a46672947c00f6d8b63f3f5bd10efa8fed48a03054"
+    },
+    {
+      "seed": 732001,
+      "history": "C",
+      "dose": 14,
+      "delay": 32,
+      "death": 21,
+      "ticks": 528,
+      "sha256": "7726944d9d1e8a1492deac0d00d00de2ddc413422983d497643bf820b1180c38"
+    },
+    {
+      "seed": 732001,
+      "history": "P",
+      "dose": 3,
+      "delay": 0,
+      "death": 0,
+      "ticks": 773,
+      "sha256": "a1b90b4337cb10dd0e6d5124152bae957c5ae564f88e4c6d29e98e600bb3ccfa"
+    },
+    {
+      "seed": 732001,
+      "history": "P",
+      "dose": 3,
+      "delay": 1,
+      "death": 22,
+      "ticks": 773,
+      "sha256": "72f101be905eed0fa1a3131ba55b10fac8214eca433f4d35f81010104d489d88"
+    },
+    {
+      "seed": 732001,
+      "history": "P",
+      "dose": 3,
+      "delay": 13,
+      "death": 0,
+      "ticks": 773,
+      "sha256": "80b35625895dc44b36117b9726c4fd463d36fcb9271d9ee4d9768417193961e3"
+    },
+    {
+      "seed": 732001,
+      "history": "P",
+      "dose": 3,
+      "delay": 32,
+      "death": 0,
+      "ticks": 773,
+      "sha256": "d3e881b99cfc6c0939eea14f3218321bf13c4b947b9dc451cc3c3e7c6e870dd8"
+    },
+    {
+      "seed": 732001,
+      "history": "P",
+      "dose": 4,
+      "delay": 0,
+      "death": 21,
+      "ticks": 774,
+      "sha256": "5281c09618a8b00219c5fe4b265fe62e27126cb0d383dbca52a4f2f9bd15f60a"
+    },
+    {
+      "seed": 732001,
+      "history": "P",
+      "dose": 4,
+      "delay": 1,
+      "death": 20,
+      "ticks": 774,
+      "sha256": "5cc244d53575846ae21d7b1e4c81cabb9dd44aee976a463b28392fca7f3810fe"
+    },
+    {
+      "seed": 732001,
+      "history": "P",
+      "dose": 4,
+      "delay": 11,
+      "death": 23,
+      "ticks": 774,
+      "sha256": "fc2ad6ed832f139df4fece2c56086b8c76c0ffa77f848c80d85d7d6f4d4a8b62"
+    },
+    {
+      "seed": 732001,
+      "history": "P",
+      "dose": 4,
+      "delay": 12,
+      "death": 0,
+      "ticks": 774,
+      "sha256": "39a5d6d80336dc02dfba0ea9e6402da3346cea15f2b54d56f4ad2b4c37e1bf8e"
+    },
+    {
+      "seed": 732001,
+      "history": "P",
+      "dose": 4,
+      "delay": 13,
+      "death": 0,
+      "ticks": 774,
+      "sha256": "a28a101ab5ccb6494a25b00e2f241641238d8705f83eb6bab8a57fc37a73be12"
+    },
+    {
+      "seed": 732001,
+      "history": "P",
+      "dose": 4,
+      "delay": 19,
+      "death": 0,
+      "ticks": 774,
+      "sha256": "004d632e09ffb16b93859058ce34fc5f9a2cbc52afa86cb3690ea25416eda836"
+    },
+    {
+      "seed": 732001,
+      "history": "P",
+      "dose": 4,
+      "delay": 20,
+      "death": 21,
+      "ticks": 774,
+      "sha256": "3d248d20a42cbd3fcfb2cf744aedecfdcf30bb762a4e2ee5d34beab8833d5ebf"
+    },
+    {
+      "seed": 732001,
+      "history": "P",
+      "dose": 4,
+      "delay": 32,
+      "death": 21,
+      "ticks": 774,
+      "sha256": "20f13655d30bf121208542b57fcff6859f0e7de8a69eef58dd329b9d4e47b11e"
+    },
+    {
+      "seed": 732001,
+      "history": "P",
+      "dose": 56,
+      "delay": 0,
+      "death": 4,
+      "ticks": 826,
+      "sha256": "f81cd5a164f483633b58c1e3a327833897ddb1cf86985c7a7d57968998896e55"
+    },
+    {
+      "seed": 732001,
+      "history": "P",
+      "dose": 56,
+      "delay": 1,
+      "death": 5,
+      "ticks": 826,
+      "sha256": "ecdac9b90d7917d746e1964c3df11282fc6d005d2a10870152ac26b5da69f976"
+    },
+    {
+      "seed": 732001,
+      "history": "P",
+      "dose": 56,
+      "delay": 13,
+      "death": 4,
+      "ticks": 826,
+      "sha256": "ff3f655a67f43c2418984bd7859b8d7f0806df84225d0a8e19fbe6b97e1fab4e"
+    },
+    {
+      "seed": 732001,
+      "history": "P",
+      "dose": 56,
+      "delay": 32,
+      "death": 4,
+      "ticks": 826,
+      "sha256": "b4920d66f93f543758b38733a7b39f55ea5083db1173d21d5b6459a1311032ee"
+    },
+    {
+      "seed": 732001,
+      "history": "R",
+      "dose": 12,
+      "delay": 0,
+      "death": 12,
+      "ticks": 782,
+      "sha256": "8d7dd633d6b87ad35471893b38cb0566c438ebd020f440cdcaae17462e2bf949"
+    },
+    {
+      "seed": 732001,
+      "history": "R",
+      "dose": 12,
+      "delay": 1,
+      "death": 10,
+      "ticks": 782,
+      "sha256": "99b83d136939fcc600ae8924fc8f741238e9d30706777da7a5bd1fe7433a29e5"
+    },
+    {
+      "seed": 732001,
+      "history": "R",
+      "dose": 12,
+      "delay": 13,
+      "death": 12,
+      "ticks": 782,
+      "sha256": "efd61035e5c04241fafe24f65b0a62506603534e423472274d9f7e55fb3b93e2"
+    },
+    {
+      "seed": 732001,
+      "history": "R",
+      "dose": 12,
+      "delay": 32,
+      "death": 12,
+      "ticks": 782,
+      "sha256": "f74e0ddb227c24222ee8f681e907a1201c47cce31bc54167657f6a8158225125"
+    },
+    {
+      "seed": 732001,
+      "history": "S",
+      "dose": 15,
+      "delay": 0,
+      "death": 20,
+      "ticks": 785,
+      "sha256": "a4aefa049bfaae5b580736fb883a546a099b76fa6be7e4916fdbfa94ac8cdca9"
+    },
+    {
+      "seed": 732001,
+      "history": "S",
+      "dose": 15,
+      "delay": 1,
+      "death": 19,
+      "ticks": 785,
+      "sha256": "fc9406ac2d55ecede12d25ffd8c438897624acecc14b16ba545946a3f487271a"
+    },
+    {
+      "seed": 732001,
+      "history": "S",
+      "dose": 15,
+      "delay": 11,
+      "death": 22,
+      "ticks": 785,
+      "sha256": "7169f662ed6db758572002b5fb5fb554dc99bee1cf4826bb721d4dafe607de10"
+    },
+    {
+      "seed": 732001,
+      "history": "S",
+      "dose": 15,
+      "delay": 12,
+      "death": 0,
+      "ticks": 785,
+      "sha256": "c93d91daf5bb3d296f3ff202e300183b539c05a274a6a680f4824a626d40d4db"
+    },
+    {
+      "seed": 732001,
+      "history": "S",
+      "dose": 15,
+      "delay": 13,
+      "death": 0,
+      "ticks": 785,
+      "sha256": "9345c978bdf33b9382e019423c241058a5e5f2a3cc0c7de4f31b07352013f778"
+    },
+    {
+      "seed": 732001,
+      "history": "S",
+      "dose": 15,
+      "delay": 18,
+      "death": 0,
+      "ticks": 785,
+      "sha256": "f6241f29f043f165fef518cdcb53f98627c33cea743d9b793f6bbf2890926e85"
+    },
+    {
+      "seed": 732001,
+      "history": "S",
+      "dose": 15,
+      "delay": 19,
+      "death": 20,
+      "ticks": 785,
+      "sha256": "7aced455748aa55a1330496cb8fa392fe9e1254a89d4e9f79e5c181a1d19b39a"
+    },
+    {
+      "seed": 732001,
+      "history": "S",
+      "dose": 15,
+      "delay": 32,
+      "death": 20,
+      "ticks": 785,
+      "sha256": "9478e4ca1c5821d2edeb5ed8e390c5ae6e5b62273a491ec0564aa271361329ea"
+    }
+  ],
+  "exploratory": [
+    {
+      "seed": 732034,
+      "history": "R",
+      "dose": 12,
+      "delay": 0,
+      "death": 14,
+      "ticks": 782,
+      "sha256": "382cda4a0c3aaf4251f80437c97ebd0f1ca8194f111184ced67aeacbf982fb8b"
+    },
+    {
+      "seed": 732034,
+      "history": "R",
+      "dose": 12,
+      "delay": 1,
+      "death": 12,
+      "ticks": 782,
+      "sha256": "0df7869b73f34d65e9a1b3ab6fc908a5b13f8def53df036ab1ecddf8f05b9c57"
+    },
+    {
+      "seed": 732034,
+      "history": "R",
+      "dose": 12,
+      "delay": 2,
+      "death": 16,
+      "ticks": 782,
+      "sha256": "dfa0e2ad608783a9144448a762b8657301e6105803a0e855193e0d39d7520559"
+    },
+    {
+      "seed": 732034,
+      "history": "R",
+      "dose": 12,
+      "delay": 3,
+      "death": 0,
+      "ticks": 782,
+      "sha256": "09171f071a2e6270eb6999a66ba666c0e0f28b55493d552e8b119a5ceaf97c52"
+    },
+    {
+      "seed": 732034,
+      "history": "R",
+      "dose": 12,
+      "delay": 4,
+      "death": 18,
+      "ticks": 782,
+      "sha256": "2f1f00b63f73d03b291753587c9fa413965551a105380b8599cab1ccf17bef23"
+    },
+    {
+      "seed": 732034,
+      "history": "R",
+      "dose": 12,
+      "delay": 5,
+      "death": 18,
+      "ticks": 782,
+      "sha256": "b0d206e7d5ebbe70aff6d051f6254969d1fd28ff6701a8dd3dd042bfaf5fba4d"
+    },
+    {
+      "seed": 732034,
+      "history": "R",
+      "dose": 12,
+      "delay": 6,
+      "death": 0,
+      "ticks": 782,
+      "sha256": "75600466b60ba06101fe3095a19f78ce32dc9af158710d706d0770898c2c961b"
+    },
+    {
+      "seed": 732034,
+      "history": "R",
+      "dose": 12,
+      "delay": 7,
+      "death": 18,
+      "ticks": 782,
+      "sha256": "6be56e893691315e69ba6ba2d7745afa67539f23a6e38db669f1b95634b92ffd"
+    },
+    {
+      "seed": 732034,
+      "history": "R",
+      "dose": 12,
+      "delay": 8,
+      "death": 18,
+      "ticks": 782,
+      "sha256": "065f23806a4c2b5633eacc869fba98f64d895523eb6babb2538c1fd4362b9ca0"
+    },
+    {
+      "seed": 732034,
+      "history": "R",
+      "dose": 12,
+      "delay": 9,
+      "death": 18,
+      "ticks": 782,
+      "sha256": "6dd7cff261e3c4b3a4b911e3585bd74dcc8616ea2ac078befe720c8415c5f9c7"
+    },
+    {
+      "seed": 732034,
+      "history": "R",
+      "dose": 12,
+      "delay": 10,
+      "death": 0,
+      "ticks": 782,
+      "sha256": "e141e93a43225d75860774e70c0582ce5d609c850e2569aeba75882506c42fa2"
+    },
+    {
+      "seed": 732034,
+      "history": "R",
+      "dose": 12,
+      "delay": 11,
+      "death": 0,
+      "ticks": 782,
+      "sha256": "4028d385f2f7a4824ff18f7ad82aa8a94135b152c43c7a83b4224421d2a74314"
+    },
+    {
+      "seed": 732034,
+      "history": "R",
+      "dose": 12,
+      "delay": 12,
+      "death": 0,
+      "ticks": 782,
+      "sha256": "02ba06f4bf10e9229f7f8a936ace3e8b30467225c5d8cadb78bb19d61efd5c72"
+    },
+    {
+      "seed": 732034,
+      "history": "R",
+      "dose": 12,
+      "delay": 13,
+      "death": 14,
+      "ticks": 782,
+      "sha256": "044ba8d308d05494fbd41b130cd080135bfa7bf8135177996ddcbb9488aa6d93"
+    }
+  ]
+}
