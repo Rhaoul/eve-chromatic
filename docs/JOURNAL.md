@@ -1,5 +1,10 @@
 # Journal de recherche
 
+## Substitutions temporelles du retour voisin
+
+- [Préenregistrement 177af2d](reports/SUBSTITUTIONS_PROTOCOL.md) puis [comparaison dans les deux sens](reports/SUBSTITUTIONS.md) sur 64 graines nouvelles. Un tick suffit pour 85/85 cas principaux, dont 79 trous internes. Sur 82 paires où les références survivent, les substitutions peuvent provoquer une extinction à des débuts différents.
+- Parité PyBoy de 37 298 états intacts. Recalcul complémentaire sans raccourci de 124 928 substitutions sur les paires discordantes. Noyau, ROM et oubli inchangés.
+
 ## Fragmentation des fenêtres · ablation des voisins
 
 - [Préenregistrement 92d3cb4](reports/VOISINS_PROTOCOL.md) puis [sept conditions sur 64 nouvelles graines](reports/VOISINS.md). En R12, le rejeu des deux voisins comble les 84 trous, sans retirer de succès aux 27 fenêtres fragmentées. En S16, 24 des 25 fenêtres disparaissent. En P4, 11 fragmentations apparaissent.

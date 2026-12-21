@@ -1,0 +1,13 @@
+{
+  "checks": 124928,
+  "coverage_mismatch": 0,
+  "lead_1": 464,
+  "lead_4": 12,
+  "lead_5": 12,
+  "pairs": 488,
+  "switched_1": 488,
+  "switched_2": 976,
+  "switched_4": 1928,
+  "switched_8": 3737,
+  "unique": 488
+}
