@@ -1,0 +1,124 @@
+{
+  "csv_sha256": "1812d575c822e95c2ea897811b592850eb00129bb35c15f09a26e9272a4db146",
+  "tests": [
+    {
+      "history": "C",
+      "pattern": "M",
+      "dose": 13,
+      "ticks": 544,
+      "sha256": "4eaf404b004da40ccce73e202f3ebcf34e1669b938a1683d3fe56b744e3b4115"
+    },
+    {
+      "history": "C",
+      "pattern": "M",
+      "dose": 14,
+      "ticks": 544,
+      "sha256": "a95df39998a2d291db548095f00c74edec09e3013bcb5dfad7ceb8321cca379d"
+    },
+    {
+      "history": "C",
+      "pattern": "M",
+      "dose": 56,
+      "ticks": 544,
+      "sha256": "23faaf1178598ebeaeef03fed161052c14799742475584785e2957cf01f9de07"
+    },
+    {
+      "history": "P",
+      "pattern": "M",
+      "dose": 3,
+      "ticks": 800,
+      "sha256": "34bea8ebd2966e7199a08993ceb08ae75b7d9d519cfd20360caa65c0ce71aa84"
+    },
+    {
+      "history": "P",
+      "pattern": "M",
+      "dose": 4,
+      "ticks": 800,
+      "sha256": "f9c3caa4d922717ee7678fbc66eeea063326a15c775d069fd776717fbec06860"
+    },
+    {
+      "history": "P",
+      "pattern": "M",
+      "dose": 56,
+      "ticks": 800,
+      "sha256": "231e5229cfc795ee327e616fbc35acdfcfd95bf6fa73c686f1534a1b8dac448c"
+    },
+    {
+      "history": "R",
+      "pattern": "M",
+      "dose": 11,
+      "ticks": 800,
+      "sha256": "74e26faef0f9b606f1f5f896707199f3803fae503b3e6b853a41971513c30b12"
+    },
+    {
+      "history": "R",
+      "pattern": "M",
+      "dose": 12,
+      "ticks": 800,
+      "sha256": "8f9d79b8b71275123d68d71467e3870028c5312c13f1b905229603718a48ca8a"
+    },
+    {
+      "history": "R",
+      "pattern": "M",
+      "dose": 56,
+      "ticks": 800,
+      "sha256": "b8c08a4e3c40392d9862bff166edc3519c1d72aca4b51937afd4a78c3872d16a"
+    },
+    {
+      "history": "S",
+      "pattern": "M",
+      "dose": 0,
+      "ticks": 800,
+      "sha256": "fa9b3d4f49c35841d0de8b37da7ac047f2b9cbd92cbd31781bba81cec122fb89"
+    },
+    {
+      "history": "S",
+      "pattern": "M",
+      "dose": 14,
+      "ticks": 800,
+      "sha256": "ee58c5346cbfd429672db8c192885ea67980fdfb990ff2fee8d870ba32b4f22d"
+    },
+    {
+      "history": "S",
+      "pattern": "M",
+      "dose": 15,
+      "ticks": 800,
+      "sha256": "ac1ed428ac1c9b16fff68578eea1dceef6b3374b93aafe721da17779305be6e6"
+    },
+    {
+      "history": "S",
+      "pattern": "M",
+      "dose": 56,
+      "ticks": 800,
+      "sha256": "55f9eeba9d83a95b31122e21642253c66d9c7d90f5af7ed39a7f3b2dd7df2dfc"
+    },
+    {
+      "history": "S",
+      "pattern": "1/1",
+      "dose": 56,
+      "ticks": 800,
+      "sha256": "c0d1eaaea4c55a594cbd2bf46efd7e82b8755625b068722f5785565c2f57b295"
+    },
+    {
+      "history": "S",
+      "pattern": "4/4",
+      "dose": 56,
+      "ticks": 800,
+      "sha256": "f89f9f87ff3ad5b0a654f57db4ff3f93b48b5115e16e86a6f00bbf9dd4bb0b2a"
+    },
+    {
+      "history": "S",
+      "pattern": "12/12",
+      "dose": 56,
+      "ticks": 800,
+      "sha256": "18f15ed2098bfe417c1cdd05f0fadea9ece84c9a83ea4932b70a33ccc8b6b4d1"
+    },
+    {
+      "history": "S",
+      "pattern": "4/12",
+      "dose": 56,
+      "ticks": 800,
+      "sha256": "b805f86c99844e46bac963b48ec0e77c8e9c67a3d40704ec030ba1e7d5ffe73f"
+    }
+  ]
+}

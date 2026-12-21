@@ -56,7 +56,9 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
-- [PASS 11 — Direct à phase fixe sous PyBoy](docs/reports/PASS_11_DIRECT.md). Trois prises synthétiques en temps réel et six rejeux reproduisent les traces de référence. Le rapport détaille la procédure de première visite libre. Aucune session humaine à ce stade.
+- [Extinction cellulaire sous stimulation](docs/reports/EXTINCTION.md). Sur 64 graines, la première dose létale en continu varie de 4 à 15 ticks selon l'histoire. L'alternance 1/1 préserve la cellule dans la grille testée. Certains rythmes produisent des inversions à dose croissante.
+
+- [PASS 11 — Direct à phase fixe sous PyBoy](docs/reports/PASS_11_DIRECT.md). Trois prises synthétiques en temps réel et six rejeux reproduisent les traces de référence. Le rapport détaille la procédure de première visite libre. Cette qualification utilise exclusivement des entrées synthétiques.
 
 - [PASS 11 — Ordre des intervalles](docs/reports/PASS_11_ORDRE.md). À quantité et âge moyen identiques, l'inversion principale raccourcit le maintien de 1 à 2 ticks sur les 24 graines. La seconde inversion laisse six paires à égalité. La récupération reste identique.
 

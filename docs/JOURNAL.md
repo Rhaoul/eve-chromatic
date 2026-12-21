@@ -1,5 +1,10 @@
 # Journal de recherche
 
+## Extinction cellulaire · banc PASS 10
+
+- [Protocole 02bdb01](reports/EXTINCTION_PROTOCOL.md) puis [123 136 essais synthétiques](reports/EXTINCTION.md). Le silence peut être réversible. L'extinction locale devient irréversible quand signal et énergie sont nuls ensemble. Les 21 952 extinctions en maintien continu arrivent après le dernier bit actif.
+- Correction de synchronisation du lecteur au démarrage puis parité de 12 832 états prévus et 3 200 états exploratoires sous PyBoy. Aucune modification du noyau, de la ROM ou de l'oubli.
+
 ## PASS 11 — Direct à phase fixe
 
 - Après [préenregistrement](reports/PASS_11_DIRECT_PROTOCOL.md), les [trois prises SDL synthétiques et leurs six rejeux](reports/PASS_11_DIRECT.md) reproduisent les neuf références. Les 3 597 intervalles mesurés en direct respectent la tolérance d'une trame.

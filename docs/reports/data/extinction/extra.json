@@ -1,0 +1,30 @@
+[
+  {
+    "history": "P",
+    "pattern": "4/12",
+    "dose": 4,
+    "ticks": 800,
+    "sha256": "f9c3caa4d922717ee7678fbc66eeea063326a15c775d069fd776717fbec06860"
+  },
+  {
+    "history": "P",
+    "pattern": "4/12",
+    "dose": 5,
+    "ticks": 800,
+    "sha256": "9e740354e4a38f04ad67545ba925104710973ab9e9c2a84a7f590201a6dffe28"
+  },
+  {
+    "history": "R",
+    "pattern": "4/4",
+    "dose": 33,
+    "ticks": 800,
+    "sha256": "279e986383b555336916d21f4726555875def8d29de967c34b814d418f9fb058"
+  },
+  {
+    "history": "R",
+    "pattern": "4/4",
+    "dose": 34,
+    "ticks": 800,
+    "sha256": "00fd2f43ac5d847fdf270c762fb5cb1cf545a9579bddca0b56485e45a63a17a7"
+  }
+]
