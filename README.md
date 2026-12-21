@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Prédiction locale des instants critiques](docs/reports/PREDICTEURS.md). Sur 64 nouvelles graines, la règle de marge détecte 483 des 509 instants critiques et émet 1 494 fausses alertes. Dix états locaux portent des étiquettes opposées selon la trajectoire.
+
 - [Substitutions de 1, 2, 4 et 8 ticks](docs/reports/SUBSTITUTIONS.md). Sur 85 paires R12 où le rejeu seul survit, échanger les lectures voisines à un instant propre à chaque paire inverse les deux issues. L'effet des blocs longs dépend de leur position.
 
 - [Voisins et fragmentation](docs/reports/VOISINS.md). En R12, rejouer vers la cellule 0 les signaux des voisins sans impulsion rend continues les 27 fenêtres fragmentées. En P4, ce même rejeu crée 11 fragmentations. Ablations sur hôte uniquement.

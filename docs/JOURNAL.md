@@ -1,5 +1,10 @@
 # Journal de recherche
 
+## Prédicteurs locaux · banc PASS 10
+
+- [Protocole 83bbb13](reports/PREDICTEURS_PROTOCOL.md) puis [sept règles entières](reports/PREDICTEURS.md). La règle principale M conserve les 483 détections du témoin énergétique et réduit les faux positifs de 3 997 à 1 494. Elle alerte sur 15,22 % des trajectoires sans cible et manque 26 cas S16 encore actifs.
+- Les 35 989 états de référence contrôlés sous PyBoy concordent. Les prédicteurs et les substitutions restent sur hôte.
+
 ## Substitutions temporelles du retour voisin
 
 - [Préenregistrement 177af2d](reports/SUBSTITUTIONS_PROTOCOL.md) puis [comparaison dans les deux sens](reports/SUBSTITUTIONS.md) sur 64 graines nouvelles. Un tick suffit pour 85/85 cas principaux, dont 79 trous internes. Sur 82 paires où les références survivent, les substitutions peuvent provoquer une extinction à des débuts différents.
