@@ -8,16 +8,28 @@ from pathlib import Path
 from collections import Counter, defaultdict
 from itertools import groupby
 
-from time_space import CODES as ORIGINAL_CODES, SPLIT_CODES, check, digest, features
+from time_space import (
+    CODES as ORIGINAL_CODES,
+    SPLIT_CODES,
+    LOW_CODES,
+    check,
+    digest,
+    features,
+)
 
 root = Path(sys.argv[1])
 meta = json.loads((root / "parity.json").read_text())
 train = json.loads((root / "calibration.json").read_text())
 split = "VS" in train["tables"]
-CODES = SPLIT_CODES if split else ORIGINAL_CODES
+low = "VL" in train["tables"]
+CODES = LOW_CODES if low else SPLIT_CODES if split else ORIGINAL_CODES
 refs = ("M", "Z", "A", "E", "F", "B", "T1", "V1")
 if split:
     refs += ("MS", "TS", "VS")
+if low:
+    refs += ("TL", "VL")
+signals = defaultdict(set)
+lines = defaultdict(Counter)
 raw = gzip.decompress((root / "runs.csv.gz").read_bytes())
 check(digest(raw) == meta["csv_sha256"], "CSV")
 packed = b"".join(bytes.fromhex(train["tables"][k]) for k in CODES)
@@ -60,7 +72,7 @@ vectors = {
 unseen = defaultdict(set)
 checked = 0
 records = csv.reader(raw.decode().splitlines())
-check(tuple(next(records)[22:28]) == CODES, "index order")
+check(tuple(next(records)[22:-5]) == CODES, "index order")
 with (root / "trials.csv").open("w", newline="") as file:
     writer = csv.writer(file, lineterminator="\n")
     writer.writerow(["seed", "case", "d", "direction", "target", *names])
@@ -72,10 +84,10 @@ with (root / "trials.csv").open("w", newline="") as file:
             check(i == int(r[3]), "order")
             flags, choices = map(int, r[4:6])
             now = bytes(map(int, r[6:13]))
-            fs = list(map(int, r[22:28]))
-            n, j, u, v = (int(z) != 0 for z in r[28:32])
+            fs = list(map(int, r[22:-5]))
+            n, j, u, v = (int(z) != 0 for z in r[-5:-1])
             label = int(n != j and u == j and v == n)
-            check(label == int(r[32]), "label")
+            check(label == int(r[-1]), "label")
             if key in traces:
                 trace = traces[key]
                 tick = len(trace) // 148 - 514 + int(d) + i
@@ -95,7 +107,7 @@ with (root / "trials.csv").open("w", newline="") as file:
                     "second ring",
                 )
                 check(
-                    fs == features(now, hist, trace[off + 56], trace[off + 8], split),
+                    fs == features(now, hist, trace[off + 56], trace[off + 8], CODES),
                     "SM83 features",
                 )
                 checked += 1
@@ -107,6 +119,16 @@ with (root / "trials.csv").open("w", newline="") as file:
             for ix, (code, f) in enumerate(zip(CODES, fs)):
                 candidate = bool(flags & 8)
                 cell = f + (0 if flags & 1 else 256)
+                if low and candidate and code in ("TS", "VS", "TL", "VL"):
+                    signals[code, cell].add(fs[1 if code.startswith("T") else 4])
+                    if case == "S16":
+                        hit = (choices >> ix) & 1
+                        lines[code, "M" if flags & 1 else "D"].update(
+                            targets=label,
+                            TP=hit * label,
+                            FP=hit * (1 - label),
+                            observations=1,
+                        )
                 if choices & (1 << ix):
                     alarms[code].add(i)
                 for level, value in (("full", now + bytes([f])), ("table", cell)):
@@ -233,12 +255,40 @@ with (
             writer.writerow(
                 [level, k, " ".join(map(str, state)) if level == "full" else state, *c]
             )
+if low:
+    with (root / "signals.csv").open("w", newline="") as file:
+        writer = csv.writer(file, lineterminator="\n")
+        writer.writerow(
+            ["code", "cell", "values", "span_ge_32", "mixed", "negatives", "positives"]
+        )
+        for (code, cell), values in sorted(signals.items()):
+            neg, pos = vectors["table", code][cell][:2]
+            writer.writerow(
+                [
+                    code,
+                    cell,
+                    " ".join(map(str, sorted(values))),
+                    int(max(values) - min(values) >= 32),
+                    int(bool(neg and pos)),
+                    neg,
+                    pos,
+                ]
+            )
+    with (root / "s16.csv").open("w", newline="") as file:
+        writer = csv.writer(file, lineterminator="\n")
+        writer.writerow(["code", "line", "targets", "TP", "FP", "observations"])
+        for key, row in sorted(lines.items()):
+            writer.writerow([*key, *row.values()])
+
 if split:
-    for source, reduced in [("B", "MS"), ("T1", "TS"), ("V1", "VS")]:
 
-        def minimum(code):
-            return sum(min(c[:2]) for c in vectors["full", code].values())
+    def minimum(code):
+        return sum(min(c[:2]) for c in vectors["full", code].values())
 
+    pairs = [("B", "MS"), ("T1", "TS"), ("V1", "VS")]
+    if low:
+        pairs += [("T1", "TL"), ("V1", "VL")]
+    for source, reduced in pairs:
         check(minimum(source) <= minimum(reduced), "coarsening")
 else:
     check(

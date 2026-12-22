@@ -1,7 +1,13 @@
-/* C99 host instrument. The six alternatives are measured side by side. */
+/* C99 host instrument. Alternatives are measured side by side. */
 #include "controls.h"
 
-static uint8_t tables[6][64];
+#ifdef LOW_BITS
+#define SPLIT_INDEX
+enum { VARIANTS = 8 };
+#else
+enum { VARIANTS = 6 };
+#endif
+static uint8_t tables[VARIANTS][64];
 
 static uint8_t intensity(Local a) {
     return (uint8_t)(((uint16_t)a.w*a.g + (64u-a.w)*(uint16_t)a.h) >> 6);
@@ -26,7 +32,7 @@ static void record(uint32_t number, char history, int dose, int d) {
             if (t == offset+d+1) putchar('\n');
             const E2Cell *cells = p10_organism.cells;
             uint8_t l = cells[14].signal, r = cells[2].signal;
-            uint8_t feature[6] = {c, intensity(prev), (uint8_t)(c-intensity(prev)),
+            uint8_t feature[VARIANTS] = {c, intensity(prev), (uint8_t)(c-intensity(prev)),
                 (uint8_t)(past ^ shifted), (uint8_t)(((uint16_t)l+r)>>1),
                 (uint8_t)(l>r ? l-r : r-l)};
 #ifdef SPLIT_INDEX
@@ -34,13 +40,17 @@ static void record(uint32_t number, char history, int dose, int d) {
             feature[2] = (uint8_t)(high | (feature[1] >> 3));
             feature[3] = high;
             feature[5] = (uint8_t)(high | (feature[4] >> 3));
+#ifdef LOW_BITS
+            feature[6] = (uint8_t)(high | (feature[1] & 31u));
+            feature[7] = (uint8_t)(high | (feature[4] & 31u));
+#endif
 #endif
             /* Only M,Z,A,F,E are retained. None uses the historical bit register. */
             uint16_t controls = alerts(a,prev,0) & 79u;
             uint8_t choices = 0;
             if (controls & 8u) {
                 unsigned row = (controls & 1u) ? 0u : 32u;
-                for (int k=0;k<6;k++) {
+                for (int k=0;k<VARIANTS;k++) {
                     if (tables[k][row + (feature[k]>>3)] & (1u<<(feature[k]&7)))
                         choices |= (uint8_t)(1u<<k);
                 }
@@ -49,7 +59,7 @@ static void record(uint32_t number, char history, int dose, int d) {
             emit(a);
             emit(prev);
             printf(",%d,%d",l,r);
-            for (int k=0;k<6;k++) printf(",%d",feature[k]);
+            for (int k=0;k<VARIANTS;k++) printf(",%d",feature[k]);
             putchar('\n');
         }
         past=shifted;
@@ -70,7 +80,9 @@ int main(int argc, char **argv) {
     }
     const char history[]="RSSPC";
     const int dose[]={12,15,16,4,14};
-#ifdef SPLIT_INDEX
+#ifdef LOW_BITS
+    uint32_t first=test ? 742001u : 741001u;
+#elif defined(SPLIT_INDEX)
     uint32_t first=test ? 740001u : 739001u;
 #else
     uint32_t first=test ? 738001u : 737001u;

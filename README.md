@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Cinq bits faibles ou forts avec trois bits de marge](docs/reports/BITS_FAIBLES.md). En S16 le temporel passe de 2 à 30 détections sur 37. Les 154 fausses alertes C14 persistent.
+
 - [Trois bits de marge et cinq de signal](docs/reports/PARTAGE_BITS.md). Les deux partages alertent les mêmes 145 trajectoires C14 que la marge seule et échouent sur S16.
 
 - [Mémoire temporelle ou perception spatiale à budget égal](docs/reports/TEMPS_ESPACE.md). Sur le banc, la moyenne des voisins de second rang réduit les fausses alertes C14 mais manque 14 des 21 cibles S16.

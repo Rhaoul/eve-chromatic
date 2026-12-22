@@ -12,16 +12,18 @@ from local_memory import CASES, check, compile_memory, digest, parity, rules, ve
 
 CODES = ("B", "T1", "T2", "T3", "V1", "V2")
 SPLIT_CODES = ("B", "T1", "TS", "MS", "V1", "VS")
+LOW_CODES = SPLIT_CODES + ("TL", "VL")
+FIRST_TEST = {CODES: 738001, SPLIT_CODES: 740001, LOW_CODES: 742001}
 
 
-def compile_test(out, split=False):
+def compile_test(out, codes):
     compile_memory(out)
     src = Path("experiments/local_memory.c").read_text(encoding="utf8")
     (out / "controls.h").write_text(
         src[: src.index("static void stream")], encoding="utf8"
     )
     ref = out / "reference.c"
-    first = 740001 if split else 738001
+    first = FIRST_TEST[codes]
     ref.write_text(
         ref.read_text()
         .replace("736001", str(first))
@@ -35,7 +37,9 @@ def compile_test(out, split=False):
         subprocess.run(
             [
                 "gcc",
-                *(["-DSPLIT_INDEX"] if split else []),
+                *{CODES: [], SPLIT_CODES: ["-DSPLIT_INDEX"], LOW_CODES: ["-DLOW_BITS"]}[
+                    codes
+                ],
                 "-std=c99",
                 "-Wall",
                 "-Wextra",
@@ -54,13 +58,16 @@ def compile_test(out, split=False):
         )
 
 
-def features(now, history, left, right, split=False):
+def features(now, history, left, right, codes=CODES):
     w, g, h = now[4:7]
     c = (w * g + (64 - w) * h) // 64
-    if split:
+    if codes != CODES:
         high = ((c // 2 - now[1] // 4) % 8) * 32
         t, v = history[-1], (left + right) // 2
-        return [c, t, high + t // 8, high, v, high + v // 8]
+        result = [c, t, high + t // 8, high, v, high + v // 8]
+        if codes == LOW_CODES:
+            result.extend([high + t % 32, high + v % 32])
+        return result
     last = [v >= 64 for v in history[-8:]] + [c >= 64]
     changes = sum((last[i] != last[i + 1]) << (7 - i) for i in range(8))
     return [
@@ -80,12 +87,11 @@ def twice(out, mode, table):
     return data.replace(b"\r\n", b"\n")
 
 
-def stage(out, training, split=False):
-    codes = SPLIT_CODES if split else CODES
-    start = (737001 if training else 738001) + (2000 if split else 0)
+def stage(out, training, codes):
+    start = FIRST_TEST[codes] - (1000 if training else 0)
     name = "calibration" if training else "test"
     table = "calibration" if training else out / "frozen.bin"
-    packed = bytes(384) if training else table.read_bytes()
+    packed = bytes(64 * len(codes)) if training else table.read_bytes()
     alerts = twice(out, "predict", table)
     sha = digest(alerts)
     (out / (name + ".sha256")).write_text(sha + "\n")
@@ -109,7 +115,7 @@ def stage(out, training, split=False):
             ctrl, choice, *obs = map(int, line.split(b","))
             N, J, U, V, *local = map(int, next(y).split(b","))
             check(local == obs[:14] and ctrl == rules(local, 0) & 79, "controls")
-            fs = features(local, hist, *obs[14:16], split=split)
+            fs = features(local, hist, *obs[14:16], codes=codes)
             check(
                 fs == obs[16:]
                 and fs[1]
@@ -137,7 +143,7 @@ def stage(out, training, split=False):
                 )
     check(next(p, None) is None and next(y, None) is None, "excess")
     if training:
-        bits = bytearray(384)
+        bits = bytearray(64 * len(codes))
         for k, rows in enumerate(counts):
             for i, (neg, pos) in enumerate(rows):
                 if pos and 4 * pos >= pos + neg:
@@ -177,8 +183,9 @@ if __name__ == "__main__":
     root = Path(sys.argv[1])
     verify()
     root.mkdir(parents=True)
-    check(sys.argv[2:] in ([], ["--split"]), "expected [--split]")
-    split = bool(sys.argv[2:])
-    compile_test(root, split)
-    stage(root, True, split)
-    stage(root, False, split)
+    modes = {(): CODES, ("--split",): SPLIT_CODES, ("--low",): LOW_CODES}
+    check(tuple(sys.argv[2:]) in modes, "expected [--split | --low]")
+    selected = modes[tuple(sys.argv[2:])]
+    compile_test(root, selected)
+    stage(root, True, selected)
+    stage(root, False, selected)

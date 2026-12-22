@@ -1,5 +1,9 @@
 # Journal de recherche
 
+## Cinq bits faibles ou forts
+
+[Préenregistrement 84d52b0](reports/BITS_FAIBLES_PROTOCOL.md) puis [résultats et relevés](reports/BITS_FAIBLES.md). Sur 64 graines réservées après 64 de calibration, les bits faibles réduisent les ambiguïtés mais laissent 154 trajectoires C14 faussement alertées. En S16, le spatial passe de 6 à 13 détections et le temporel de 2 à 30 sur 37, sous les 34 requises. Les 154 alertes temporelles partagent une case avec 136 cibles de même signal brut. Banc uniquement.
+
 ## Partage des huit bits
 
 [Préenregistrement 866fba3](reports/PARTAGE_BITS_PROTOCOL.md) puis [résultats](reports/PARTAGE_BITS.md). Sur 64 nouvelles graines après 64 de calibration, conserver la marge et les cinq bits forts du signal réduit l’ambiguïté des tables. Les deux partages restent à égalité sur les vecteurs complets et sur C14. Le spatial retrouve 5/36 cibles S16 et le temporel 1/36. Deux états locaux communs à C14 et S16 expliquent 248 observations C14 ambiguës sur ce lot. Banc seul.
