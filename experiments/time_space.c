@@ -1,6 +1,9 @@
 /* C99 host instrument. Alternatives are measured side by side. */
 #include "controls.h"
 
+#ifdef STABILITY
+#define SIZE_SERIES
+#endif
 #ifdef SIZE_SERIES
 #define HYBRID
 #endif
@@ -13,7 +16,12 @@ enum { VARIANTS = 8 };
 #else
 enum { VARIANTS = 6 };
 #endif
-static uint8_t tables[VARIANTS][64];
+#ifdef STABILITY
+enum { DECISIONS = 32 };
+#else
+enum { DECISIONS = VARIANTS };
+#endif
+static uint8_t tables[DECISIONS][64];
 
 static uint8_t intensity(Local a) {
     return (uint8_t)(((uint16_t)a.w*a.g + (64u-a.w)*(uint16_t)a.h) >> 6);
@@ -62,19 +70,28 @@ static void record(uint32_t number, char history, int dose, int d) {
 #endif
             /* Only M,Z,A,F,E are retained. None uses the historical bit register. */
             uint16_t controls = alerts(a,prev,0) & 79u;
-            uint8_t choices = 0;
+            uint32_t choices = 0;
             if (controls & 8u) {
                 unsigned row = (controls & 1u) ? 0u : 32u;
-                for (int k=0;k<VARIANTS;k++) {
-                    if (tables[k][row + (feature[k]>>3)] & (1u<<(feature[k]&7)))
-                        choices |= (uint8_t)(1u<<k);
+                for (int k=0;k<DECISIONS;k++) {
+#ifdef STABILITY
+                    uint8_t index = feature[2 + (k & 1)];
+#else
+                    uint8_t index = feature[k];
+#endif
+                    if (tables[k][row + (index>>3)] & (1u<<(index&7)))
+                        choices |= UINT32_C(1)<<k;
                 }
             }
-            printf("%u,%u",(unsigned)controls,(unsigned)choices);
+            printf("%u,%lu",(unsigned)controls,(unsigned long)choices);
             emit(a);
             emit(prev);
             printf(",%d,%d",l,r);
+#ifdef STABILITY
+            for (int k=0;k<4;k++) printf(",%d",feature[k]);
+#else
             for (int k=0;k<VARIANTS;k++) printf(",%d",feature[k]);
+#endif
             putchar('\n');
         }
         past=shifted;
@@ -102,8 +119,13 @@ int main(int argc, char **argv) {
     const int dose[]={12,15,16,4,14};
 #ifdef SIZE_SERIES
     unsigned block;
+#ifdef STABILITY
+    if (sscanf(argv[3],"%u",&block)!=1 || block>=64u || (test && block)) return 2;
+    uint32_t first=test ? 753001u : 748001u+64u*block;
+#else
     if (sscanf(argv[3],"%u",&block)!=1 || block>=16u || (test && block)) return 2;
     uint32_t first=test ? 747001u : 745001u+64u*block;
+#endif
 #elif defined(HYBRID)
     uint32_t first=test ? 744001u : 743001u;
 #elif defined(LOW_BITS)

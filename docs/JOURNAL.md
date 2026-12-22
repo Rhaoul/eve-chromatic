@@ -1,5 +1,9 @@
 # Journal de recherche
 
+## Stabilité des décisions entre lots
+
+[Préenregistrement a8a4d90](reports/STABILITE_CASES_PROTOCOL.md) puis [résultats et données](reports/STABILITE_CASES.md). Sur 16 lots disjoints de 256 graines, TL 429 s’active 8 fois et H 461 cinq fois. Les 32 tables passent le rappel global mais aucune n’atteint 32/35 en S16 sur les 64 graines de test communes. Les quatre omissions communes concernent trois autres cases. C14 reste à 151 trajectoires alertées sur 2 048. Banc seul.
+
 ## Taille de calibration de TL et H
 
 [Préenregistrement 164d2a8](reports/CALIBRATION_TAILLE_PROTOCOL.md) puis [résultats sur 64 graines réservées](reports/CALIBRATION_TAILLE.md). Les calibrations imbriquées de 64, 256 et 1 024 graines montrent un gain de rappel S16 par franchissement du seuil dans deux cases déjà connues. À 1 024, TL et H retrouvent les mêmes 515 cibles sur 518. Les 156 fausses alertes C14 persistent et les FP globaux augmentent par rapport à 64. Aucun contraste ne satisfait tous les critères. Banc seul.

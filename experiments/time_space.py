@@ -15,12 +15,14 @@ SPLIT_CODES = ("B", "T1", "TS", "MS", "V1", "VS")
 LOW_CODES = SPLIT_CODES + ("TL", "VL")
 HYBRID_CODES = ("B", "T1", "T4", "MS", "V1", "H", "TL", "VL")
 SIZE_CODES = ("B", "T1", "TL64", "H64", "TL256", "H256", "TL1024", "H1024")
+STABLE_CODES = ("B", "T1", "TL", "H")
 FIRST_TEST = {
     CODES: 738001,
     SPLIT_CODES: 740001,
     LOW_CODES: 742001,
     HYBRID_CODES: 744001,
     SIZE_CODES: 747001,
+    STABLE_CODES: 753001,
 }
 
 
@@ -51,6 +53,7 @@ def compile_test(out, codes):
                     LOW_CODES: ["-DLOW_BITS"],
                     HYBRID_CODES: ["-DHYBRID"],
                     SIZE_CODES: ["-DSIZE_SERIES"],
+                    STABLE_CODES: ["-DSTABILITY"],
                 }[codes],
                 "-std=c99",
                 "-Wall",
@@ -76,8 +79,10 @@ def features(now, history, left, right, codes=CODES):
     if codes != CODES:
         high = ((c // 2 - now[1] // 4) % 8) * 32
         t, v = history[-1], (left + right) // 2
-        if codes == SIZE_CODES:
-            return [c, t] + [high + t % 32, high + t % 16 + 16 * ((v // 4) % 2)] * 3
+        if codes in (SIZE_CODES, STABLE_CODES):
+            return [c, t] + [high + t % 32, high + t % 16 + 16 * ((v // 4) % 2)] * (
+                1 if codes == STABLE_CODES else 3
+            )
         result = [c, t, high + t // 8, high, v, high + v // 8]
         if codes == HYBRID_CODES:
             result[2] = high + t % 16
@@ -107,16 +112,17 @@ def twice(out, mode, table, args=()):
 def stage(out, training, codes, block=0):
     start = FIRST_TEST[codes] - (1000 if training else 0)
     args = ()
-    if codes == SIZE_CODES:
+    batched = codes in (SIZE_CODES, STABLE_CODES)
+    if batched:
         args = (str(block),)
         if training:
-            start = 745001 + 64 * block
+            start = (748001 if codes == STABLE_CODES else 745001) + 64 * block
     name = "calibration" if training else "test"
     table = "calibration" if training else out / "frozen.bin"
     packed = bytes(64 * len(codes)) if training else table.read_bytes()
     alerts = twice(out, "predict", table, args)
     sha = digest(alerts)
-    if not (training and codes == SIZE_CODES):
+    if not (training and batched):
         (out / (name + ".sha256")).write_text(sha + "\n")
     labels = twice(out, "label", table, args)
     p = iter(alerts.splitlines())
@@ -154,7 +160,16 @@ def stage(out, training, codes, block=0):
                 for k, v in enumerate(fs):
                     index = v + (0 if ctrl & 1 else 256)
                     counts[k][index][target] += 1
-                    expected |= ((packed[64 * k + index // 8] >> (index % 8)) & 1) << k
+                    if codes != STABLE_CODES:
+                        expected |= (
+                            (packed[64 * k + index // 8] >> (index % 8)) & 1
+                        ) << k
+                if codes == STABLE_CODES and not training:
+                    for k, v in enumerate(fs[2:] * 16):
+                        index = v + (0 if ctrl & 1 else 256)
+                        expected |= (
+                            (packed[64 * k + index // 8] >> (index % 8)) & 1
+                        ) << k
             check(choice == expected, "decision")
             key = n, h, b, d
             check(truth.setdefault(key, N) == N, "outcome")
@@ -166,8 +181,9 @@ def stage(out, training, codes, block=0):
                 )
     check(next(p, None) is None and next(y, None) is None, "excess")
     if training:
-        if codes == SIZE_CODES:
-            check(counts[2:4] == counts[4:6] == counts[6:8], "paired counts")
+        if batched:
+            if codes == SIZE_CODES:
+                check(counts[2:4] == counts[4:6] == counts[6:8], "paired counts")
             return dict(
                 first=start,
                 alerts_sha256=sha,
