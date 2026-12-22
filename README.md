@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Hybride 3+4+1](docs/reports/HYBRIDE.md). Le bit spatial change sept décisions face au temporel faible. Les 154 fausses alertes C14 persistent et 30 des 37 cibles S16 sont détectées.
+
 - [Cinq bits faibles ou forts avec trois bits de marge](docs/reports/BITS_FAIBLES.md). En S16 le temporel passe de 2 à 30 détections sur 37. Les 154 fausses alertes C14 persistent.
 
 - [Trois bits de marge et cinq de signal](docs/reports/PARTAGE_BITS.md). Les deux partages alertent les mêmes 145 trajectoires C14 que la marge seule et échouent sur S16.

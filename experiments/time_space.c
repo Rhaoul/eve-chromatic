@@ -1,6 +1,9 @@
 /* C99 host instrument. Alternatives are measured side by side. */
 #include "controls.h"
 
+#ifdef HYBRID
+#define LOW_BITS
+#endif
 #ifdef LOW_BITS
 #define SPLIT_INDEX
 enum { VARIANTS = 8 };
@@ -43,6 +46,10 @@ static void record(uint32_t number, char history, int dose, int d) {
 #ifdef LOW_BITS
             feature[6] = (uint8_t)(high | (feature[1] & 31u));
             feature[7] = (uint8_t)(high | (feature[4] & 31u));
+#ifdef HYBRID
+            feature[2] = (uint8_t)(high | (feature[1] & 15u));
+            feature[5] = (uint8_t)(feature[2] | ((feature[4] & 4u) << 2));
+#endif
 #endif
 #endif
             /* Only M,Z,A,F,E are retained. None uses the historical bit register. */
@@ -80,7 +87,9 @@ int main(int argc, char **argv) {
     }
     const char history[]="RSSPC";
     const int dose[]={12,15,16,4,14};
-#ifdef LOW_BITS
+#ifdef HYBRID
+    uint32_t first=test ? 744001u : 743001u;
+#elif defined(LOW_BITS)
     uint32_t first=test ? 742001u : 741001u;
 #elif defined(SPLIT_INDEX)
     uint32_t first=test ? 740001u : 739001u;

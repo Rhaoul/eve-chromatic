@@ -1,5 +1,9 @@
 # Journal de recherche
 
+## Hybride 3+4+1
+
+[Préenregistrement e8c4452](reports/HYBRIDE_PROTOCOL.md) puis [rapport et données](reports/HYBRIDE.md). Après 64 graines de calibration, 64 nouvelles graines réservées. Face au temporel faible, H retrouve une cible de plus en S16 mais perd trois cibles R12 et S15 dans des cases inédites. Les mêmes 154 trajectoires C14 déclenchent une alerte. Le bit spatial ne sépare pas ces observations des cibles P4. Critères non atteints, banc seul.
+
 ## Cinq bits faibles ou forts
 
 [Préenregistrement 84d52b0](reports/BITS_FAIBLES_PROTOCOL.md) puis [résultats et relevés](reports/BITS_FAIBLES.md). Sur 64 graines réservées après 64 de calibration, les bits faibles réduisent les ambiguïtés mais laissent 154 trajectoires C14 faussement alertées. En S16, le spatial passe de 6 à 13 détections et le temporel de 2 à 30 sur 37, sous les 34 requises. Les 154 alertes temporelles partagent une case avec 136 cibles de même signal brut. Banc uniquement.

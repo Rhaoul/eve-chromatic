@@ -12,6 +12,7 @@ from time_space import (
     CODES as ORIGINAL_CODES,
     SPLIT_CODES,
     LOW_CODES,
+    HYBRID_CODES,
     check,
     digest,
     features,
@@ -20,12 +21,14 @@ from time_space import (
 root = Path(sys.argv[1])
 meta = json.loads((root / "parity.json").read_text())
 train = json.loads((root / "calibration.json").read_text())
-split = "VS" in train["tables"]
+hybrid = "H" in train["tables"]
+split = "MS" in train["tables"]
 low = "VL" in train["tables"]
-CODES = LOW_CODES if low else SPLIT_CODES if split else ORIGINAL_CODES
+CODES = tuple(train["tables"])
+check(CODES in (ORIGINAL_CODES, SPLIT_CODES, LOW_CODES, HYBRID_CODES), "campaign")
 refs = ("M", "Z", "A", "E", "F", "B", "T1", "V1")
 if split:
-    refs += ("MS", "TS", "VS")
+    refs += ("MS", "T4", "H") if hybrid else ("MS", "TS", "VS")
 if low:
     refs += ("TL", "VL")
 signals = defaultdict(set)
@@ -119,8 +122,8 @@ with (root / "trials.csv").open("w", newline="") as file:
             for ix, (code, f) in enumerate(zip(CODES, fs)):
                 candidate = bool(flags & 8)
                 cell = f + (0 if flags & 1 else 256)
-                if low and candidate and code in ("TS", "VS", "TL", "VL"):
-                    signals[code, cell].add(fs[1 if code.startswith("T") else 4])
+                if low and candidate and code in ("TS", "VS", "TL", "VL", "T4", "H"):
+                    signals[code, cell].add(fs[4 if code.startswith("V") else 1])
                     if case == "S16":
                         hit = (choices >> ix) & 1
                         lines[code, "M" if flags & 1 else "D"].update(
@@ -280,12 +283,30 @@ if low:
         for key, row in sorted(lines.items()):
             writer.writerow([*key, *row.values()])
 
+if hybrid:
+    children = vectors["table", "H"]
+    with (root / "partition.csv").open("w", newline="") as file:
+        writer = csv.writer(file, lineterminator="\n")
+        writer.writerow("T4 neg0 pos0 neg1 pos1 divided mixed purified".split())
+        for cell, parent in sorted(vectors["table", "T4"].items()):
+            a, b = (children.get(cell + offset, [0] * 4) for offset in (0, 16))
+            check(
+                not cell & 16 and [x + y for x, y in zip(a, b)] == parent,
+                "spatial partition",
+            )
+            mixed = all(parent[:2])
+            divided = any(a[:2]) and any(b[:2])
+            pure = mixed and not all(a[:2]) and not all(b[:2])
+            writer.writerow([cell, *a[:2], *b[:2], int(divided), int(mixed), int(pure)])
+
 if split:
 
     def minimum(code):
         return sum(min(c[:2]) for c in vectors["full", code].values())
 
     pairs = [("B", "MS"), ("T1", "TS"), ("V1", "VS")]
+    if hybrid:
+        pairs = [("B", "MS"), ("TL", "T4"), ("H", "T4")]
     if low:
         pairs += [("T1", "TL"), ("V1", "VL")]
     for source, reduced in pairs:

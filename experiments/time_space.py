@@ -13,7 +13,13 @@ from local_memory import CASES, check, compile_memory, digest, parity, rules, ve
 CODES = ("B", "T1", "T2", "T3", "V1", "V2")
 SPLIT_CODES = ("B", "T1", "TS", "MS", "V1", "VS")
 LOW_CODES = SPLIT_CODES + ("TL", "VL")
-FIRST_TEST = {CODES: 738001, SPLIT_CODES: 740001, LOW_CODES: 742001}
+HYBRID_CODES = ("B", "T1", "T4", "MS", "V1", "H", "TL", "VL")
+FIRST_TEST = {
+    CODES: 738001,
+    SPLIT_CODES: 740001,
+    LOW_CODES: 742001,
+    HYBRID_CODES: 744001,
+}
 
 
 def compile_test(out, codes):
@@ -37,9 +43,12 @@ def compile_test(out, codes):
         subprocess.run(
             [
                 "gcc",
-                *{CODES: [], SPLIT_CODES: ["-DSPLIT_INDEX"], LOW_CODES: ["-DLOW_BITS"]}[
-                    codes
-                ],
+                *{
+                    CODES: [],
+                    SPLIT_CODES: ["-DSPLIT_INDEX"],
+                    LOW_CODES: ["-DLOW_BITS"],
+                    HYBRID_CODES: ["-DHYBRID"],
+                }[codes],
                 "-std=c99",
                 "-Wall",
                 "-Wextra",
@@ -65,7 +74,10 @@ def features(now, history, left, right, codes=CODES):
         high = ((c // 2 - now[1] // 4) % 8) * 32
         t, v = history[-1], (left + right) // 2
         result = [c, t, high + t // 8, high, v, high + v // 8]
-        if codes == LOW_CODES:
+        if codes == HYBRID_CODES:
+            result[2] = high + t % 16
+            result[5] = result[2] + 16 * ((v // 4) % 2)
+        if codes in (LOW_CODES, HYBRID_CODES):
             result.extend([high + t % 32, high + v % 32])
         return result
     last = [v >= 64 for v in history[-8:]] + [c >= 64]
@@ -183,8 +195,13 @@ if __name__ == "__main__":
     root = Path(sys.argv[1])
     verify()
     root.mkdir(parents=True)
-    modes = {(): CODES, ("--split",): SPLIT_CODES, ("--low",): LOW_CODES}
-    check(tuple(sys.argv[2:]) in modes, "expected [--split | --low]")
+    modes = {
+        (): CODES,
+        ("--split",): SPLIT_CODES,
+        ("--low",): LOW_CODES,
+        ("--hybrid",): HYBRID_CODES,
+    }
+    check(tuple(sys.argv[2:]) in modes, "expected [--split | --low | --hybrid]")
     selected = modes[tuple(sys.argv[2:])]
     compile_test(root, selected)
     stage(root, True, selected)
