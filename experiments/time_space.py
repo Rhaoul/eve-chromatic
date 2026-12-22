@@ -26,18 +26,19 @@ FIRST_TEST = {
 }
 
 
-def compile_test(out, codes):
+def compile_test(out, codes, crossed=False):
+    check(not crossed or codes == STABLE_CODES, "crossed representation")
     compile_memory(out)
     src = Path("experiments/local_memory.c").read_text(encoding="utf8")
     (out / "controls.h").write_text(
         src[: src.index("static void stream")], encoding="utf8"
     )
     ref = out / "reference.c"
-    first = FIRST_TEST[codes]
+    first = 754001 if crossed else FIRST_TEST[codes]
     ref.write_text(
         ref.read_text()
         .replace("736001", str(first))
-        .replace("736064", str(first + 63)),
+        .replace("736064", str(755024 if crossed else first + 63)),
         encoding="utf8",
     )
     for path, exe in [
@@ -47,6 +48,7 @@ def compile_test(out, codes):
         subprocess.run(
             [
                 "gcc",
+                *(["-DCROSSED"] if crossed else []),
                 *{
                     CODES: [],
                     SPLIT_CODES: ["-DSPLIT_INDEX"],
@@ -109,8 +111,11 @@ def twice(out, mode, table, args=()):
     return data.replace(b"\r\n", b"\n")
 
 
-def stage(out, training, codes, block=0):
+def stage(out, training, codes, block=0, crossed=False):
     start = FIRST_TEST[codes] - (1000 if training else 0)
+    if crossed:
+        check(not training and codes == STABLE_CODES and 0 <= block < 16, "test only")
+        start = 754001 + 64 * block
     args = ()
     batched = codes in (SIZE_CODES, STABLE_CODES)
     if batched:
@@ -212,10 +217,14 @@ def stage(out, training, codes, block=0):
     (out / "runs.csv.gz").write_bytes(gzip.compress(data, compresslevel=6, mtime=0))
     jobs = {(start, h, b, d) for h, b in CASES for d in (1, 13, 32)}
     jobs.update((start, "C", 14, d) for d in range(1, 33))
-    with ProcessPoolExecutor(4) as pool:
-        tests = list(
-            pool.map(parity, [(out, *job, truth[job]) for job in sorted(jobs)])
-        )
+    if crossed and block:
+        job = (start, "S", 16, 13)
+        tests = [parity((out, *job, truth[job]))]
+    else:
+        with ProcessPoolExecutor(4) as pool:
+            tests = list(
+                pool.map(parity, [(out, *job, truth[job]) for job in sorted(jobs)])
+            )
     verify()
     meta = dict(
         csv_sha256=digest(data),

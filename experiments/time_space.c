@@ -119,7 +119,10 @@ int main(int argc, char **argv) {
     const int dose[]={12,15,16,4,14};
 #ifdef SIZE_SERIES
     unsigned block;
-#ifdef STABILITY
+#ifdef CROSSED
+    if (!test || sscanf(argv[3],"%u",&block)!=1 || block>=16u) return 2;
+    uint32_t first=754001u+64u*block;
+#elif defined(STABILITY)
     if (sscanf(argv[3],"%u",&block)!=1 || block>=64u || (test && block)) return 2;
     uint32_t first=test ? 753001u : 748001u+64u*block;
 #else

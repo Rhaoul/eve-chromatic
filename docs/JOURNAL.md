@@ -1,5 +1,9 @@
 # Journal de recherche
 
+## Tables gelées et nouveaux lots de test
+
+[Préenregistrement 6f62fd0](reports/CROISEMENT_PROTOCOL.md) puis [croisement et relevés](reports/CROISEMENT.md). Sans réapprentissage, les 32 tables sont évaluées sur les mêmes 16 lots disjoints de 64 graines. Sur 17 omissions S16 communes, trois coïncident avec des négatifs même en conservant les signaux temporel et spatial bruts. Une analyse exploratoire de C14 montre que deux états enrichis rassemblent 1 860 des 2 318 fausses alertes et quatre cibles. Banc seul.
+
 ## Stabilité des décisions entre lots
 
 [Préenregistrement a8a4d90](reports/STABILITE_CASES_PROTOCOL.md) puis [résultats et données](reports/STABILITE_CASES.md). Sur 16 lots disjoints de 256 graines, TL 429 s’active 8 fois et H 461 cinq fois. Les 32 tables passent le rappel global mais aucune n’atteint 32/35 en S16 sur les 64 graines de test communes. Les quatre omissions communes concernent trois autres cases. C14 reste à 151 trajectoires alertées sur 2 048. Banc seul.

@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Croisement de 32 tables gelées avec 16 lots](docs/reports/CROISEMENT.md). Sur 587 cibles S16, 17 échappent à toutes les tables. Les 2 318 fausses alertes C14 sont identiques au tick près.
+
 - [Stabilité de TL 429 et H 461](docs/reports/STABILITE_CASES.md). Sur 16 lots disjoints de 256 graines, les cases s’activent respectivement 8 et 5 fois. Les 32 tables manquent quatre cibles communes en S16 et alertent les mêmes 151 trajectoires C14.
 
 - [Calibrations de TL et H sur 64, 256 et 1 024 graines](docs/reports/CALIBRATION_TAILLE.md). Dès 256 graines, les deux règles détectent 38 des 39 cibles S16. Les mêmes 156 trajectoires C14 déclenchent une fausse alerte aux trois tailles.
