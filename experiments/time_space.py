@@ -11,17 +11,21 @@ from pathlib import Path
 from local_memory import CASES, check, compile_memory, digest, parity, rules, verify
 
 CODES = ("B", "T1", "T2", "T3", "V1", "V2")
+SPLIT_CODES = ("B", "T1", "TS", "MS", "V1", "VS")
 
 
-def compile_test(out):
+def compile_test(out, split=False):
     compile_memory(out)
     src = Path("experiments/local_memory.c").read_text(encoding="utf8")
     (out / "controls.h").write_text(
         src[: src.index("static void stream")], encoding="utf8"
     )
     ref = out / "reference.c"
+    first = 740001 if split else 738001
     ref.write_text(
-        ref.read_text().replace("736001", "738001").replace("736064", "738064"),
+        ref.read_text()
+        .replace("736001", str(first))
+        .replace("736064", str(first + 63)),
         encoding="utf8",
     )
     for path, exe in [
@@ -31,6 +35,7 @@ def compile_test(out):
         subprocess.run(
             [
                 "gcc",
+                *(["-DSPLIT_INDEX"] if split else []),
                 "-std=c99",
                 "-Wall",
                 "-Wextra",
@@ -49,9 +54,13 @@ def compile_test(out):
         )
 
 
-def features(now, history, left, right):
+def features(now, history, left, right, split=False):
     w, g, h = now[4:7]
     c = (w * g + (64 - w) * h) // 64
+    if split:
+        high = ((c // 2 - now[1] // 4) % 8) * 32
+        t, v = history[-1], (left + right) // 2
+        return [c, t, high + t // 8, high, v, high + v // 8]
     last = [v >= 64 for v in history[-8:]] + [c >= 64]
     changes = sum((last[i] != last[i + 1]) << (7 - i) for i in range(8))
     return [
@@ -71,8 +80,9 @@ def twice(out, mode, table):
     return data.replace(b"\r\n", b"\n")
 
 
-def stage(out, training):
-    start = 737001 if training else 738001
+def stage(out, training, split=False):
+    codes = SPLIT_CODES if split else CODES
+    start = (737001 if training else 738001) + (2000 if split else 0)
     name = "calibration" if training else "test"
     table = "calibration" if training else out / "frozen.bin"
     packed = bytes(384) if training else table.read_bytes()
@@ -82,10 +92,14 @@ def stage(out, training):
     labels = twice(out, "label", table)
     p = iter(alerts.splitlines())
     y = iter(labels.splitlines())
-    counts = [[[0, 0] for _ in range(512)] for _ in CODES]
+    counts = [[[0, 0] for _ in range(512)] for _ in codes]
     truth = {}
     data = bytearray(
-        b"seed,case,d,s,controls,choices,x,q,e,r,w,g,h,px,pq,pe,pr,pw,pg,ph,l2,r2,B,T1,T2,T3,V1,V2,N,J,U,V,target\n"
+        (
+            "seed,case,d,s,controls,choices,x,q,e,r,w,g,h,px,pq,pe,pr,pw,pg,ph,l2,r2,"
+            + ",".join(codes)
+            + ",N,J,U,V,target\n"
+        ).encode()
     )
     for n, (h, b), d in product(range(start, start + 64), CASES, range(1, 33)):
         hist = bytearray.fromhex(next(p).decode())
@@ -95,7 +109,7 @@ def stage(out, training):
             ctrl, choice, *obs = map(int, line.split(b","))
             N, J, U, V, *local = map(int, next(y).split(b","))
             check(local == obs[:14] and ctrl == rules(local, 0) & 79, "controls")
-            fs = features(local, hist, *obs[14:16])
+            fs = features(local, hist, *obs[14:16], split=split)
             check(
                 fs == obs[16:]
                 and fs[1]
@@ -134,17 +148,17 @@ def stage(out, training):
             labels_sha256=digest(labels),
             tables_sha256=digest(bits),
             tables={
-                code: bits[k * 64 : k * 64 + 64].hex() for k, code in enumerate(CODES)
+                code: bits[k * 64 : k * 64 + 64].hex() for k, code in enumerate(codes)
             },
-            counts=dict(zip(CODES, counts)),
+            counts=dict(zip(codes, counts)),
         )
         (out / "calibration.json").write_text(json.dumps(meta) + "\n")
         print("frozen", digest(bits), flush=True)
         return
     check(packed == table.read_bytes(), "table changed")
     (out / "runs.csv.gz").write_bytes(gzip.compress(data, compresslevel=6, mtime=0))
-    jobs = {(738001, h, b, d) for h, b in CASES for d in (1, 13, 32)}
-    jobs.update((738001, "C", 14, d) for d in range(1, 33))
+    jobs = {(start, h, b, d) for h, b in CASES for d in (1, 13, 32)}
+    jobs.update((start, "C", 14, d) for d in range(1, 33))
     with ProcessPoolExecutor(4) as pool:
         tests = list(
             pool.map(parity, [(out, *job, truth[job]) for job in sorted(jobs)])
@@ -163,6 +177,8 @@ if __name__ == "__main__":
     root = Path(sys.argv[1])
     verify()
     root.mkdir(parents=True)
-    compile_test(root)
-    stage(root, True)
-    stage(root, False)
+    check(sys.argv[2:] in ([], ["--split"]), "expected [--split]")
+    split = bool(sys.argv[2:])
+    compile_test(root, split)
+    stage(root, True, split)
+    stage(root, False, split)

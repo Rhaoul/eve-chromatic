@@ -29,6 +29,12 @@ static void record(uint32_t number, char history, int dose, int d) {
             uint8_t feature[6] = {c, intensity(prev), (uint8_t)(c-intensity(prev)),
                 (uint8_t)(past ^ shifted), (uint8_t)(((uint16_t)l+r)>>1),
                 (uint8_t)(l>r ? l-r : r-l)};
+#ifdef SPLIT_INDEX
+            uint8_t high = (uint8_t)(((uint16_t)margin(a,a.q) & 7u) << 5);
+            feature[2] = (uint8_t)(high | (feature[1] >> 3));
+            feature[3] = high;
+            feature[5] = (uint8_t)(high | (feature[4] >> 3));
+#endif
             /* Only M,Z,A,F,E are retained. None uses the historical bit register. */
             uint16_t controls = alerts(a,prev,0) & 79u;
             uint8_t choices = 0;
@@ -64,7 +70,11 @@ int main(int argc, char **argv) {
     }
     const char history[]="RSSPC";
     const int dose[]={12,15,16,4,14};
+#ifdef SPLIT_INDEX
+    uint32_t first=test ? 740001u : 739001u;
+#else
     uint32_t first=test ? 738001u : 737001u;
+#endif
     for (uint32_t s=first;s<first+64u;s++) {
         for (int k=0;k<5;k++) {
             if (scoring) {

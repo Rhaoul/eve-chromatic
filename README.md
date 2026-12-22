@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Trois bits de marge et cinq de signal](docs/reports/PARTAGE_BITS.md). Les deux partages alertent les mêmes 145 trajectoires C14 que la marge seule et échouent sur S16.
+
 - [Mémoire temporelle ou perception spatiale à budget égal](docs/reports/TEMPS_ESPACE.md). Sur le banc, la moyenne des voisins de second rang réduit les fausses alertes C14 mais manque 14 des 21 cibles S16.
 
 - [Mémoire locale courte](docs/reports/MEMOIRE_LOCALE.md). L'extension sans mémoire retrouve les 28 cibles actives manquées. Un octet de signal précédent élimine 625 des 949 fausses alertes ajoutées. Les trois valeurs du pas précédent laissent les douze ambiguïtés locales intactes.

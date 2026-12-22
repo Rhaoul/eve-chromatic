@@ -8,11 +8,16 @@ from pathlib import Path
 from collections import Counter, defaultdict
 from itertools import groupby
 
-from time_space import CODES, check, digest, features
+from time_space import CODES as ORIGINAL_CODES, SPLIT_CODES, check, digest, features
 
 root = Path(sys.argv[1])
 meta = json.loads((root / "parity.json").read_text())
 train = json.loads((root / "calibration.json").read_text())
+split = "VS" in train["tables"]
+CODES = SPLIT_CODES if split else ORIGINAL_CODES
+refs = ("M", "Z", "A", "E", "F", "B", "T1", "V1")
+if split:
+    refs += ("MS", "TS", "VS")
 raw = gzip.decompress((root / "runs.csv.gz").read_bytes())
 check(digest(raw) == meta["csv_sha256"], "CSV")
 packed = b"".join(bytes.fromhex(train["tables"][k]) for k in CODES)
@@ -55,7 +60,7 @@ vectors = {
 unseen = defaultdict(set)
 checked = 0
 records = csv.reader(raw.decode().splitlines())
-next(records)
+check(tuple(next(records)[22:28]) == CODES, "index order")
 with (root / "trials.csv").open("w", newline="") as file:
     writer = csv.writer(file, lineterminator="\n")
     writer.writerow(["seed", "case", "d", "direction", "target", *names])
@@ -90,7 +95,7 @@ with (root / "trials.csv").open("w", newline="") as file:
                     "second ring",
                 )
                 check(
-                    fs == features(now, hist, trace[off + 56], trace[off + 8]),
+                    fs == features(now, hist, trace[off + 56], trace[off + 8], split),
                     "SM83 features",
                 )
                 checked += 1
@@ -143,7 +148,7 @@ with (root / "trials.csv").open("w", newline="") as file:
                     if flag:
                         seeds[sub, name, tag].add(seed)
                 if sub == "all" or sub == case:
-                    for ref in ("M", "Z", "A", "E", "F", "B", "T1", "V1"):
+                    for ref in refs:
                         gained = a - alarms[ref]
                         lost = alarms[ref] - a
                         paired[sub, name, ref].update(
@@ -228,7 +233,16 @@ with (
             writer.writerow(
                 [level, k, " ".join(map(str, state)) if level == "full" else state, *c]
             )
-check(
-    sorted(vectors["full", "T1"].values()) == sorted(vectors["full", "T2"].values()),
-    "bijection",
-)
+if split:
+    for source, reduced in [("B", "MS"), ("T1", "TS"), ("V1", "VS")]:
+
+        def minimum(code):
+            return sum(min(c[:2]) for c in vectors["full", code].values())
+
+        check(minimum(source) <= minimum(reduced), "coarsening")
+else:
+    check(
+        sorted(vectors["full", "T1"].values())
+        == sorted(vectors["full", "T2"].values()),
+        "bijection",
+    )
