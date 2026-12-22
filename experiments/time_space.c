@@ -1,6 +1,9 @@
 /* C99 host instrument. Alternatives are measured side by side. */
 #include "controls.h"
 
+#ifdef SIZE_SERIES
+#define HYBRID
+#endif
 #ifdef HYBRID
 #define LOW_BITS
 #endif
@@ -49,6 +52,11 @@ static void record(uint32_t number, char history, int dose, int d) {
 #ifdef HYBRID
             feature[2] = (uint8_t)(high | (feature[1] & 15u));
             feature[5] = (uint8_t)(feature[2] | ((feature[4] & 4u) << 2));
+#ifdef SIZE_SERIES
+            /* Same inputs, three independent pairs of frozen tables. */
+            feature[2] = feature[4] = feature[6];
+            feature[3] = feature[7] = feature[5];
+#endif
 #endif
 #endif
 #endif
@@ -77,7 +85,12 @@ static void record(uint32_t number, char history, int dose, int d) {
 }
 
 int main(int argc, char **argv) {
-    if (argc!=3 || (strcmp(argv[1],"predict") && strcmp(argv[1],"label"))) return 2;
+#ifdef SIZE_SERIES
+    if (argc!=4) return 2;
+#else
+    if (argc!=3) return 2;
+#endif
+    if (strcmp(argv[1],"predict") && strcmp(argv[1],"label")) return 2;
     int scoring=!strcmp(argv[1],"label");
     int test=strcmp(argv[2],"calibration")!=0;
     if (test) {
@@ -87,7 +100,11 @@ int main(int argc, char **argv) {
     }
     const char history[]="RSSPC";
     const int dose[]={12,15,16,4,14};
-#ifdef HYBRID
+#ifdef SIZE_SERIES
+    unsigned block;
+    if (sscanf(argv[3],"%u",&block)!=1 || block>=16u || (test && block)) return 2;
+    uint32_t first=test ? 747001u : 745001u+64u*block;
+#elif defined(HYBRID)
     uint32_t first=test ? 744001u : 743001u;
 #elif defined(LOW_BITS)
     uint32_t first=test ? 742001u : 741001u;

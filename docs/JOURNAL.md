@@ -1,5 +1,9 @@
 # Journal de recherche
 
+## Taille de calibration de TL et H
+
+[Préenregistrement 164d2a8](reports/CALIBRATION_TAILLE_PROTOCOL.md) puis [résultats sur 64 graines réservées](reports/CALIBRATION_TAILLE.md). Les calibrations imbriquées de 64, 256 et 1 024 graines montrent un gain de rappel S16 par franchissement du seuil dans deux cases déjà connues. À 1 024, TL et H retrouvent les mêmes 515 cibles sur 518. Les 156 fausses alertes C14 persistent et les FP globaux augmentent par rapport à 64. Aucun contraste ne satisfait tous les critères. Banc seul.
+
 ## Hybride 3+4+1
 
 [Préenregistrement e8c4452](reports/HYBRIDE_PROTOCOL.md) puis [rapport et données](reports/HYBRIDE.md). Après 64 graines de calibration, 64 nouvelles graines réservées. Face au temporel faible, H retrouve une cible de plus en S16 mais perd trois cibles R12 et S15 dans des cases inédites. Les mêmes 154 trajectoires C14 déclenchent une alerte. Le bit spatial ne sépare pas ces observations des cibles P4. Critères non atteints, banc seul.

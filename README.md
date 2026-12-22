@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Calibrations de TL et H sur 64, 256 et 1 024 graines](docs/reports/CALIBRATION_TAILLE.md). Dès 256 graines, les deux règles détectent 38 des 39 cibles S16. Les mêmes 156 trajectoires C14 déclenchent une fausse alerte aux trois tailles.
+
 - [Hybride 3+4+1](docs/reports/HYBRIDE.md). Le bit spatial change sept décisions face au temporel faible. Les 154 fausses alertes C14 persistent et 30 des 37 cibles S16 sont détectées.
 
 - [Cinq bits faibles ou forts avec trois bits de marge](docs/reports/BITS_FAIBLES.md). En S16 le temporel passe de 2 à 30 détections sur 37. Les 154 fausses alertes C14 persistent.

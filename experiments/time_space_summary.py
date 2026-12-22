@@ -13,6 +13,7 @@ from time_space import (
     SPLIT_CODES,
     LOW_CODES,
     HYBRID_CODES,
+    SIZE_CODES,
     check,
     digest,
     features,
@@ -25,8 +26,14 @@ hybrid = "H" in train["tables"]
 split = "MS" in train["tables"]
 low = "VL" in train["tables"]
 CODES = tuple(train["tables"])
-check(CODES in (ORIGINAL_CODES, SPLIT_CODES, LOW_CODES, HYBRID_CODES), "campaign")
+check(
+    CODES in (ORIGINAL_CODES, SPLIT_CODES, LOW_CODES, HYBRID_CODES, SIZE_CODES),
+    "campaign",
+)
+series = CODES == SIZE_CODES
 refs = ("M", "Z", "A", "E", "F", "B", "T1", "V1")
+if series:
+    refs = refs[:-1] + CODES[2:]
 if split:
     refs += ("MS", "T4", "H") if hybrid else ("MS", "TS", "VS")
 if low:
@@ -122,7 +129,10 @@ with (root / "trials.csv").open("w", newline="") as file:
             for ix, (code, f) in enumerate(zip(CODES, fs)):
                 candidate = bool(flags & 8)
                 cell = f + (0 if flags & 1 else 256)
-                if low and candidate and code in ("TS", "VS", "TL", "VL", "T4", "H"):
+                if candidate and (
+                    (low and code in ("TS", "VS", "TL", "VL", "T4", "H"))
+                    or (series and ix >= 2)
+                ):
                     signals[code, cell].add(fs[4 if code.startswith("V") else 1])
                     if case == "S16":
                         hit = (choices >> ix) & 1
@@ -221,7 +231,7 @@ with (root / "scores.csv").open("w", newline="") as file:
         )
 with (root / "paired.csv").open("w", newline="") as file:
     writer = csv.writer(file, lineterminator="\n")
-    writer.writerow(["group", "rule", "reference", *paired["all", "V1", "T1"].keys()])
+    writer.writerow(["group", "rule", "reference", *paired["all", "B", "T1"].keys()])
     for key, c in sorted(paired.items()):
         writer.writerow([*key, *c.values()])
 with (
@@ -258,7 +268,7 @@ with (
             writer.writerow(
                 [level, k, " ".join(map(str, state)) if level == "full" else state, *c]
             )
-if low:
+if low or series:
     with (root / "signals.csv").open("w", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(
@@ -299,7 +309,11 @@ if hybrid:
             pure = mixed and not all(a[:2]) and not all(b[:2])
             writer.writerow([cell, *a[:2], *b[:2], int(divided), int(mixed), int(pure)])
 
-if split:
+if series:
+    from calibration_sizes import compare_sizes
+
+    compare_sizes(root, train, vectors, paired)
+elif split:
 
     def minimum(code):
         return sum(min(c[:2]) for c in vectors["full", code].values())
