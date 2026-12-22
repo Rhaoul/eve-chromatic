@@ -1,5 +1,9 @@
 # Journal de recherche
 
+## Profondeur du passé local
+
+[Préenregistrement b08aeca](reports/PROFONDEUR_PROTOCOL.md) puis [mesures et contrôles](reports/PROFONDEUR.md). Sur 432 671 paires K9 d’étiquettes opposées, la médiane des premières différences observées est de trois ticks. En P4, 22 paires ont les mêmes 281 vecteurs passés et le même état enrichi au présent. Les essais intacts s’éteignent au même tick, mais l’effet de la substitution diffère. Aucun réapprentissage ni changement du noyau.
+
 ## Tables gelées et nouveaux lots de test
 
 [Préenregistrement 6f62fd0](reports/CROISEMENT_PROTOCOL.md) puis [croisement et relevés](reports/CROISEMENT.md). Sans réapprentissage, les 32 tables sont évaluées sur les mêmes 16 lots disjoints de 64 graines. Sur 17 omissions S16 communes, trois coïncident avec des négatifs même en conservant les signaux temporel et spatial bruts. Une analyse exploratoire de C14 montre que deux états enrichis rassemblent 1 860 des 2 318 fausses alertes et quatre cibles. Banc seul.

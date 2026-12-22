@@ -26,7 +26,8 @@ FIRST_TEST = {
 }
 
 
-def compile_test(out, codes, crossed=False):
+def compile_test(out, codes, crossed=False, depth=False):
+    check(not depth or crossed, "depth needs frozen tables")
     check(not crossed or codes == STABLE_CODES, "crossed representation")
     compile_memory(out)
     src = Path("experiments/local_memory.c").read_text(encoding="utf8")
@@ -34,11 +35,11 @@ def compile_test(out, codes, crossed=False):
         src[: src.index("static void stream")], encoding="utf8"
     )
     ref = out / "reference.c"
-    first = 754001 if crossed else FIRST_TEST[codes]
+    first = (756001 if depth else 754001) if crossed else FIRST_TEST[codes]
     ref.write_text(
         ref.read_text()
         .replace("736001", str(first))
-        .replace("736064", str(755024 if crossed else first + 63)),
+        .replace("736064", str(first + (1023 if crossed else 63))),
         encoding="utf8",
     )
     for path, exe in [
@@ -49,6 +50,7 @@ def compile_test(out, codes, crossed=False):
             [
                 "gcc",
                 *(["-DCROSSED"] if crossed else []),
+                *(["-DDEPTH"] if depth else []),
                 *{
                     CODES: [],
                     SPLIT_CODES: ["-DSPLIT_INDEX"],
@@ -111,11 +113,12 @@ def twice(out, mode, table, args=()):
     return data.replace(b"\r\n", b"\n")
 
 
-def stage(out, training, codes, block=0, crossed=False):
+def stage(out, training, codes, block=0, crossed=False, depth=False):
+    check(not depth or crossed, "depth only on held-out data")
     start = FIRST_TEST[codes] - (1000 if training else 0)
     if crossed:
         check(not training and codes == STABLE_CODES and 0 <= block < 16, "test only")
-        start = 754001 + 64 * block
+        start = (756001 if depth else 754001) + 64 * block
     args = ()
     batched = codes in (SIZE_CODES, STABLE_CODES)
     if batched:
@@ -141,14 +144,26 @@ def stage(out, training, codes, block=0, crossed=False):
             + ",N,J,U,V,target\n"
         ).encode()
     )
+    prefixes = bytearray()
     for n, (h, b), d in product(range(start, start + 64), CASES, range(1, 33)):
         hist = bytearray.fromhex(next(p).decode())
+        if depth:
+            prefixes.extend(hist)
+            check(len(hist) % 7 == 0, "prefix width")
+            previous = list(hist[-7:])
+            hist = bytearray(
+                (w * g + (64 - w) * z) // 64
+                for w, g, z in zip(hist[4::7], hist[5::7], hist[6::7])
+            )
         check(len(hist) == (0 if h == "C" else 256) + b + d, "prefix")
         for s in range(1, 33):
             line = next(p)
             ctrl, choice, *obs = map(int, line.split(b","))
             N, J, U, V, *local = map(int, next(y).split(b","))
             check(local == obs[:14] and ctrl == rules(local, 0) & 79, "controls")
+            if depth:
+                check(previous == local[7:14], "local history")
+                previous = local[:7]
             fs = features(local, hist, *obs[14:16], codes=codes)
             check(
                 fs == obs[16:]
@@ -214,6 +229,10 @@ def stage(out, training, codes, block=0, crossed=False):
         print("frozen", digest(bits), flush=True)
         return
     check(packed == table.read_bytes(), "table changed")
+    if depth:
+        (out / "prefix.bin.gz").write_bytes(
+            gzip.compress(prefixes, compresslevel=3, mtime=0)
+        )
     (out / "runs.csv.gz").write_bytes(gzip.compress(data, compresslevel=6, mtime=0))
     jobs = {(start, h, b, d) for h, b in CASES for d in (1, 13, 32)}
     jobs.update((start, "C", 14, d) for d in range(1, 33))
@@ -232,6 +251,8 @@ def stage(out, training, codes, block=0, crossed=False):
         tables_sha256=digest(packed),
         tests=tests,
     )
+    if depth:
+        meta["prefix_sha256"] = digest(prefixes)
     (out / "parity.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf8")
 
 

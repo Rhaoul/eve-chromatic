@@ -25,12 +25,12 @@ def archive():
     return bytes(data)
 
 
-def main(root):
+def main(root, depth=False):
     verify()
     frozen = archive()
     root.mkdir(parents=True)
-    compile_test(root, STABLE_CODES, crossed=True)
-    with ProcessPoolExecutor(8) as pool:
+    compile_test(root, STABLE_CODES, crossed=True, depth=depth)
+    with ProcessPoolExecutor(6 if depth else 8) as pool:
         jobs = {}
         for i in range(16):
             out = root / f"{i + 1:02d}"
@@ -38,7 +38,7 @@ def main(root):
             for exe in ("test.exe", "recovery.exe"):
                 shutil.copyfile(root / exe, out / exe)
             (out / "frozen.bin").write_bytes(frozen)
-            jobs[pool.submit(stage, out, False, STABLE_CODES, i, True)] = out
+            jobs[pool.submit(stage, out, False, STABLE_CODES, i, True, depth)] = out
         for job in as_completed(jobs):
             job.result()
             out = jobs[job]
@@ -48,4 +48,5 @@ def main(root):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    check(sys.argv[2:] in ([], ["--depth"]), "expected [--depth]")
+    main(Path(sys.argv[1]), bool(sys.argv[2:]))

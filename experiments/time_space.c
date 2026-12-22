@@ -41,7 +41,12 @@ static void record(uint32_t number, char history, int dose, int d) {
         uint8_t c = intensity(a);
         uint8_t shifted = (uint8_t)((past << 1) | (c >= 64));
         if (t <= offset+d) {
+#ifdef DEPTH
+            printf("%02x%02x%02x%02x%02x%02x%02x",(unsigned)a.x,(unsigned)a.q,
+                   (unsigned)a.e,(unsigned)a.r,(unsigned)a.w,(unsigned)a.g,(unsigned)a.h);
+#else
             printf("%02x",(unsigned)c);
+#endif
         } else {
             if (t == offset+d+1) putchar('\n');
             const E2Cell *cells = p10_organism.cells;
@@ -121,7 +126,11 @@ int main(int argc, char **argv) {
     unsigned block;
 #ifdef CROSSED
     if (!test || sscanf(argv[3],"%u",&block)!=1 || block>=16u) return 2;
+#ifdef DEPTH
+    uint32_t first=756001u+64u*block;
+#else
     uint32_t first=754001u+64u*block;
+#endif
 #elif defined(STABILITY)
     if (sscanf(argv[3],"%u",&block)!=1 || block>=64u || (test && block)) return 2;
     uint32_t first=test ? 753001u : 748001u+64u*block;
