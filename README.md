@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Distance spatiale des 22 paires P4](docs/reports/DISTANCE.md). L’historique des signaux du rang 2 distingue les 22 paires en remontant de 1 à 25 ticks. Le rang 3 avec un tick de passé suffit sur ces mêmes paires.
+
 - [Profondeur du passé local](docs/reports/PROFONDEUR.md). Sur 1 024 nouvelles graines, trois ticks supplémentaires distinguent les fausses alertes C14 communes de tous les positifs observés. En P4, 22 paires restent indiscernables depuis le démarrage malgré des effets de substitution opposés.
 
 - [Croisement de 32 tables gelées avec 16 lots](docs/reports/CROISEMENT.md). Sur 587 cibles S16, 17 échappent à toutes les tables. Les 2 318 fausses alertes C14 sont identiques au tick près.

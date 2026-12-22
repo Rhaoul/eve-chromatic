@@ -1,5 +1,9 @@
 # Journal de recherche
 
+## Distance spatiale des 22 paires P4
+
+[Préenregistrement 6e1b6e6](reports/DISTANCE_PROTOCOL.md) puis [résultats et figure](reports/DISTANCE.md). Au rang 2, huit ticks de passé distinguent 21 paires sur 22. Pour la paire 17, le seul écart remonte à 25 ticks. Au présent, le rayon 3 distingue 18 paires et le rayon 4 les 22. Étude descriptive sur les paires déjà sélectionnées, sans apprentissage.
+
 ## Profondeur du passé local
 
 [Préenregistrement b08aeca](reports/PROFONDEUR_PROTOCOL.md) puis [mesures et contrôles](reports/PROFONDEUR.md). Sur 432 671 paires K9 d’étiquettes opposées, la médiane des premières différences observées est de trois ticks. En P4, 22 paires ont les mêmes 281 vecteurs passés et le même état enrichi au présent. Les essais intacts s’éteignent au même tick, mais l’effet de la substitution diffère. Aucun réapprentissage ni changement du noyau.
