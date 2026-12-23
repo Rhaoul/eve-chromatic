@@ -22,6 +22,9 @@ enum { DECISIONS = 32 };
 enum { DECISIONS = VARIANTS };
 #endif
 static uint8_t tables[DECISIONS][64];
+#ifdef ABC_GRID
+static FILE *windows;
+#endif
 
 static uint8_t intensity(Local a) {
     return (uint8_t)(((uint16_t)a.w*a.g + (64u-a.w)*(uint16_t)a.h) >> 6);
@@ -38,6 +41,15 @@ static void record(uint32_t number, char history, int dose, int d) {
     Local prev = observe();
     for (int t = 1; t <= offset+d+32; t++) {
         Local a = observe();
+#ifdef ABC_GRID
+        if (t > offset+d-8) {
+            const E2Cell *cells = p10_organism.cells;
+            uint8_t frame[] = {a.x,a.q,a.e,a.r,a.w,a.g,a.h,
+                cells[14].signal,cells[2].signal,cells[13].signal,
+                cells[3].signal,cells[12].signal,cells[4].signal};
+            if (fwrite(frame,1,sizeof frame,windows)!=sizeof frame) exit(2);
+        }
+#endif
         uint8_t c = intensity(a);
         uint8_t shifted = (uint8_t)((past << 1) | (c >= 64));
         if (t <= offset+d) {
@@ -107,13 +119,18 @@ static void record(uint32_t number, char history, int dose, int d) {
 }
 
 int main(int argc, char **argv) {
-#ifdef SIZE_SERIES
+#ifdef ABC_GRID
+    if (argc!=5) return 2;
+#elif defined(SIZE_SERIES)
     if (argc!=4) return 2;
 #else
     if (argc!=3) return 2;
 #endif
     if (strcmp(argv[1],"predict") && strcmp(argv[1],"label")) return 2;
     int scoring=!strcmp(argv[1],"label");
+#ifdef ABC_GRID
+    if (!scoring && !(windows=fopen(argv[4],"wb"))) return 2;
+#endif
     int test=strcmp(argv[2],"calibration")!=0;
     if (test) {
         FILE *f=fopen(argv[2],"rb");
@@ -126,7 +143,9 @@ int main(int argc, char **argv) {
     unsigned block;
 #ifdef CROSSED
     if (!test || sscanf(argv[3],"%u",&block)!=1 || block>=16u) return 2;
-#ifdef DEPTH
+#ifdef ABC_GRID
+    uint32_t first=758001u+64u*block;
+#elif defined(DEPTH)
     uint32_t first=756001u+64u*block;
 #else
     uint32_t first=754001u+64u*block;
@@ -160,5 +179,8 @@ int main(int argc, char **argv) {
             }
         }
     }
+#ifdef ABC_GRID
+    if (!scoring && fclose(windows)) return 2;
+#endif
     return ferror(stdout)!=0;
 }

@@ -1,5 +1,9 @@
 # Journal de recherche
 
+## Comparaison des lectures A, B et C
+
+[Préenregistrement 4483050](reports/ABC_PROTOCOL.md) puis [résultats et archives](reports/ABC.md). Sur 1 024 nouvelles graines, A laisse 2 015 cibles ambiguës, B 5 667 et C 3 894. A distingue tous les négatifs C14 des positifs observés. Les 32 tables gelées produisent toujours 2 301 fausses alertes communes C14. Sur leurs 81 omissions communes, trois restent ambiguës en réunissant les lectures. Les 217 paires résiduelles se concentrent en P4 au tick 22, observation exploratoire.
+
 ## Distance spatiale des 22 paires P4
 
 [Préenregistrement 6e1b6e6](reports/DISTANCE_PROTOCOL.md) puis [résultats et figure](reports/DISTANCE.md). Au rang 2, huit ticks de passé distinguent 21 paires sur 22. Pour la paire 17, le seul écart remonte à 25 ticks. Au présent, le rayon 3 distingue 18 paires et le rayon 4 les 22. Étude descriptive sur les paires déjà sélectionnées, sans apprentissage.

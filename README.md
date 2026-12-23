@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Comparaison de A, B et C sur toute la grille](docs/reports/ABC.md). Sur 8 601 cibles, le rang 2 suivi pendant neuf instants laisse 2 015 ambiguïtés. Les trois lectures réunies en laissent 192, toutes en P4 au tick 22.
+
 - [Distance spatiale des 22 paires P4](docs/reports/DISTANCE.md). L’historique des signaux du rang 2 distingue les 22 paires en remontant de 1 à 25 ticks. Le rang 3 avec un tick de passé suffit sur ces mêmes paires.
 
 - [Profondeur du passé local](docs/reports/PROFONDEUR.md). Sur 1 024 nouvelles graines, trois ticks supplémentaires distinguent les fausses alertes C14 communes de tous les positifs observés. En P4, 22 paires restent indiscernables depuis le démarrage malgré des effets de substitution opposés.
