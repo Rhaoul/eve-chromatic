@@ -1,5 +1,9 @@
 # Journal de recherche
 
+## P4 à état fixé au tick 22
+
+[Préenregistrement 360157b](reports/ABC22_FIXED_PROTOCOL.md) puis [résultats et relevés](reports/ABC22_FIXED.md). Pour les 360 états intacts, 52 et 53 conduisent à l'extinction au tick 23. Avec 54 et 55, le signal de 1 au tick 22 permet l'absorption de 4 unités au tick suivant. Aucune extinction jusqu'à 512. Portée limitée aux états sélectionnés des 205 paires.
+
 ## Boucle intacte et bande sans impulsion au tick 22
 
 [Préenregistrement 26cbae8](reports/ABC22_TAPE_PROTOCOL.md) puis [résultats et relevés](reports/ABC22_TAPE.md). La bande distingue les 205 paires ABC22 sur les deux côtés, avec un écart de diffusion de +1 dans chaque paire. Une hausse de diffusion entre boucle intacte et bande se produit aussi chez 164 des 170 négatifs. Le rôle causal de la frontière observée reste à tester à état fixé.

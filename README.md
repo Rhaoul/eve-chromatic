@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Intervention à état fixé au tick 22](docs/reports/ABC22_FIXED.md). Pour les 360 états P4 sélectionnés, passer de (53,53) à (54,54) préserve une unité de signal et évite l’extinction jusqu'à 512.
+
 - [Signaux voisins avec et sans impulsion](docs/reports/ABC22_TAPE.md). Dans les 205 paires P4 sélectionnées, les signaux sans impulsion donnent une diffusion de 27 chez les positifs et 26 chez les négatifs, à receveur intact fixé.
 
 - [Réplication de la concentration P4 au tick 22](docs/reports/ABC22.md). Sur 1 024 nouvelles graines, les 205 paires que les trois lectures réunies ne distinguent pas sont toutes en P4 au tick 22.
