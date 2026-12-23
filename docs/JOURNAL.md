@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## P4 · premier silence de quatre ticks
+
+[Protocole](reports/P4_QUIET4_PROTOCOL.md), [tables gelées](reports/data/p4_quiet4/train/tables.json)
+et [évaluation indépendante](reports/P4_QUIET4.md). Sur 1 796 reprises,
+760 précèdent une extinction. À état complet identique, la variation
+du délai futur suffit à produire trois issues distinctes.
+
 ## P4 · demande, réserve et capacité de stockage
 
 [Préenregistrement](reports/P4_DEMAND_PROTOCOL.md) et [résultats](reports/P4_DEMAND.md).

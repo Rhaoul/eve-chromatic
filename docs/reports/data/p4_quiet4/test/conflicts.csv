@@ -1,0 +1,5 @@
+target,key,distinct,mixed,observations,floor
+R,EQ,21,3,3328,1663
+R,state,1024,128,3200,1536
+S,EQ,21,3,3328,1030
+S,state,1024,128,3200,1030
