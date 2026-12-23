@@ -26,8 +26,8 @@ FIRST_TEST = {
 }
 
 
-def compile_test(out, codes, crossed=False, depth=False, abc=False):
-    check(not abc or (crossed and not depth), "ABC needs frozen tables")
+def compile_test(out, codes, crossed=False, depth=False, abc_first=None):
+    check(not abc_first or (crossed and not depth), "ABC needs frozen tables")
     check(not depth or crossed, "depth needs frozen tables")
     check(not crossed or codes == STABLE_CODES, "crossed representation")
     compile_memory(out)
@@ -37,8 +37,8 @@ def compile_test(out, codes, crossed=False, depth=False, abc=False):
     )
     ref = out / "reference.c"
     first = (756001 if depth else 754001) if crossed else FIRST_TEST[codes]
-    if abc:
-        first = 758001
+    if abc_first:
+        first = abc_first
     ref.write_text(
         ref.read_text()
         .replace("736001", str(first))
@@ -54,7 +54,7 @@ def compile_test(out, codes, crossed=False, depth=False, abc=False):
                 "gcc",
                 *(["-DCROSSED"] if crossed else []),
                 *(["-DDEPTH"] if depth else []),
-                *(["-DABC_GRID"] if abc else []),
+                *([f"-DABC_GRID={first}u"] if abc_first else []),
                 *{
                     CODES: [],
                     SPLIT_CODES: ["-DSPLIT_INDEX"],
@@ -121,8 +121,8 @@ def twice(out, mode, table, args=()):
     return data.replace(b"\r\n", b"\n")
 
 
-def stage(out, training, codes, block=0, crossed=False, depth=False, abc=False):
-    check(not abc or (crossed and not depth), "ABC test only")
+def stage(out, training, codes, block=0, crossed=False, depth=False, abc_first=None):
+    check(not abc_first or (crossed and not depth), "ABC test only")
     check(not depth or crossed, "depth only on held-out data")
     start = FIRST_TEST[codes] - (1000 if training else 0)
     if crossed:
@@ -132,8 +132,8 @@ def stage(out, training, codes, block=0, crossed=False, depth=False, abc=False):
     batched = codes in (SIZE_CODES, STABLE_CODES)
     if batched:
         args = (str(block),)
-        if abc:
-            start = 758001 + 64 * block
+        if abc_first:
+            start = abc_first + 64 * block
             args += (out / "windows.bin",)
         if training:
             start = (748001 if codes == STABLE_CODES else 745001) + 64 * block
@@ -265,7 +265,7 @@ def stage(out, training, codes, block=0, crossed=False, depth=False, abc=False):
     )
     if depth:
         meta["prefix_sha256"] = digest(prefixes)
-    if abc:
+    if abc_first:
         meta["windows_sha256"] = digest((out / "windows.bin").read_bytes())
     (out / "parity.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf8")
 

@@ -144,7 +144,7 @@ int main(int argc, char **argv) {
 #ifdef CROSSED
     if (!test || sscanf(argv[3],"%u",&block)!=1 || block>=16u) return 2;
 #ifdef ABC_GRID
-    uint32_t first=758001u+64u*block;
+    uint32_t first=ABC_GRID+64u*block;
 #elif defined(DEPTH)
     uint32_t first=756001u+64u*block;
 #else

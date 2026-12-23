@@ -17,8 +17,14 @@ SAMPLE = Struct("<BI4H")
 OFFSETS = (0, 1, 2, 64, 3, 60, 4, 56, 8, 52, 12, 48, 16)
 
 
-def grid(lot):
-    first = 758001 + 64 * (lot - 1)
+def first_seed(lot, meta):
+    first = meta["tests"][0]["seed"]
+    check(first - 64 * (lot - 1) in (758001, 760001), "ABC lot")
+    return first
+
+
+def grid(lot, meta):
+    first = first_seed(lot, meta)
     for n, (h, dose), d in product(range(first, first + 64), CASES, range(1, 33)):
         yield n, h + str(dose), d, (0 if h == "C" else 256) + dose + d
 
@@ -37,7 +43,7 @@ def pack(args):
         "inputs",
     )
     traces = {}
-    number = 758001 + (lot - 1) * 64
+    number = first_seed(lot, meta)
     for z in meta["tests"]:
         n, h, b, d = (z[k] for k in ("seed", "history", "dose", "delay"))
         trace = (base / f"{n}-{h}-{b}-{d}.bin").read_bytes()
@@ -51,7 +57,7 @@ def pack(args):
     )
     buf = bytearray()
     offset = checked = 0
-    for n, case, d, length in grid(lot):
+    for n, case, d, length in grid(lot, meta):
         hist = windows[offset : offset + 520]
         offset += len(hist)
         buf.extend(hist)

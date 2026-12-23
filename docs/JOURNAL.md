@@ -1,5 +1,9 @@
 # Journal de recherche
 
+## Réplication de la concentration P4 au tick 22
+
+[Préenregistrement 2430408](reports/ABC22_PROTOCOL.md) puis [résultats et archives](reports/ABC22.md). Les 205 paires résiduelles sur les graines 760001 à 761024 sont toutes en P4 au tick 22 des deux côtés. Les délais diffèrent pour 55 paires. L'extraction indépendante retrouve chaque paire. Le mécanisme de cette concentration reste ouvert.
+
 ## Comparaison des lectures A, B et C
 
 [Préenregistrement 4483050](reports/ABC_PROTOCOL.md) puis [résultats et archives](reports/ABC.md). Sur 1 024 nouvelles graines, A laisse 2 015 cibles ambiguës, B 5 667 et C 3 894. A distingue tous les négatifs C14 des positifs observés. Les 32 tables gelées produisent toujours 2 301 fausses alertes communes C14. Sur leurs 81 omissions communes, trois restent ambiguës en réunissant les lectures. Les 217 paires résiduelles se concentrent en P4 au tick 22, observation exploratoire.

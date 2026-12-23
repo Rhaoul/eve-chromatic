@@ -10,7 +10,7 @@ from pathlib import Path
 
 from cell_stability_summary import save
 from crossed import archive, SHA
-from abc_pack import SAMPLE, grid
+from abc_pack import SAMPLE, grid, first_seed
 from time_space import check, digest, rules
 
 from depth_summary import target, ALL
@@ -24,7 +24,7 @@ def read_block(root, i, meta):
         meta["tables_sha256"] == SHA and meta["packed_sha256"] == digest(data), "digest"
     )
     offset = 0
-    for n, case, d, length in grid(i):
+    for n, case, d, length in grid(i, meta):
         stop = offset + 520
         end = stop + 32 * SAMPLE.size
         yield n, case, d, data[offset:stop], SAMPLE.iter_unpack(data[stop:end])
@@ -205,6 +205,13 @@ if __name__ == "__main__":
     out.mkdir(exist_ok=True, parents=True)
     metadata = json.loads((root / "parity.json").read_text())
     check(len(metadata) == 16, "lots")
+    check(
+        all(
+            first_seed(i, m) == first_seed(1, metadata[0]) + 64 * (i - 1)
+            for i, m in enumerate(metadata, 1)
+        ),
+        "mixed campaigns",
+    )
     jobs = [(root, i, m) for i, m in enumerate(metadata, 1)]
     totals, rows = Counter(), []
     with ProcessPoolExecutor(5) as pool:

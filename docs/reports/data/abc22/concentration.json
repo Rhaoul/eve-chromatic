@@ -1,0 +1,39 @@
+{
+  "first": 760001,
+  "all_pairs": {
+    "pairs": 205,
+    "inside": 205,
+    "outside": 0,
+    "positives": 190,
+    "negatives": 170,
+    "same_delay": 150,
+    "verdict": "exclusive",
+    "locations": [
+      [
+        "P4",
+        22,
+        "P4",
+        22,
+        205
+      ]
+    ]
+  },
+  "other_seed": {
+    "pairs": 205,
+    "inside": 205,
+    "outside": 0,
+    "positives": 190,
+    "negatives": 170,
+    "same_delay": 150,
+    "verdict": "exclusive",
+    "locations": [
+      [
+        "P4",
+        22,
+        "P4",
+        22,
+        205
+      ]
+    ]
+  }
+}

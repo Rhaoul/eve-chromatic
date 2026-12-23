@@ -25,11 +25,11 @@ def archive():
     return bytes(data)
 
 
-def main(root, depth=False, abc=False):
+def main(root, depth=False, abc_first=None):
     verify()
     frozen = archive()
     root.mkdir(parents=True)
-    compile_test(root, STABLE_CODES, crossed=True, depth=depth, abc=abc)
+    compile_test(root, STABLE_CODES, crossed=True, depth=depth, abc_first=abc_first)
     with ProcessPoolExecutor(6 if depth else 8) as pool:
         jobs = {}
         for i in range(16):
@@ -38,9 +38,9 @@ def main(root, depth=False, abc=False):
             for exe in ("test.exe", "recovery.exe"):
                 shutil.copyfile(root / exe, out / exe)
             (out / "frozen.bin").write_bytes(frozen)
-            jobs[pool.submit(stage, out, False, STABLE_CODES, i, True, depth, abc)] = (
-                out
-            )
+            jobs[
+                pool.submit(stage, out, False, STABLE_CODES, i, True, depth, abc_first)
+            ] = out
         for job in as_completed(jobs):
             job.result()
             out = jobs[job]
@@ -50,5 +50,10 @@ def main(root, depth=False, abc=False):
 
 
 if __name__ == "__main__":
-    check(sys.argv[2:] in ([], ["--depth"], ["--abc"]), "expected [--depth|--abc]")
-    main(Path(sys.argv[1]), sys.argv[2:] == ["--depth"], sys.argv[2:] == ["--abc"])
+    starts = {"--abc": 758001, "--abc22": 760001}
+    mode = sys.argv[2] if len(sys.argv) > 2 else ""
+    check(
+        len(sys.argv) <= 3 and mode in ("", "--depth", *starts),
+        "expected [--depth|--abc|--abc22]",
+    )
+    main(Path(sys.argv[1]), mode == "--depth", starts.get(mode))
