@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## P4 · demande, réserve et capacité de stockage
+
+[Préenregistrement](reports/P4_DEMAND_PROTOCOL.md) et [résultats](reports/P4_DEMAND.md).
+La réserve réduit certaines absorptions positives sans jamais les annuler.
+Les 3 048 extinctions surviennent sans demande, avec une réserve pleine.
+La place disponible ne limite aucune absorption sur cette grille.
+
 ## P4 · bilan énergétique de 0, 1 et 15
 
 [Protocole](reports/P4_BUDGET_PROTOCOL.md) et [résultats](reports/P4_BUDGET.md).

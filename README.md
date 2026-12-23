@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Demande et absorption P4](docs/reports/P4_DEMAND.md). La réserve est pleine aux 3 048 extinctions. Quatre ticks sans demande apparaissent aussi chez les 1 048 survivantes.
+
 - [Bilan énergétique P4 depuis le départ à froid](docs/reports/P4_BUDGET.md). Les cellules 1 et 15 prennent 92 à 94 unités d’avance par économie d’activité pendant la préparation. L’absorption creuse ensuite l’écart jusqu’à l’extinction de 0.
 
 - [Invariant de réflexion P4](docs/reports/P4_MIRROR.md). La symétrie fixe les poids en 0 et 8 à 32. Le minimum d’énergie hors axe atteint 126 sur 128 nouvelles graines. Son origine reste ouverte.
