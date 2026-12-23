@@ -1,5 +1,9 @@
 # Journal de recherche
 
+## Frontière 53 → 54 sur toute la grille P4
+
+[Préenregistrement 47af6f7](reports/P4_GRID_PROTOCOL.md) puis [résultats et archives](reports/P4_GRID.md). Sur 1 024 nouvelles graines et 32 délais, la frontière évite 8 613 extinctions sur 32 768 essais. Les succès coïncident avec le profil local fixé avant acquisition. Dans 2 026 autres essais, le signal passe aussi de 0 à 1 mais la cellule survit dans les deux bras.
+
 ## P4 à état fixé au tick 22
 
 [Préenregistrement 360157b](reports/ABC22_FIXED_PROTOCOL.md) puis [résultats et relevés](reports/ABC22_FIXED.md). Pour les 360 états intacts, 52 et 53 conduisent à l'extinction au tick 23. Avec 54 et 55, le signal de 1 au tick 22 permet l'absorption de 4 unités au tick suivant. Aucune extinction jusqu'à 512. Portée limitée aux états sélectionnés des 205 paires.

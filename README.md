@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Frontière 53 → 54 sur P4 sans sélection](docs/reports/P4_GRID.md). Sur 32 768 essais indépendants de la sélection initiale, les 8 613 extinctions évitées correspondent exactement au profil local préenregistré.
+
 - [Intervention à état fixé au tick 22](docs/reports/ABC22_FIXED.md). Pour les 360 états P4 sélectionnés, passer de (53,53) à (54,54) préserve une unité de signal et évite l’extinction jusqu'à 512.
 
 - [Signaux voisins avec et sans impulsion](docs/reports/ABC22_TAPE.md). Dans les 205 paires P4 sélectionnées, les signaux sans impulsion donnent une diffusion de 27 chez les positifs et 26 chez les négatifs, à receveur intact fixé.
