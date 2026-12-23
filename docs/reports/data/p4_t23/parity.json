@@ -1,0 +1,24 @@
+{
+  "source_sha256": "f76a2824b23ba5e022df4a2e2016e7df5993bbef0b3eaee0fd6c625f07744b8a",
+  "native_sha256": "fd5869f92faf25914e587cc4b729302e345ba1afbc17311e888e6d8e689d5fab",
+  "tests": [
+    {
+      "seed": 762104,
+      "history": "P",
+      "dose": 4,
+      "delay": 10,
+      "death": 23,
+      "ticks": 774,
+      "sha256": "2e31a1d8efbbb7c3bbea697a904be620b05037ed7bf49adce621474052b5579e"
+    },
+    {
+      "seed": 762873,
+      "history": "P",
+      "dose": 4,
+      "delay": 10,
+      "death": 23,
+      "ticks": 774,
+      "sha256": "27a702c8e93d7ce107e5783412a51a8c269b4018d92e0ad478cd77be6eac5886"
+    }
+  ]
+}

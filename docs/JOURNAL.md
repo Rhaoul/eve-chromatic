@@ -1,5 +1,9 @@
 # Journal de recherche
 
+## P4 · les deux exceptions au tick 23
+
+[Préenregistrement fd8a0f1](reports/P4_T23_PROTOCOL.md) puis [résultats et traces](reports/P4_T23.md). Pour 762104 et 762873 au délai 10, le témoin (49,49) reproduit l'extinction à 24. Avec (50,50) à 23 seulement, le signal atteint 1 puis la cellule absorbe quatre unités à 24 et reste active à 512. Portée limitée à ces deux états.
+
 ## Croisement énergie et signaux à état fixé
 
 [Préenregistrement eb4d25c](reports/P4_ENERGY_PROTOCOL.md) puis [résultats et archives](reports/P4_ENERGY.md). Sur 8 776 états P4, l'hypothèse stricte échoue deux fois. Avec 5 unités d'énergie et (53,53), les graines 762104 et 762873 au délai 10 ne retrouvent aucun signal au tick 23 et s'éteignent à 24. Avec (54,54), aucune extinction aux deux niveaux d'énergie jusqu'à 512.
