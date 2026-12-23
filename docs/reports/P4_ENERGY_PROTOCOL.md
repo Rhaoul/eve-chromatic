@@ -1,19 +1,45 @@
-# P4 · énergie et signaux à état fixé · préenregistrement
+# P4 · bilan énergétique des cellules 0, 1 et 15, préenregistrement
 
-Branche `exp/extinction-cellulaire`, base `f3695f8`. Une unité d'énergie supplémentaire suffit-elle à supprimer la dépendance de la survie à la frontière 53 → 54 au tick 22 ?
+Base `9f8fb74`, suite de [P4_MIRROR](P4_MIRROR.md). L’avance énergétique
+des voisines est-elle déjà acquise au terme de la préparation ou se
+construit-elle surtout pendant l’épuisement de 0 ?
 
-## Cohorte et intervention
+## Grille et découpage
 
-Reprendre la [grille P4](P4_GRID.md) archivée (SHA-256 décompressé `643096148223b389f23985a1b78663d6240299cc042e86362bca1f1f31575a67`). Sélection uniquement avant intervention, signal 0, charge 105 à 107, énergie 4 ou 5, poids gauche 32, ressource 64, entrée directe nulle à 22. Conserver chaque couple graine et délai, dans l'ordre initial, y compris les répétitions. Attendus d'après le relevé précédent, 8 613 observations à 4 et 163 à 5. Aucune sélection par issue, aucune nouvelle graine.
+128 nouvelles graines 769001 à 769128. Départ à froid, préparation P4
+comptée une fois par graine. Découper les mises à jour absolues en
+1–244 (avant la première entrée en 0), 245–256 (train reçu), 257
+(interruption), 258–260 (début de la dose reçue). Relever aussi le total
+1–260. Le dernier appui est reçu au tick relatif 1. Depuis cet état,
+32 délais d’une impulsion unique (reçue à d+1), boucle N intacte,
+ticks relatifs 1–23, 24–512 et total 1–512. Garder les extinctions et
+les préfixes partagés. Aucune intervention sur les états ou les lectures.
 
-Restaurer N après 256 + 4 + 21 mises à jour pour chacun des quatre bras. Fixer seulement l'énergie de la cellule 0 à 4 ou 5 avant la mise à jour relative 22, sans compenser dans la ressource. Croiser cette intervention avec ses lectures (53,53) ou (54,54) pendant cette seule mise à jour. Aucun maintien de l'énergie imposée. Laisser évoluer naturellement dès 23. Suivre tous les bras jusqu'à 512 inclus même après extinction (premier tick où énergie et signal sont simultanément nuls, zéro comme date si absente à 512).
+## Mesures et prévisions
 
-## Critères
+Pour chaque cellule et chaque tick, enregistrer absorption U, coût basal
+B, coût d’activité A et énergie finale E. Vérifier E’ = E + U − B − A.
+Publier les sommes par fenêtre, cellule et essai, les énergies initiales
+et finales et les écarts appariés. Pour D = E1 − E0, décomposer la variation
+en U1 − U0, B0 − B1 et A0 − A1. Contrôler 15 séparément. Prévoir égalité
+exacte des deux voisines à chaque tick. Rapporter les exceptions.
 
-Hypothèse stricte par observation, extinction en (4,53) et aucune extinction dans les trois autres bras. Toute exception sera comptée et identifiée. Rapporter les quatre dates, les profils d'issue, les contrastes appariés de signal à chaque énergie et d'énergie à chaque signal, globalement et par énergie d'origine. Distinguer les résultats déjà mesurés des deux interventions à énergie modifiée par état.
+Prévisions réfutables : D strictement positif à 260 pour chaque graine,
+économie d’activité cumulée supérieure au gain d’absorption cumulé
+en préparation (comparaison des contributions signées sur les 128 graines).
+Pour chaque extinction de 0 (premier zéro simultané du signal et de
+l’énergie), arrêter aussi un bilan au tick d’extinction inclus. Prévoir
+D à 260 supérieur à la variation de D entre 260 et l’extinction dans
+la majorité stricte de ces essais. Compter gains, égalités et pertes
+face à ce critère. En l’absence d’extinctions, laisser ce test indécis.
+Distinguer les trajectoires avec et sans extinction à 512, notamment
+au tick 23. Ces groupes sont descriptifs. Les coûts après extinction
+ne renseignent pas sur son déclenchement.
 
-Relever signal, énergie et absorption aux ticks 22, 23 et 24, première absorption à partir de 22, signal et énergie à 512. À énergie 5, comparer aussi les 148 octets des deux bras à 512 pour distinguer même survie et même état final. Aucune extrapolation au-delà de 512.
+## Contrôles
 
-## Témoins
-
-Exiger deux flux C99 identiques. Vérifier les 148 octets de départ et N contre l'archive, l'identité des 147 autres octets après fixation, les mesures communes des bras à énergie d'origine et les transitions locales 22 et 23 par calcul entier. Vérifier chaque trajectoire par rejeu depuis la fin de la préparation, en appliquant l'intervention au même instant. PyBoy à phase fixe sur N et état de départ pour la première observation de chaque énergie d'origine dans chaque lot représenté. Arrêter sur divergence des contrôles. Banc hôte uniquement, sans changement du noyau, de la ROM, de l'oubli ou des seuils.
+Deux flux C99 identiques, préparation et référence N historiques,
+recomptage des bilans depuis les traces, contrôle PyBoy à phase fixe
+des graines 769001, 769033, 769065 et 769097 aux délais 1, 10, 22 et 32.
+Suspendre l’interprétation si un contrôle échoue. Banc seul, noyau,
+ROM, oubli et seuils inchangés.
