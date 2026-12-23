@@ -1,5 +1,9 @@
 # Journal de recherche
 
+## P4 · échange réciproque des poids voisins
+
+[Préenregistrement eee0fd4](reports/P4_WEIGHTS_PROTOCOL.md) puis [huit issues et traces](reports/P4_WEIGHTS.md). Après 19, les deux combinaisons mixtes de poids produisent 51 et 52 au tick 23, dans les deux ordres. La diffusion entière reste à 25 et la cellule 0 s'éteint à 24. Seule la combinaison des deux poids de 203 permet la survie à 512 sur ce cas.
+
 ## P4 · divergence entre 203 et 204 à état fixé
 
 [Préenregistrement d50f9db](reports/P4_203_PROTOCOL.md) puis [chronologie et traces](reports/P4_203.md). Graine 764001, délai 1, intervention au tick 16. À 19, seuls les poids des cellules 1 et 15 diffèrent. Les voisins produisent ensuite 52 contre 51. À 24, le bras 203 absorbe quatre unités et le bras 204 s'éteint. Les deux bras ont dépensé autant d'énergie jusque-là.

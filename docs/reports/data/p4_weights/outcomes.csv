@@ -1,0 +1,9 @@
+receiver,swap,left_cell_weight,right_cell_weight,death,alive512,inverted,donor_outcome,donor_trace,first_left,first_right,first_diffusion,first_signal,first_uptake,first_energy,x512,energy512
+203,control,34,30,0,1,0,0,0,,,,,,,67,123
+203,G,33,30,24,0,1,1,0,21,26,21,23,24,24,0,0
+203,D,34,31,24,0,1,1,0,26,21,21,23,24,24,0,0
+203,GD,33,31,24,0,1,1,1,21,21,21,23,24,24,0,0
+204,control,33,31,24,0,0,0,0,,,,,,,0,0
+204,G,34,31,24,0,0,0,0,21,,,,,,0,0
+204,D,33,30,24,0,0,0,0,,21,,,,,0,0
+204,GD,34,30,0,1,1,1,1,21,21,21,23,24,24,67,123
