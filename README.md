@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Somme 104 et poids naturellement asymétriques](docs/reports/P4_ASYM.md). Au tick 23, changer le côté qui reçoit 53 modifie le signal dans 14 846 observations asymétriques sur 28 414. Aucune date d'extinction ne change.
+
 - [Compensation à somme 104 au tick 23](docs/reports/P4_SUM104.md). Pour chacun des quatre états testés, (53,51), (51,53) et (52,52) donnent des trajectoires identiques jusqu'à 512.
 
 - [Échange des poids voisins après le tick 19](docs/reports/P4_WEIGHTS.md). Pour la graine 764001 au délai 1, une seule copie suffit à faire perdre la survie à 203. Les deux sont nécessaires pour sauver 204.

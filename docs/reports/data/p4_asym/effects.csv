@@ -1,0 +1,9 @@
+group,arm,total,lower_signal,higher_signal,diverged_vs_B,equal512_vs_B,dead,prevented,induced,dead0,prevented0,induced0
+asym,L,28414,7423,0,7423,25230,0,0,0,21028,0,0
+asym,R,28414,7423,0,7423,25230,0,0,0,21028,0,0
+asym,B,28414,0,0,0,28414,0,0,0,21028,0,0
+asym,heavy,28414,0,0,0,28414,0,0,0,21028,0,0
+asym,light,28414,14846,0,14846,22046,0,0,0,21028,0,0
+balanced,L,4354,0,0,0,4354,1514,0,0,3196,0,0
+balanced,R,4354,0,0,0,4354,1514,0,0,3196,0,0
+balanced,B,4354,0,0,0,4354,1514,0,0,3196,0,0

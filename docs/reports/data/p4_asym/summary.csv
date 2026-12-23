@@ -1,0 +1,9 @@
+group,subset,total,seeds,states,state_cells,different_formula,different_diff,different_x,different_death,different_survival,different_death0,identical,equal512,same_cell512,diverged_then_equal,diverged_LR,equal512_LR,diverged_LB,equal512_LB,diverged_RB,equal512_RB
+asym,all,28414,64,1472,20386,14846,14846,14846,0,0,0,13568,22046,24742,8478,14846,22046,7423,25230,7423,25230
+asym,even,14846,64,1462,10508,14846,14846,14846,0,0,0,0,8478,11174,8478,14846,8478,7423,11662,7423,11662
+asym,odd,13568,64,1452,9878,0,0,0,0,0,0,13568,13568,13568,0,0,13568,0,13568,0,13568
+asym,profile,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+balanced,all,4354,64,1472,3166,0,0,0,0,0,0,4354,4354,4354,0,0,4354,0,4354,0,4354
+balanced,even,3060,64,1422,2187,0,0,0,0,0,0,3060,3060,3060,0,0,3060,0,3060,0,3060
+balanced,odd,1294,64,836,979,0,0,0,0,0,0,1294,1294,1294,0,0,1294,0,1294,0,1294
+balanced,profile,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

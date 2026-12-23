@@ -1,5 +1,9 @@
 # Journal de recherche
 
+## P4 · somme 104 sous asymétrie naturelle
+
+[Préenregistrement 7b333a2](reports/P4_ASYM_PROTOCOL.md) puis [résultats et archives](reports/P4_ASYM.md). Dès les poids 31 et 33, l'orientation de 53 change le signal si le signal initial est pair. Les trois trajectoires restent identiques pour les signaux impairs. Les 28 414 observations asymétriques concernent des cellules déjà survivantes. Le profil de faible énergie recherché est absent.
+
 ## P4 · compensation à somme 104
 
 [Préenregistrement 17ea947](reports/P4_SUM104_PROTOCOL.md) puis [résultats et traces](reports/P4_SUM104.md). À 23, sous pondération équilibrée, les trois lectures de somme 104 réactivent le signal et donnent des trajectoires identiques à état fixé. Trois des quatre témoins s'éteignent à 24. Les états complets issus des quatre histoires restent distincts à 512.
