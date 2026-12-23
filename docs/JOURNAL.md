@@ -1,5 +1,9 @@
 # Journal de recherche
 
+## P4 · divergence entre 203 et 204 à état fixé
+
+[Préenregistrement d50f9db](reports/P4_203_PROTOCOL.md) puis [chronologie et traces](reports/P4_203.md). Graine 764001, délai 1, intervention au tick 16. À 19, seuls les poids des cellules 1 et 15 diffèrent. Les voisins produisent ensuite 52 contre 51. À 24, le bras 203 absorbe quatre unités et le bras 204 s'éteint. Les deux bras ont dépensé autant d'énergie jusque-là.
+
 ## P4 · déplacement de la frontière de récupération
 
 [Préenregistrement 87129b1](reports/P4_MOBILE_PROTOCOL.md) puis [résultats, figure et archives](reports/P4_MOBILE.md). Sur les 6 136 transitions du sous-groupe fixé, le minimum de réactivation baisse toujours de quatre unités. Celui de survie baisse de quatre dans 5 882 cas et davantage dans les 254 autres. Le balayage exhaustif retrouve 1 205 observations menacées avec perte de survie à amplitude supérieure. Au tick 23, les 1 143 trajectoires intactes encore menacées sont déjà à leur mise à jour fatale.
