@@ -1,5 +1,9 @@
 # Journal de recherche
 
+## Boucle intacte et bande sans impulsion au tick 22
+
+[Préenregistrement 26cbae8](reports/ABC22_TAPE_PROTOCOL.md) puis [résultats et relevés](reports/ABC22_TAPE.md). La bande distingue les 205 paires ABC22 sur les deux côtés, avec un écart de diffusion de +1 dans chaque paire. Une hausse de diffusion entre boucle intacte et bande se produit aussi chez 164 des 170 négatifs. Le rôle causal de la frontière observée reste à tester à état fixé.
+
 ## Réplication de la concentration P4 au tick 22
 
 [Préenregistrement 2430408](reports/ABC22_PROTOCOL.md) puis [résultats et archives](reports/ABC22.md). Les 205 paires résiduelles sur les graines 760001 à 761024 sont toutes en P4 au tick 22 des deux côtés. Les délais diffèrent pour 55 paires. L'extraction indépendante retrouve chaque paire. Le mécanisme de cette concentration reste ouvert.

@@ -1,0 +1,38 @@
+{
+  "negative": {
+    "total": 170,
+    "changes": {
+      "none": 1,
+      "left": 0,
+      "right": 0,
+      "both": 169
+    },
+    "diffusion_changes": 164,
+    "unresolved": 0,
+    "unresolved_diffusion": 0
+  },
+  "positive": {
+    "total": 190,
+    "changes": {
+      "none": 0,
+      "left": 0,
+      "right": 0,
+      "both": 190
+    },
+    "diffusion_changes": 190,
+    "unresolved": 0,
+    "unresolved_diffusion": 0
+  },
+  "pairs": {
+    "total": 205,
+    "changes": {
+      "none": 0,
+      "left": 0,
+      "right": 0,
+      "both": 205
+    },
+    "diffusion_positive_higher": 205,
+    "diffusion_negative_higher": 0,
+    "diffusion_equal": 0
+  }
+}
