@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## P4 · bilan énergétique de 0, 1 et 15
+
+[Protocole](reports/P4_BUDGET_PROTOCOL.md) et [résultats](reports/P4_BUDGET.md).
+L’écart apparaît à la première entrée reçue en 0 au tick 245. Dans les
+3 023 extinctions, l’avance acquise avant la fin de la préparation
+dépasse l’écart supplémentaire jusqu’à l’extinction.
+
 ## P4 · portée de la symétrie de l’anneau
 
 [Protocole](reports/P4_MIRROR_PROTOCOL.md) et [démonstration avec mesures](reports/P4_MIRROR.md).

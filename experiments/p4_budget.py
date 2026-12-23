@@ -1,0 +1,73 @@
+"""Run and recount the P4 energy ledger."""
+
+import json
+import lzma
+import subprocess
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from itertools import product
+from pathlib import Path
+
+from time_space import STABLE_CODES, check, compile_test, digest, parity, verify
+
+FIRST = 769001
+SEEDS = range(FIRST, FIRST + 128)
+TESTS = list(product(SEEDS[::32], (1, 10, 22, 32)))
+
+
+def collect(root):
+    verify()
+    root.mkdir(parents=True)
+    compile_test(root, STABLE_CODES, crossed=True, abc_first=FIRST)
+    exe = root / "census.exe"
+    subprocess.run(
+        [
+            "gcc",
+            "-std=c99",
+            "-Wall",
+            "-Wextra",
+            "-pedantic",
+            "-Werror",
+            "-O2",
+            "-I",
+            root,
+            "-I",
+            "experiments",
+            "experiments/p4_budget.c",
+            "-o",
+            exe,
+        ],
+        check=True,
+    )
+    raw = subprocess.check_output([exe])
+    check(raw == subprocess.check_output([exe]), "repeat")
+    raw = raw.replace(b"\r\n", b"\n")
+    jobs = {}
+    for line in raw.splitlines():
+        if line.startswith(b"T,"):
+            _, n, d, death, data = line.split(b",")
+            jobs[root, int(n), "P", 4, int(d), int(death)] = bytes.fromhex(
+                data.decode()
+            )
+    check([(j[1], j[4]) for j in jobs] == TESTS, "controls")
+    with ProcessPoolExecutor(4) as pool:
+        tests = list(pool.map(parity, jobs))
+    for job, z in zip(jobs, tests, strict=True):
+        _, n, _, _, d, _ = job
+        data = (root / f"{n}-P-4-{d}.bin").read_bytes()
+        check(
+            digest(data) == z["sha256"] and data[-515 * 148 : -2 * 148] == jobs[job],
+            "SM83",
+        )
+    verify()
+    out = root / "analysis"
+    out.mkdir()
+    (out / "scan.txt.xz").write_bytes(lzma.compress(raw, preset=1))
+    (out / "parity.json").write_text(
+        json.dumps(dict(sha256=digest(raw), tests=tests), indent=2) + "\n"
+    )
+    return out
+
+
+if __name__ == "__main__":
+    collect(Path(sys.argv[1]))
