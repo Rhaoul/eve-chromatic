@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Poids 31, 32 et 33 sur quatre états critiques](docs/reports/P4_CROSS104.md). À somme 104, les huit extinctions surviennent quand 53 arrive du côté de poids 31. Les 28 autres essais survivent jusqu’à 512.
+
 - [Somme 104 et poids naturellement asymétriques](docs/reports/P4_ASYM.md). Au tick 23, changer le côté qui reçoit 53 modifie le signal dans 14 846 observations asymétriques sur 28 414. Aucune date d'extinction ne change.
 
 - [Compensation à somme 104 au tick 23](docs/reports/P4_SUM104.md). Pour chacun des quatre états testés, (53,51), (51,53) et (52,52) donnent des trajectoires identiques jusqu'à 512.

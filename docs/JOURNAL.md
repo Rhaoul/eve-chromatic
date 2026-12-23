@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## P4 · poids du récepteur au tick 23
+
+[Protocole](reports/P4_CROSS104_PROTOCOL.md) puis [résultats](reports/P4_CROSS104.md).
+Dans les quatre états critiques, inverser les lectures 53 et 51 inverse
+l’issue à poids gauche 31 ou 33. Les douze témoins à 32 reproduisent
+l’archive. La fréquence naturelle de ces états reste inconnue.
+
 ## P4 · somme 104 sous asymétrie naturelle
 
 [Préenregistrement 7b333a2](reports/P4_ASYM_PROTOCOL.md) puis [résultats et archives](reports/P4_ASYM.md). Dès les poids 31 et 33, l'orientation de 53 change le signal si le signal initial est pair. Les trois trajectoires restent identiques pour les signaux impairs. Les 28 414 observations asymétriques concernent des cellules déjà survivantes. Le profil de faible énergie recherché est absent.
