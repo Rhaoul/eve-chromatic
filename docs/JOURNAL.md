@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## P4 · portée de la symétrie de l’anneau
+
+[Protocole](reports/P4_MIRROR_PROTOCOL.md) et [démonstration avec mesures](reports/P4_MIRROR.md).
+Aucun écart sur 2 130 560 états. La réflexion impose des poids équilibrés
+en 0 et 8 mais autorise logiquement une paire à faible énergie hors axe.
+Les 3 862 observations à énergie 3 ou 4 se limitent à la cellule 0.
+
 ## P4 · recherche passive du profil critique
 
 [Préenregistrement](reports/P4_NATURAL104_PROTOCOL.md) puis [résultats](reports/P4_NATURAL104.md).

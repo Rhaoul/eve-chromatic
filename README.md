@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Invariant de réflexion P4](docs/reports/P4_MIRROR.md). La symétrie fixe les poids en 0 et 8 à 32. Le minimum d’énergie hors axe atteint 126 sur 128 nouvelles graines. Son origine reste ouverte.
+
 - [Recherche passive sur 128 nouvelles graines P4](docs/reports/P4_NATURAL104.md). Les 3 827 observations à 3 ou 4 unités d’énergie concernent la cellule 0, toujours à poids 32. Aucun croisement critique naturel observé.
 
 - [Poids 31, 32 et 33 sur quatre états critiques](docs/reports/P4_CROSS104.md). À somme 104, les huit extinctions surviennent quand 53 arrive du côté de poids 31. Les 28 autres essais survivent jusqu’à 512.
