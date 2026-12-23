@@ -1,0 +1,5 @@
+group,total,seeds,no_R,R_min,R_max,no_A,same_finite,different,reversal,transient_rows,silent_rows,transient_arms,silent_arms,deaths
+risk,20664,128,3062,54,254,3061,17093,510,1205,1383,0,80528,0,2000978
+post,10674,128,1399,54,254,1398,8766,510,1194,1372,0,80418,0,1046134
+prior,13007,128,13007,,,13007,0,0,0,0,0,0,0,3329792
+censored,11385,128,0,0,52,0,877,10508,0,0,10508,0,530062,7930

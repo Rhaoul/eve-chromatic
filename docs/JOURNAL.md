@@ -1,5 +1,9 @@
 # Journal de recherche
 
+## P4 · déplacement de la frontière de récupération
+
+[Préenregistrement 87129b1](reports/P4_MOBILE_PROTOCOL.md) puis [résultats, figure et archives](reports/P4_MOBILE.md). Sur les 6 136 transitions du sous-groupe fixé, le minimum de réactivation baisse toujours de quatre unités. Celui de survie baisse de quatre dans 5 882 cas et davantage dans les 254 autres. Le balayage exhaustif retrouve 1 205 observations menacées avec perte de survie à amplitude supérieure. Au tick 23, les 1 143 trajectoires intactes encore menacées sont déjà à leur mise à jour fatale.
+
 ## P4 · les deux exceptions au tick 23
 
 [Préenregistrement fd8a0f1](reports/P4_T23_PROTOCOL.md) puis [résultats et traces](reports/P4_T23.md). Pour 762104 et 762873 au délai 10, le témoin (49,49) reproduit l'extinction à 24. Avec (50,50) à 23 seulement, le signal atteint 1 puis la cellule absorbe quatre unités à 24 et reste active à 512. Portée limitée à ces deux états.

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 790" font-family="Arial,sans-serif" fill="#192d3e">
+<title>Survie selon les lectures imposées au cours de deux trajectoires P4</title>
+<rect width="1080" height="790" fill="#f8fafc"/>
+<text x="36" y="43" font-size="26" font-weight="700">P4   /   Graine 764001</text>
+<text x="36" y="75" font-size="18" font-weight="400">Chaque ligne repart de la trajectoire intacte. Une seule lecture symétrique est imposée.</text>
+<rect x="36" y="97" width="16" height="16" fill="#dae3eb"/>
+<text x="60" y="111" font-size="17" font-weight="400">Extinction</text>
+<rect x="235" y="97" width="16" height="16" fill="#08786f"/>
+<text x="259" y="111" font-size="17" font-weight="400">Survie à 512</text>
+<rect x="469" y="97" width="16" height="16" fill="#bc470c"/>
+<text x="493" y="111" font-size="17" font-weight="400">Premier signal positif (A)</text>
+<text x="804" y="111" font-size="17" font-weight="400">R = première survie</text>
+<text x="36" y="157" font-size="20" font-weight="700">Délai 1   ·   extinction naturelle au tick 20</text>
+<text x="36" y="191" font-size="15" font-weight="700">Tick</text>
+<text x="94" y="191" font-size="15" font-weight="700">Charge</text>
+<text x="180" y="191" font-size="15" font-weight="700">Énergie</text>
+<text x="1001" y="191" font-size="15" font-weight="700">R</text>
+<text x="275.0" y="191" font-size="15" font-weight="400">0</text>
+<text x="361.4" y="191" font-size="15" font-weight="400">32</text>
+<text x="447.8" y="191" font-size="15" font-weight="400">64</text>
+<text x="534.2" y="191" font-size="15" font-weight="400">96</text>
+<text x="620.6" y="191" font-size="15" font-weight="400">128</text>
+<text x="707.0" y="191" font-size="15" font-weight="400">160</text>
+<text x="793.4000000000001" y="191" font-size="15" font-weight="400">192</text>
+<text x="879.8000000000001" y="191" font-size="15" font-weight="400">224</text>
+<text x="963.5" y="191" font-size="15" font-weight="400">255</text>
+<text x="36" y="222" font-size="17" font-weight="400">16</text>
+<text x="98" y="222" font-size="17" font-weight="400">151</text>
+<text x="196" y="222" font-size="17" font-weight="400">10</text>
+<text x="1000" y="222" font-size="17" font-weight="400">196</text>
+<rect x="282" y="205" width="691.2" height="21" fill="#dae3eb"/>
+<rect x="811.2" y="205" width="21.6" height="21" fill="#08786f"/>
+<rect x="962.4000000000001" y="205" width="10.8" height="21" fill="#08786f"/>
+<rect x="480.8" y="202" width="3" height="27" fill="#bc470c"/>
+<text x="36" y="256" font-size="17" font-weight="400">17</text>
+<text x="98" y="256" font-size="17" font-weight="400">143</text>
+<text x="196" y="256" font-size="17" font-weight="400">8</text>
+<text x="1000" y="256" font-size="17" font-weight="400">164</text>
+<rect x="282" y="239" width="691.2" height="21" fill="#dae3eb"/>
+<rect x="724.8" y="239" width="5.4" height="21" fill="#08786f"/>
+<rect x="735.6" y="239" width="54.0" height="21" fill="#08786f"/>
+<rect x="822.0" y="239" width="37.800000000000004" height="21" fill="#08786f"/>
+<rect x="865.2" y="239" width="108.0" height="21" fill="#08786f"/>
+<rect x="475.4" y="236" width="3" height="27" fill="#bc470c"/>
+<text x="36" y="290" font-size="17" font-weight="400">18</text>
+<text x="98" y="290" font-size="17" font-weight="400">135</text>
+<text x="196" y="290" font-size="17" font-weight="400">6</text>
+<text x="1000" y="290" font-size="17" font-weight="400">134</text>
+<rect x="282" y="273" width="691.2" height="21" fill="#dae3eb"/>
+<rect x="643.8" y="273" width="329.40000000000003" height="21" fill="#08786f"/>
+<rect x="464.6" y="270" width="3" height="27" fill="#bc470c"/>
+<text x="36" y="324" font-size="17" font-weight="400">19</text>
+<text x="98" y="324" font-size="17" font-weight="400">127</text>
+<text x="196" y="324" font-size="17" font-weight="400">4</text>
+<text x="1000" y="324" font-size="17" font-weight="400">106</text>
+<rect x="282" y="307" width="691.2" height="21" fill="#dae3eb"/>
+<rect x="568.2" y="307" width="405.0" height="21" fill="#08786f"/>
+<rect x="453.8" y="304" width="3" height="27" fill="#bc470c"/>
+<text x="36" y="358" font-size="17" font-weight="400">20</text>
+<text x="98" y="358" font-size="17" font-weight="400">119</text>
+<text x="196" y="358" font-size="17" font-weight="400">2</text>
+<text x="1000" y="358" font-size="17" font-weight="400">—</text>
+<rect x="282" y="341" width="691.2" height="21" fill="#dae3eb"/>
+<text x="36" y="435" font-size="20" font-weight="700">Délai 3   ·   extinction naturelle au tick 23</text>
+<text x="36" y="469" font-size="15" font-weight="700">Tick</text>
+<text x="94" y="469" font-size="15" font-weight="700">Charge</text>
+<text x="180" y="469" font-size="15" font-weight="700">Énergie</text>
+<text x="1001" y="469" font-size="15" font-weight="700">R</text>
+<text x="275.0" y="469" font-size="15" font-weight="400">0</text>
+<text x="361.4" y="469" font-size="15" font-weight="400">32</text>
+<text x="447.8" y="469" font-size="15" font-weight="400">64</text>
+<text x="534.2" y="469" font-size="15" font-weight="400">96</text>
+<text x="620.6" y="469" font-size="15" font-weight="400">128</text>
+<text x="707.0" y="469" font-size="15" font-weight="400">160</text>
+<text x="793.4000000000001" y="469" font-size="15" font-weight="400">192</text>
+<text x="879.8000000000001" y="469" font-size="15" font-weight="400">224</text>
+<text x="963.5" y="469" font-size="15" font-weight="400">255</text>
+<text x="36" y="500" font-size="17" font-weight="400">16</text>
+<text x="98" y="500" font-size="17" font-weight="400">153</text>
+<text x="196" y="500" font-size="17" font-weight="400">16</text>
+<text x="1000" y="500" font-size="17" font-weight="400">76</text>
+<rect x="282" y="483" width="691.2" height="21" fill="#dae3eb"/>
+<rect x="487.20000000000005" y="483" width="486.00000000000006" height="21" fill="#08786f"/>
+<rect x="486.20000000000005" y="480" width="3" height="27" fill="#bc470c"/>
+<text x="36" y="534" font-size="17" font-weight="400">17</text>
+<text x="98" y="534" font-size="17" font-weight="400">145</text>
+<text x="196" y="534" font-size="17" font-weight="400">14</text>
+<text x="1000" y="534" font-size="17" font-weight="400">72</text>
+<rect x="282" y="517" width="691.2" height="21" fill="#dae3eb"/>
+<rect x="476.4" y="517" width="496.8" height="21" fill="#08786f"/>
+<rect x="475.4" y="514" width="3" height="27" fill="#bc470c"/>
+<text x="36" y="568" font-size="17" font-weight="400">18</text>
+<text x="98" y="568" font-size="17" font-weight="400">137</text>
+<text x="196" y="568" font-size="17" font-weight="400">12</text>
+<text x="1000" y="568" font-size="17" font-weight="400">68</text>
+<rect x="282" y="551" width="691.2" height="21" fill="#dae3eb"/>
+<rect x="465.6" y="551" width="507.6" height="21" fill="#08786f"/>
+<rect x="464.6" y="548" width="3" height="27" fill="#bc470c"/>
+<text x="36" y="602" font-size="17" font-weight="400">19</text>
+<text x="98" y="602" font-size="17" font-weight="400">129</text>
+<text x="196" y="602" font-size="17" font-weight="400">10</text>
+<text x="1000" y="602" font-size="17" font-weight="400">64</text>
+<rect x="282" y="585" width="691.2" height="21" fill="#dae3eb"/>
+<rect x="454.8" y="585" width="518.4000000000001" height="21" fill="#08786f"/>
+<rect x="453.8" y="582" width="3" height="27" fill="#bc470c"/>
+<text x="36" y="636" font-size="17" font-weight="400">20</text>
+<text x="98" y="636" font-size="17" font-weight="400">121</text>
+<text x="196" y="636" font-size="17" font-weight="400">8</text>
+<text x="1000" y="636" font-size="17" font-weight="400">62</text>
+<rect x="282" y="619" width="691.2" height="21" fill="#dae3eb"/>
+<rect x="449.4" y="619" width="523.8000000000001" height="21" fill="#08786f"/>
+<rect x="448.4" y="616" width="3" height="27" fill="#bc470c"/>
+<text x="36" y="670" font-size="17" font-weight="400">21</text>
+<text x="98" y="670" font-size="17" font-weight="400">113</text>
+<text x="196" y="670" font-size="17" font-weight="400">6</text>
+<text x="1000" y="670" font-size="17" font-weight="400">58</text>
+<rect x="282" y="653" width="691.2" height="21" fill="#dae3eb"/>
+<rect x="438.6" y="653" width="534.6" height="21" fill="#08786f"/>
+<rect x="437.6" y="650" width="3" height="27" fill="#bc470c"/>
+<text x="36" y="704" font-size="17" font-weight="400">22</text>
+<text x="98" y="704" font-size="17" font-weight="400">105</text>
+<text x="196" y="704" font-size="17" font-weight="400">4</text>
+<text x="1000" y="704" font-size="17" font-weight="400">54</text>
+<rect x="282" y="687" width="691.2" height="21" fill="#dae3eb"/>
+<rect x="427.8" y="687" width="545.4000000000001" height="21" fill="#08786f"/>
+<rect x="426.8" y="684" width="3" height="27" fill="#bc470c"/>
+<text x="36" y="738" font-size="17" font-weight="400">23</text>
+<text x="98" y="738" font-size="17" font-weight="400">97</text>
+<text x="196" y="738" font-size="17" font-weight="400">2</text>
+<text x="1000" y="738" font-size="17" font-weight="400">—</text>
+<rect x="282" y="721" width="691.2" height="21" fill="#dae3eb"/>
+<text x="282" y="775" font-size="16" font-weight="400">Amplitude v imposée aux deux lectures, de 0 à 255</text>
+</svg>

@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Frontière mobile de récupération sur P4](docs/reports/P4_MOBILE.md). Sur 20 664 observations menacées, 1 205 perdent la survie à une amplitude supérieure après une première récupération. Le rapport distingue réactivation immédiate et survie à 512 ticks.
+
 - [P4 au tick 23](docs/reports/P4_T23.md). Sur les deux exceptions du croisement énergie et signaux, remplacer (49,49) par (50,50) pendant un tick rétablit l'absorption à 24 et évite l'extinction jusqu'à 512.
 
 - [Énergie et signaux au tick 22](docs/reports/P4_ENERGY.md). Avec (53,53), passer de 4 à 5 unités d'énergie évite 8 774 extinctions sur 8 776 états P4 sélectionnés. Les deux autres extinctions sont retardées d'un tick.
