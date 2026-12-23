@@ -1,5 +1,9 @@
 # Journal de recherche
 
+## Croisement énergie et signaux à état fixé
+
+[Préenregistrement eb4d25c](reports/P4_ENERGY_PROTOCOL.md) puis [résultats et archives](reports/P4_ENERGY.md). Sur 8 776 états P4, l'hypothèse stricte échoue deux fois. Avec 5 unités d'énergie et (53,53), les graines 762104 et 762873 au délai 10 ne retrouvent aucun signal au tick 23 et s'éteignent à 24. Avec (54,54), aucune extinction aux deux niveaux d'énergie jusqu'à 512.
+
 ## Frontière 53 → 54 sur toute la grille P4
 
 [Préenregistrement 47af6f7](reports/P4_GRID_PROTOCOL.md) puis [résultats et archives](reports/P4_GRID.md). Sur 1 024 nouvelles graines et 32 délais, la frontière évite 8 613 extinctions sur 32 768 essais. Les succès coïncident avec le profil local fixé avant acquisition. Dans 2 026 autres essais, le signal passe aussi de 0 à 1 mais la cellule survit dans les deux bras.

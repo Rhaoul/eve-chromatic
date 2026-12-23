@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Énergie et signaux au tick 22](docs/reports/P4_ENERGY.md). Avec (53,53), passer de 4 à 5 unités d'énergie évite 8 774 extinctions sur 8 776 états P4 sélectionnés. Les deux autres extinctions sont retardées d'un tick.
+
 - [Frontière 53 → 54 sur P4 sans sélection](docs/reports/P4_GRID.md). Sur 32 768 essais indépendants de la sélection initiale, les 8 613 extinctions évitées correspondent exactement au profil local préenregistré.
 
 - [Intervention à état fixé au tick 22](docs/reports/ABC22_FIXED.md). Pour les 360 états P4 sélectionnés, passer de (53,53) à (54,54) préserve une unité de signal et évite l’extinction jusqu'à 512.
