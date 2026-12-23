@@ -1,5 +1,9 @@
 # Journal de recherche
 
+## P4 · compensation à somme 104
+
+[Préenregistrement 17ea947](reports/P4_SUM104_PROTOCOL.md) puis [résultats et traces](reports/P4_SUM104.md). À 23, sous pondération équilibrée, les trois lectures de somme 104 réactivent le signal et donnent des trajectoires identiques à état fixé. Trois des quatre témoins s'éteignent à 24. Les états complets issus des quatre histoires restent distincts à 512.
+
 ## P4 · échange réciproque des poids voisins
 
 [Préenregistrement eee0fd4](reports/P4_WEIGHTS_PROTOCOL.md) puis [huit issues et traces](reports/P4_WEIGHTS.md). Après 19, les deux combinaisons mixtes de poids produisent 51 et 52 au tick 23, dans les deux ordres. La diffusion entière reste à 25 et la cellule 0 s'éteint à 24. Seule la combinaison des deux poids de 203 permet la survie à 512 sur ce cas.

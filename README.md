@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Compensation à somme 104 au tick 23](docs/reports/P4_SUM104.md). Pour chacun des quatre états testés, (53,51), (51,53) et (52,52) donnent des trajectoires identiques jusqu'à 512.
+
 - [Échange des poids voisins après le tick 19](docs/reports/P4_WEIGHTS.md). Pour la graine 764001 au délai 1, une seule copie suffit à faire perdre la survie à 203. Les deux sont nécessaires pour sauver 204.
 
 - [P4 · divergence entre 203 et 204](docs/reports/P4_203.md). Au tick 19, seuls les poids des deux voisins directs diffèrent encore. L'absorption et l'énergie de la cellule centrale divergent au tick 24.

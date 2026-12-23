@@ -1,0 +1,13 @@
+{
+  "source_sha256": "89bfdc92502a97dd7a47446be35e583632ed72b22e13063b3e29d821c7fd36e3",
+  "native_sha256": "1e8c1c0a15947396c2e975fcd4ffcee222c4ccbea513dfef48d276ce437dd107",
+  "test": {
+    "seed": 764001,
+    "history": "P",
+    "dose": 4,
+    "delay": 1,
+    "death": 20,
+    "ticks": 774,
+    "sha256": "1dddf8f2fee8a4f82fca7f96a096ee740974a713c856b28225d8a60e290e52db"
+  }
+}
