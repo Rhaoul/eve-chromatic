@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Recherche passive sur 128 nouvelles graines P4](docs/reports/P4_NATURAL104.md). Les 3 827 observations à 3 ou 4 unités d’énergie concernent la cellule 0, toujours à poids 32. Aucun croisement critique naturel observé.
+
 - [Poids 31, 32 et 33 sur quatre états critiques](docs/reports/P4_CROSS104.md). À somme 104, les huit extinctions surviennent quand 53 arrive du côté de poids 31. Les 28 autres essais survivent jusqu’à 512.
 
 - [Somme 104 et poids naturellement asymétriques](docs/reports/P4_ASYM.md). Au tick 23, changer le côté qui reçoit 53 modifie le signal dans 14 846 observations asymétriques sur 28 414. Aucune date d'extinction ne change.

@@ -1,0 +1,41 @@
+ticks,metric,count,seeds,positions
+all,P,0,0,
+all,P_32_pair,0,0,
+all,P_asym,0,0,
+all,P_near,0,0,
+all,P_near_pair,0,0,
+all,P_pair,0,0,
+all,asym,29092002,128,1 2 3 4 5 6 7 9 10 11 12 13 14 15
+all,low,3827,128,0
+all,low_asym,0,0,
+all,near,580208,128,1 2 3 4 12 13 14 15
+all,pair,40230,128,0 6 8 10
+all,pair_asym,378,7,6 10
+all,wide,2,1,0
+all,wide_32_52_52,2,1,0
+all,wide_32_pair,2,1,0
+all,wide_alive,2,1,0
+all,wide_asym,0,0,
+all,wide_near,0,0,
+all,wide_near_pair,0,0,
+all,wide_pair,2,1,0
+23,P,0,0,
+23,P_32_pair,0,0,
+23,P_asym,0,0,
+23,P_near,0,0,
+23,P_near_pair,0,0,
+23,P_pair,0,0,
+23,asym,56714,128,1 2 3 4 5 6 7 9 10 11 12 13 14 15
+23,low,10,1,0
+23,low_asym,0,0,
+23,near,1536,108,1 3 13 15
+23,pair,849,128,0 8
+23,pair_asym,0,0,
+23,wide,2,1,0
+23,wide_32_52_52,2,1,0
+23,wide_32_pair,2,1,0
+23,wide_alive,2,1,0
+23,wide_asym,0,0,
+23,wide_near,0,0,
+23,wide_near_pair,0,0,
+23,wide_pair,2,1,0

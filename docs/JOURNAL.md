@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## P4 · recherche passive du profil critique
+
+[Préenregistrement](reports/P4_NATURAL104_PROTOCOL.md) puis [résultats](reports/P4_NATURAL104.md).
+Sur 4 096 trajectoires intactes, faible énergie et asymétrie ne coïncident
+jamais. Deux récupérations du profil élargi à poids 32 se produisent sur
+la graine 767082. L’effet naturel de l’orientation reste indécis.
+
 ## P4 · poids du récepteur au tick 23
 
 [Protocole](reports/P4_CROSS104_PROTOCOL.md) puis [résultats](reports/P4_CROSS104.md).
