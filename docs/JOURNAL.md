@@ -1,5 +1,16 @@
 # Journal de recherche
 
+## P4 · Silences spontanés et retour du signal
+
+Le [recensement](reports/P4_NATURAL_DROPS.md) sur 64 graines intactes
+retrouve 67 épisodes de reprise en 0 malgré une baisse nette de
+diffusion. Les coupes d+3 et d+4 en repèrent 62. En 8, la présence de
+reprises chez le témoin sans appui supplémentaire motive une
+[ablation au tick de reprise](reports/P4_RETURN_TRACE.md). Dans
+644 des 824 paires avec appui et entrée réellement omise, le bit
+d’émission diffère plus tard. Il reste identique au tick de reprise
+de référence dans toutes les paires.
+
 ## P4 · Coût du silence et baisse de diffusion
 
 [Préenregistrement](reports/P4_SILENCE_DELAYS_PROTOCOL.md) et [résultats](reports/P4_SILENCE_DELAYS.md).

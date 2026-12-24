@@ -56,6 +56,9 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4, reprise après une entrée omise](docs/reports/P4_RETURN_TRACE.md). Des écarts d’émission peuvent apparaître après le retour du signal.
+- [P4, silences spontanés](docs/reports/P4_NATURAL_DROPS.md). La cellule 0 reprend malgré une baisse nette de diffusion dans 67 épisodes sur 43 graines.
+
 - [P4, coût du silence à plusieurs délais](docs/reports/P4_SILENCE_DELAYS.md). La pente de +2 tient quand la diffusion baisse. Hors témoin, les baisses nettes sur cellules déjà silencieuses et vivantes se limitent au délai 15.
 
 - [P4, réserve au-delà de 4D](docs/reports/P4_4D_SILENCE.md). Sur les 80 états, chaque tick supplémentaire de silence coûte deux unités au seuil de survie.
