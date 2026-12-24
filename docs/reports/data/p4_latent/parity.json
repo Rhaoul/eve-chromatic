@@ -1,0 +1,15 @@
+{
+  "source": "27303e798f33a77902ae49b707b717c998ec2c71843785e2ca23272ddd06993b",
+  "free": {
+    "count": 22,
+    "sha256": "afbbc55e40a25f17b471b5c9a380ecf9bab4edeccc51887a3249455046cbb3fc"
+  },
+  "grid": {
+    "count": 8960,
+    "sha256": "09bc9abf83fda61f0fbee5935b54bf7283ca22efa0c8ac32a2c80e6b6453ada2"
+  },
+  "transfer": {
+    "count": 482,
+    "sha256": "bbc6f65817aaa2bb912eccd7d2914df83e3dc2405fe0919f2c97bb442136b290"
+  }
+}
