@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · Transfert réciproque autour de la cellule 8
+
+[Protocole](reports/P4_NEIGHBOUR_TRANSFER_PROTOCOL.md) et
+[résultats](reports/P4_NEIGHBOUR_TRANSFER.md). Sur 779041, le rayon 1
+efface le contraste du bit à 64 ticks. Le rayon 2 échange exactement
+les réponses aux 20 délais distinguables et crée un écart aux 12 autres.
+Sur 362 ticks, huit délais perdent un transfert acquis à plus petit rayon.
+
 ## P4 · Sonde à état local retrouvé
 
 La [comparaison à quatre branches](reports/P4_MATCHED_PROBE.md)

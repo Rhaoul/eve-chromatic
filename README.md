@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4, échange de voisinage sur 779041](docs/reports/P4_NEIGHBOUR_TRANSFER.md). Deux rangs transfèrent la réponse sur 64 ticks aux 20 délais distinguables et créent un contraste aux 12 autres.
+
 - [P4, sonde à état local retrouvé](docs/reports/P4_MATCHED_PROBE.md). Les 20 contrastes du bit sur 128 paires complètes se concentrent sur une graine.
 
 - [P4, reprise après une entrée omise](docs/reports/P4_RETURN_TRACE.md). Des écarts d’émission peuvent apparaître après le retour du signal.
