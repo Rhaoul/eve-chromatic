@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## P4 · Réserve minimale à charge 4D
+
+[Préenregistrement](reports/P4_4D_ENERGY_PROTOCOL.md) et [résultats](reports/P4_4D_ENERGY.md).
+Le balayage des 256 énergies sur les 80 états donne un minimum de
+5 après 20 sans inversion. À ce minimum, le signal revient à 22
+avec une intensité de 1 à 3 et l’absorption reprend à 23.
+
 ## P4 · Diffusion et survie
 
 [Préenregistrement](reports/P4_4D_PROTOCOL.md) et [résultats](reports/P4_4D.md).
