@@ -56,6 +56,9 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4, croisement du deuxième rang](docs/reports/P4_SECOND_FIELDS.md) et [réunion des états](docs/reports/P4_FIELD_REUNION.md). Aux délais 1 et 3 de 779041, transférer charges et énergies avec le premier rang suffit. Les signaux restants se confondent au plus tard à 153.
+- [P4, réplication sur 128 graines](docs/reports/P4_FIELD_REPLICATION.md). Une nouvelle graine montre le transfert du bit. La grille ne fournit aucune paire complète avec énergies différentes au deuxième rang.
+
 - [P4, charges de 6 et 10](docs/reports/P4_CHARGE_TRANSFER.md). Avec le premier rang échangé, les deux charges ensemble transfèrent la réponse du bit dans 18 cas sur 20 à 64 ticks. Les délais 1 et 3 échouent.
 
 - [P4, échange de voisinage sur 779041](docs/reports/P4_NEIGHBOUR_TRANSFER.md). Deux rangs transfèrent la réponse sur 64 ticks aux 20 délais distinguables et créent un contraste aux 12 autres.

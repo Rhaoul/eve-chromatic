@@ -1,5 +1,18 @@
 # Journal de recherche
 
+## P4 · Champs nécessaires et persistance après la perturbation
+
+Sur 779041 aux délais 1 et 3, le [croisement factoriel](reports/P4_SECOND_FIELDS.md)
+identifie les deux charges et les deux énergies comme seul ensemble
+minimal parmi les six champs testés avec le premier rang échangé.
+La [réunion complète](reports/P4_FIELD_REUNION.md) est retardée de
+deux ticks dans un sens malgré des sorties identiques en 8.
+
+La [réplication indépendante](reports/P4_FIELD_REPLICATION.md)
+retrouve un transfert du bit sur 780050. Sur les 128 graines,
+quatre fournissent des paires admissibles avec suivi complet.
+Aucune ne distingue les énergies de 6 et 10 entre les deux histoires.
+
 ## P4 · Les deux charges du deuxième rang
 
 [Préenregistrement](reports/P4_CHARGE_TRANSFER_PROTOCOL.md) et
