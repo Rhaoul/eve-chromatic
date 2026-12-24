@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## P4 · Croisement local à 576
+
+[Protocole](reports/P4_LOCAL_576_PROTOCOL.md) et [rapport](reports/P4_LOCAL_576.md).
+La prévision de transfert réciproque du bit à 592 échoue dans les
+quatre paires. La charge seule efface le contraste. L’échange de
+réserve ne modifie aucune absorption pendant les 512 ticks observés.
+
 ## P4 · Accès à une trace silencieuse
 
 [Protocole](reports/P4_LATENT_PROTOCOL.md), [contrôle ciblé](reports/P4_LATENT_FOLLOWUP_PROTOCOL.md)
