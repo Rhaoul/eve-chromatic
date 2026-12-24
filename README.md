@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4, charge critique et diffusion](docs/reports/P4_4D.md). Dans les 80 états comparables, 4D prédit la coupure du signal dans 80 cas et la frontière de survie dans 47.
+
 - [P4 au délai 16, charges 107 et 108](docs/reports/P4_D16_UNIT.md). Une unité après le tick 20 sépare les issues sur les 24 états testés.
 
 - [Délai 16, échange de charge après 20](docs/reports/P4_D16_CHARGE.md). Sur douze graines, les 24 échanges inversent la survie de la cellule 0. La charge basse rétablit l’absorption à 22.

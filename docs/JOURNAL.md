@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · Diffusion et survie
+
+[Préenregistrement](reports/P4_4D_PROTOCOL.md) et [résultats](reports/P4_4D.md).
+Sur 64 nouvelles graines, la frontière du signal suit 4D pour les
+80 états silencieux admissibles. À la charge 4D, 33 survivent grâce
+à une reprise retardée. Les 304 états déjà éteints à la coupe figurent
+séparément dans la grille des cinq délais.
+
 ## P4 · Frontière de charge après le tick 20
 
 [Protocole](reports/P4_D16_UNIT_PROTOCOL.md) et [résultats](reports/P4_D16_UNIT.md).
