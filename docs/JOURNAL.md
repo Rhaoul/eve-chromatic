@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · Coût du silence et baisse de diffusion
+
+[Préenregistrement](reports/P4_SILENCE_DELAYS_PROTOCOL.md) et [résultats](reports/P4_SILENCE_DELAYS.md).
+Hors délai témoin 16, les 9 750 augmentations d’un tick coûtent
+deux unités chacune. Sur les 1 415 cas avec baisse nette aux deux
+charges, 52 concernent des cellules déjà silencieuses et vivantes.
+Ces 52 cas proviennent du délai 15.
+
 ## P4 · Durée du silence et réserve minimale
 
 [Préenregistrement](reports/P4_4D_SILENCE_PROTOCOL.md) et [résultats](reports/P4_4D_SILENCE.md).
