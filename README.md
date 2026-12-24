@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Prédire à réception de l’impulsion P4](docs/reports/P4_RECEIVED.md). Sur 1 805 essais, l’énergie seule et le couple énergie–charge manquent les mêmes deux survies. Toutes les reprises encore attendues surviennent au tick suivant.
+
 - [Prédire après quatre ticks sans demande](docs/reports/P4_QUIET4.md). Énergie et charge atteignent 63,61 % d’exactitude équilibrée pour la reprise et 61,81 % pour la survie. Les deux scores avoisinent 50 % si l’impulsion reste à recevoir.
 
 - [Demande et absorption P4](docs/reports/P4_DEMAND.md). La réserve est pleine aux 3 048 extinctions. Quatre ticks sans demande apparaissent aussi chez les 1 048 survivantes.

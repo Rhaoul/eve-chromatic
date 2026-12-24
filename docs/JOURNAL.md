@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## P4 · juste après réception
+
+[Préenregistrement](reports/P4_RECEIVED_PROTOCOL.md) et [résultats](reports/P4_RECEIVED.md).
+Le test de reprise manque de cas négatifs. Pour la survie, l’énergie
+seule égale le couple sur la cohorte principale. Deux survies au délai
+11 échappent aux deux tables.
+
 ## P4 · premier silence de quatre ticks
 
 [Protocole](reports/P4_QUIET4_PROTOCOL.md), [tables gelées](reports/data/p4_quiet4/train/tables.json)
