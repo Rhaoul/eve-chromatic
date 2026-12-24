@@ -1,5 +1,11 @@
 # Journal de recherche
 
+## P4 · échange de charge après 20
+
+[Protocole](reports/P4_D16_CHARGE_PROTOCOL.md) et [résultats](reports/P4_D16_CHARGE.md).
+À diffusion égale, les charges échangées modifient la commande de 1 à 0
+ou de 0 à 1. Les 24 échanges inversent l’issue à 512.
+
 ## P4 · trois niveaux d’énergie au délai 16
 
 [Protocole](reports/P4_D16_PROTOCOL.md) et [chronologie](reports/P4_D16.md).
