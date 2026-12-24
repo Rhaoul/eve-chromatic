@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## P4 · trois niveaux d’énergie au délai 16
+
+[Protocole](reports/P4_D16_PROTOCOL.md) et [chronologie](reports/P4_D16.md).
+Les douze triplets dépensent toute leur énergie à 17 puis absorbent
+à 18. Le bras 5 maintient son signal à 19. À 21, le bras 3 réémet
+et le bras 4 reste silencieux avant son extinction à 22.
+
 ## P4 · frontière avant réception
 
 [Protocole](reports/P4_PRE_PULSE_PROTOCOL.md) et [résultats](reports/P4_PRE_PULSE.md).
