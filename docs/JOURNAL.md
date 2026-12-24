@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## P4 · Sonde à état local retrouvé
+
+La [comparaison à quatre branches](reports/P4_MATCHED_PROBE.md)
+détecte un effet différentiel sur le signal dans 100 des 128 paires
+complètes, sur le bit dans 20. Ces 20 cas proviennent de 779041.
+Les 32 contrôles négatifs restent identiques sur 20 ticks seulement.
+
 ## P4 · Silences spontanés et retour du signal
 
 Le [recensement](reports/P4_NATURAL_DROPS.md) sur 64 graines intactes

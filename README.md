@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4, sonde à état local retrouvé](docs/reports/P4_MATCHED_PROBE.md). Les 20 contrastes du bit sur 128 paires complètes se concentrent sur une graine.
+
 - [P4, reprise après une entrée omise](docs/reports/P4_RETURN_TRACE.md). Des écarts d’émission peuvent apparaître après le retour du signal.
 - [P4, silences spontanés](docs/reports/P4_NATURAL_DROPS.md). La cellule 0 reprend malgré une baisse nette de diffusion dans 67 épisodes sur 43 graines.
 
