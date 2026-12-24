@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## P4 · croisement de l’énergie après 14
+
+[Protocole](reports/P4_D11_ENERGY_PROTOCOL.md) et [résultats](reports/P4_D11_ENERGY.md).
+L’échange de l’énergie centrale inverse l’issue dans les deux sens.
+À énergie égale, huit graines gardent des états complets différents
+jusqu’à 512 sans divergence de survie.
+
 ## P4 · inversion au tick 13
 
 [Protocole](reports/P4_D11_SWAP_PROTOCOL.md) et [résultats](reports/P4_D11_SWAP.md).
