@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · Durée du silence et réserve minimale
+
+[Préenregistrement](reports/P4_4D_SILENCE_PROTOCOL.md) et [résultats](reports/P4_4D_SILENCE.md).
+Au-delà de 4D, les 1 213 pas qui prolongent le silence d’un tick
+augmentent tous le minimum de deux unités. Les voisins de la cellule
+maintenue silencieuse par une énergie initiale nulle permettent de
+retrouver la durée au minimum sur les 11 812 couples état–charge.
+
 ## P4 · Réserve minimale à charge 4D
 
 [Préenregistrement](reports/P4_4D_ENERGY_PROTOCOL.md) et [résultats](reports/P4_4D_ENERGY.md).

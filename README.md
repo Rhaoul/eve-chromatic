@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4, réserve au-delà de 4D](docs/reports/P4_4D_SILENCE.md). Sur les 80 états, chaque tick supplémentaire de silence coûte deux unités au seuil de survie.
+
 - [P4, réserve minimale à charge 4D](docs/reports/P4_4D_ENERGY.md). Sur les 80 états archivés, cinq unités après 20 permettent de survivre jusqu’à 512.
 
 - [P4, charge critique et diffusion](docs/reports/P4_4D.md). Dans les 80 états comparables, 4D prédit la coupure du signal dans 80 cas et la frontière de survie dans 47.
