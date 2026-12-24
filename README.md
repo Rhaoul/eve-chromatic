@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4 au délai 16, charges 107 et 108](docs/reports/P4_D16_UNIT.md). Une unité après le tick 20 sépare les issues sur les 24 états testés.
+
 - [Délai 16, échange de charge après 20](docs/reports/P4_D16_CHARGE.md). Sur douze graines, les 24 échanges inversent la survie de la cellule 0. La charge basse rétablit l’absorption à 22.
 
 - [Délai 16, survie à 3 et 5 autour de 4](docs/reports/P4_D16.md). Le plafond du signal sépare les trajectoires à 17. À 21, la charge départage 3 et 4 à diffusion égale.

@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · Frontière de charge après le tick 20
+
+[Protocole](reports/P4_D16_UNIT_PROTOCOL.md) et [résultats](reports/P4_D16_UNIT.md).
+Au délai 16, les 24 états des 12 graines sélectionnées survivent à
+107 jusqu’à 512 et s’éteignent à 108 dès 22. La diffusion vaut 27
+partout à 21. À issue égale, 107 et 106 donnent pourtant des signaux
+distincts à 25 dans les huit comparaisons nouvelles correspondantes.
+
 ## P4 · échange de charge après 20
 
 [Protocole](reports/P4_D16_CHARGE_PROTOCOL.md) et [résultats](reports/P4_D16_CHARGE.md).
