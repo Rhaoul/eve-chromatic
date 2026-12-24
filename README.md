@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4, trace silencieuse et réactivation](docs/reports/P4_LATENT.md). Une impulsion de +4 en cellule 8 révèle à 518 une différence qui apparaît à 529 sans sonde dans quatre des vingt paires.
+
 - [P4, croisement du deuxième rang](docs/reports/P4_SECOND_FIELDS.md) et [réunion des états](docs/reports/P4_FIELD_REUNION.md). Aux délais 1 et 3 de 779041, transférer charges et énergies avec le premier rang suffit. Les signaux restants se confondent au plus tard à 153.
 - [P4, réplication sur 128 graines](docs/reports/P4_FIELD_REPLICATION.md). Une nouvelle graine montre le transfert du bit. La grille ne fournit aucune paire complète avec énergies différentes au deuxième rang.
 

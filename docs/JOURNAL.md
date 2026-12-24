@@ -1,5 +1,14 @@
 # Journal de recherche
 
+## P4 · Accès à une trace silencieuse
+
+[Protocole](reports/P4_LATENT_PROTOCOL.md), [contrôle ciblé](reports/P4_LATENT_FOLLOWUP_PROTOCOL.md)
+et [rapport](reports/P4_LATENT.md). Dans quatre paires sur vingt,
+la charge de 6 ou 10 au tick 512 transfère la réponse à une sonde
+en 8. La sonde principale masque les premières différences libres.
+Une sonde de +4 rend le signal distinct onze ticks plus tôt.
+Huit paires restent distinctes à 1536 sans contraste sur la grille.
+
 ## P4 · Champs nécessaires et persistance après la perturbation
 
 Sur 779041 aux délais 1 et 3, le [croisement factoriel](reports/P4_SECOND_FIELDS.md)
