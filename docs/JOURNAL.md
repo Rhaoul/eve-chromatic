@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## P4 · frontière avant réception
+
+[Protocole](reports/P4_PRE_PULSE_PROTOCOL.md) et [résultats](reports/P4_PRE_PULSE.md).
+Le minimum de reprise suit le premier tick favorable sur les 18 944
+coupes. Au délai 16, le minimum de survie dépasse la prévision dans
+700 coupes et 168 profils de survie sont non monotones.
+
 ## P4 · généralisation de la pente
 
 [Protocole](reports/P4_DELAY_SLOPE_PROTOCOL.md) et [résultats](reports/P4_DELAY_SLOPE.md).

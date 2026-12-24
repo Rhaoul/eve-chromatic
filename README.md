@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Frontière avant réception aux délais 16–32](docs/reports/P4_PRE_PULSE.md). La pente du minimum reste à −2. Au délai 16, douze graines survivent à 3 et 5 unités mais s’éteignent à 4 après la coupe 16.
+
 - [Frontière de récupération selon le délai P4](docs/reports/P4_DELAY_SLOPE.md). La pente vaut −2 aux délais 1 à 15. Les délais 16 à 32 ne fournissent aucune coupe vivante silencieuse après réception dans la fenêtre étudiée.
 
 - [Délai 11, frontière pendant le silence](docs/reports/P4_D11_SLOPE.md). Le minimum de survie baisse de 19 à 3 entre les coupes 14 et 22. À énergie élevée, 1 242 reprises arrivent un tick plus tôt que prévu.
