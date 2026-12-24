@@ -1,5 +1,14 @@
 # Journal de recherche
 
+## P4 · Les deux charges du deuxième rang
+
+[Préenregistrement](reports/P4_CHARGE_TRANSFER_PROTOCOL.md) et
+[résultats](reports/P4_CHARGE_TRANSFER.md). Sur 779041, chaque charge
+isolée laisse la réponse du bit au niveau du premier rang. Les deux
+ensemble transfèrent la réponse dans 18 cas sur 20 à 64 ticks, dont
+15 reconstituent déjà exactement l’état du deuxième rang complet.
+Les délais 1 et 3 divergent au tick 196 sur le bit.
+
 ## P4 · Transfert réciproque autour de la cellule 8
 
 [Protocole](reports/P4_NEIGHBOUR_TRANSFER_PROTOCOL.md) et
