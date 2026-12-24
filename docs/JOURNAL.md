@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## P4 · généralisation de la pente
+
+[Protocole](reports/P4_DELAY_SLOPE_PROTOCOL.md) et [résultats](reports/P4_DELAY_SLOPE.md).
+Hors délai 11, les 10 252 intervalles évaluables donnent une pente de −2.
+Le premier instant favorable varie de 22 à 24. Dix-sept délais restent
+sans intervalle mesurable.
+
 ## P4 · déplacement de la frontière pendant le silence
 
 [Protocole](reports/P4_D11_SLOPE_PROTOCOL.md) et [résultats](reports/P4_D11_SLOPE.md).
