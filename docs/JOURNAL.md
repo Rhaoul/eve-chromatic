@@ -1,5 +1,11 @@
 # Journal de recherche
 
+## P4 · frontière énergétique après 14
+
+[Protocole](reports/P4_D11_THRESHOLD_PROTOCOL.md) et [résultats](reports/P4_D11_THRESHOLD.md).
+À 19 unités, il reste une unité au tick 23 et l’absorption reprend à 24.
+Les 468 branches à 19, 20 et 21 survivent jusqu’à 512.
+
 ## P4 · croisement de l’énergie après 14
 
 [Protocole](reports/P4_D11_ENERGY_PROTOCOL.md) et [résultats](reports/P4_D11_ENERGY.md).

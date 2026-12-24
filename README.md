@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Délai 11, frontière énergétique après 14](docs/reports/P4_D11_THRESHOLD.md). Sur les 78 graines et les deux bases, 18 unités entraînent l’extinction à 23 et 19 suffisent pour survivre jusqu’à 512.
+
 - [Délai 11, échange d’énergie après 14](docs/reports/P4_D11_ENERGY.md). Dans les deux états de chacune des 78 graines, 18 unités entraînent l’extinction à 23 et 22 permettent la survie à 512.
 
 - [Délai 11, substitution au tick 13](docs/reports/P4_D11_SWAP.md). Sur les 78 états archivés, (33,33) entraîne 78 extinctions à 23 et (34,34) donne 78 survies à 512.
