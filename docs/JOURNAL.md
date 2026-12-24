@@ -1,5 +1,15 @@
 # Journal de recherche
 
+## P4 · Les trois charges passent les deux instants puis échouent à 601
+
+[Protocole](reports/P4_FIRST_FIELDS_576_PROTOCOL.md) et
+[résultats](reports/P4_FIRST_FIELDS_576.md). Les 32 combinaisons
+après 576 séparent les deux sens sur 779041. Q7 et Q9 suffisent en
+B → A pour la réponse de signal. En A → B, il faut aussi Q8, X7 et X9.
+Pour le bit, Q8 avec Q7 ou Q9 suffit dans les deux sens. Le seul
+tick discriminant pour cette mesure est 592. Banc natif inchangé
+côté C99, aucune modification du noyau, de la ROM ou de l’oubli.
+
 ## P4 · Deux instants, deux combinaisons minimales
 
 [Protocole](reports/P4_NEIGHBOURS_576_PROTOCOL.md) et
