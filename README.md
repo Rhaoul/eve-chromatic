@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4, charge de 8 et voisins à 576](docs/reports/P4_NEIGHBOURS_576.md). Les deux voisins transfèrent la réponse du signal à 580. La charge et un voisin suffisent pour le bit à 592.
+
 - [P4, charge et réserve de 8 à 576](docs/reports/P4_LOCAL_576.md). La charge de B supprime la réponse de A à 592. L’échange inverse échoue dans les quatre paires, même en ajoutant la réserve.
 
 - [P4, trace silencieuse et réactivation](docs/reports/P4_LATENT.md). Une impulsion de +4 en cellule 8 révèle à 518 une différence qui apparaît à 529 sans sonde dans quatre des vingt paires.

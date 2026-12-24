@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · Deux instants, deux combinaisons minimales
+
+[Protocole](reports/P4_NEIGHBOURS_576_PROTOCOL.md) et
+[résultats](reports/P4_NEIGHBOURS_576.md). Sur les quatre paires de
+779041, le transfert de 7 et 9 avec la charge de 8 reproduit les
+deux réponses jusqu’à 1088. Le signal à 580 dépend des deux voisins.
+Au tick 592, un seul voisin avec la charge suffit à transférer le bit.
+
 ## P4 · Croisement local à 576
 
 [Protocole](reports/P4_LOCAL_576_PROTOCOL.md) et [rapport](reports/P4_LOCAL_576.md).
