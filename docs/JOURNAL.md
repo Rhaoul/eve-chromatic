@@ -1,5 +1,11 @@
 # Journal de recherche
 
+## P4 · déplacement de la frontière pendant le silence
+
+[Protocole](reports/P4_D11_SLOPE_PROTOCOL.md) et [résultats](reports/P4_D11_SLOPE.md).
+La pente vaut −2 sur les 1 248 intervalles. La prédiction d’une première
+absorption à 24 échoue dans 1 242 branches qui absorbent dès 23.
+
 ## P4 · frontière énergétique après 14
 
 [Protocole](reports/P4_D11_THRESHOLD_PROTOCOL.md) et [résultats](reports/P4_D11_THRESHOLD.md).
