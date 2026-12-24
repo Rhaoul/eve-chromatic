@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## P4 · inversion au tick 13
+
+[Protocole](reports/P4_D11_SWAP_PROTOCOL.md) et [résultats](reports/P4_D11_SWAP.md).
+À état fixé, (34,34) évite les 76 extinctions naturelles et (33,33)
+provoque l’extinction des deux survivantes. Seul le signal central
+diffère entre les deux bras après 13.
+
 ## P4 · délai 11, première divergence après réception
 
 [Protocole](reports/P4_D11_PROTOCOL.md) et [résultats](reports/P4_D11.md).
