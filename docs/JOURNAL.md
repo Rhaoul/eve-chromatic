@@ -1,5 +1,14 @@
 # Journal de recherche
 
+## P4 · Le premier écart calculé apparaît au second rang à 577
+
+[Protocole](reports/P4_CHAIN_601_PROTOCOL.md) et
+[résultats](reports/P4_CHAIN_601.md). Dans le sens A → B, échanger
+Q6 ou Q10 aux coupes 580–592 transfère réciproquement la réponse
+de 601 pour les bras unilatéraux. Échec de tout octet isolé à
+594–599. À 601 la diffusion libre de 8 franchit une unité dans le
+bras 31 seul. Le signal sondé reste à 23 dans les quatre bras.
+
 ## P4 · Les trois charges passent les deux instants puis échouent à 601
 
 [Protocole](reports/P4_FIRST_FIELDS_576_PROTOCOL.md) et

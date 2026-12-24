@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4 · De 601 à 576](docs/reports/P4_CHAIN_601.md). À état identique de 8 jusqu’à 600, la charge de 6 ou 10 transmet l’écart aux coupes 580–592 quand un seul côté diffère.
+
 - [P4 · Signal et charge de 7 et 9](docs/reports/P4_FIRST_FIELDS_576.md). Sur quatre paires, cinq champs transfèrent réciproquement la réponse de signal sur 512 ticks. Deux charges suffisent pour le bit.
 
 - [P4, charge de 8 et voisins à 576](docs/reports/P4_NEIGHBOURS_576.md). Les deux voisins transfèrent la réponse du signal à 580. La charge et un voisin suffisent pour le bit à 592.
