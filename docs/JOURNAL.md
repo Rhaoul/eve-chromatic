@@ -1,5 +1,12 @@
 # Journal de recherche
 
+## P4 · délai 11, première divergence après réception
+
+[Protocole](reports/P4_D11_PROTOCOL.md) et [résultats](reports/P4_D11.md).
+À état central égal après 12, les voisins produisent 34 contre 32 ou 33.
+L’écart de signal au tick 13 disparaît à 14, quand l’écart d’énergie
+apparaît. La suffisance du changement de lecture reste à tester.
+
 ## P4 · juste après réception
 
 [Préenregistrement](reports/P4_RECEIVED_PROTOCOL.md) et [résultats](reports/P4_RECEIVED.md).

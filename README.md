@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [Délai 11, divergence des deux survivantes](docs/reports/P4_D11.md). Au tick 13, un signal de 1 déclenche quatre unités d’absorption au tick suivant. L’écart d’énergie persiste jusqu’à 512 dans les 152 comparaisons.
+
 - [Prédire à réception de l’impulsion P4](docs/reports/P4_RECEIVED.md). Sur 1 805 essais, l’énergie seule et le couple énergie–charge manquent les mêmes deux survies. Toutes les reprises encore attendues surviennent au tick suivant.
 
 - [Prédire après quatre ticks sans demande](docs/reports/P4_QUIET4.md). Énergie et charge atteignent 63,61 % d’exactitude équilibrée pour la reprise et 61,81 % pour la survie. Les deux scores avoisinent 50 % si l’impulsion reste à recevoir.

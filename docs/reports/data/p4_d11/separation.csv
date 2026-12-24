@@ -1,0 +1,15 @@
+field,first_disjoint,ticks_disjoint,disjoint512
+left,13,45,0
+right,13,45,0
+stimulus,,0,0
+diffusion,13,491,1
+drive,13,492,1
+signal,13,491,1
+energy,14,499,1
+charge,25,22,0
+weight,,0,0
+pool,14,474,1
+uptake,14,490,1
+basal,24,489,1
+available,14,499,1
+activity,27,486,1
