@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · Un écart à 605, puis réunion complète
+
+[Protocole](reports/P4_FOLLOW_601_PROTOCOL.md) et
+[résultats](reports/P4_FOLLOW_601.md). Sur 779041, B → A rejoint
+le donneur à 604. A → B donne −1 à 605 quand les deux témoins
+donnent 0, sans franchissement de seuil. X5 diffère à nouveau à
+611, puis seule la réserve en 5 diffère jusqu’à 620 inclus.
+
 ## P4 · Même réponse à 601 malgré deux écarts d’état
 
 [Protocole](reports/P4_X7_600_PROTOCOL.md) et
