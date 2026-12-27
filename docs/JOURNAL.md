@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · Même correction après 598, deux issues à 601
+
+[Protocole](reports/P4_X7_598_PROTOCOL.md) et
+[résultats](reports/P4_X7_598.md). Remettre uniquement X7 à 83
+suffit après +1 sur 4/4 paires et échoue après −1 sur 4/4.
+À 599, la diffusion en 7 perd une unité dans le second cas,
+compensant la baisse du coût. La copie sondée avait déjà X7 à 83.
+
 ## P4 · Deux interventions à 596 passent par le même signal à 597
 
 [Protocole](reports/P4_RELAY_597_PROTOCOL.md) et
