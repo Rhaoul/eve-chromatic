@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · X8 suffit à 599, X6 intervient à 600
+
+[Protocole](reports/P4_X6_X8_598_PROTOCOL.md) et
+[résultats](reports/P4_X6_X8_598.md). X8 = 42 donne X7 = 63 à 599
+avec X6 initial à 70 ou 71. Seul 71 rétablit alors la réponse −1
+à 601. À facteurs fixés, les deux historiques libres de chaque
+paire coïncident sur les 148 octets dès la coupe à 598.
+
 ## P4 · Même correction après 598, deux issues à 601
 
 [Protocole](reports/P4_X7_598_PROTOCOL.md) et
