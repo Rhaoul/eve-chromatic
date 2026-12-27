@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · Même réponse à 601 malgré deux écarts d’état
+
+[Protocole](reports/P4_X7_600_PROTOCOL.md) et
+[résultats](reports/P4_X7_600.md). Échanger seulement X7 après 600
+inverse la réponse de 8 sur les quatre paires de 779041. X5 et X6
+demeurent distincts du donneur à 601. La durée du transfert reste
+à mesurer.
+
 ## P4 · X6, unique écart après 599
 
 [Protocole](reports/P4_X6_599_PROTOCOL.md) et

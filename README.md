@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4 · X7 après 600](docs/reports/P4_X7_600.md). À 601, la réponse de 8 suit le donneur dans les deux sens tandis que X5 et X6 suivent le receveur.
+
 - [P4 · X6 après 599](docs/reports/P4_X6_599.md). X6 est le seul octet différent entre les deux états libres étudiés. Son échange inverse la réponse à 601.
 
 - [P4 · X6 × X8 après 598](docs/reports/P4_X6_X8_598.md). À X7 = 83, seul le couple (71, 42) rétablit la réponse à 601 parmi les quatre couples testés.
