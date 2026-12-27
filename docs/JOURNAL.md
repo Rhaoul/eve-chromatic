@@ -1,5 +1,14 @@
 # Journal de recherche
 
+## P4 · Deux interventions à 596 passent par le même signal à 597
+
+[Protocole](reports/P4_RELAY_597_PROTOCOL.md) et
+[résultats](reports/P4_RELAY_597.md). Une fois les deux charges
+copiées, agir sur X6 ou X7 à 596 franchit la même division en 6.
+À 597, réintroduire ±1 en 7 échoue dans le sens vers 29, tandis
+que les deux signes réussissent en 6. Même résultat par réflexion
+sur 779041. Les contrastes secondaires vers 31 sont non informatifs.
+
 ## P4 · Deux, puis trois, puis deux champs par côté
 
 [Protocole](reports/P4_CROSS_601_PROTOCOL.md),
