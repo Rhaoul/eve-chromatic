@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · X6, unique écart après 599
+
+[Protocole](reports/P4_X6_599_PROTOCOL.md) et
+[résultats](reports/P4_X6_599.md). Pour (70, 42) et (71, 42)
+sur 779041, échanger X6 après 599 reconstitue les 148 octets
+du donneur. X7 à 600 puis la réponse à 601 suivent le donneur
+dans les deux sens sur les quatre paires.
+
 ## P4 · X8 suffit à 599, X6 intervient à 600
 
 [Protocole](reports/P4_X6_X8_598_PROTOCOL.md) et
