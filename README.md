@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4 · Stimulation commune de 5](docs/reports/P4_POOL_612.md). La trace du milieu dure jusqu’à 44 ticks supplémentaires dans la grille principale sans réactiver de différence dans l’anneau.
+
 - [P4 · Suivi sur 512 ticks](docs/reports/P4_FOLLOW_601.md). Après l’échange de X7, les états rejoignent le donneur à 604 ou 621. Un seul sens produit un écart de réponse à 605.
 
 - [P4 · X7 après 600](docs/reports/P4_X7_600.md). À 601, la réponse de 8 suit le donneur dans les deux sens tandis que X5 et X6 suivent le receveur.

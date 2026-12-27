@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · La réserve reste suffisante dans les deux copies
+
+[Protocole](reports/P4_POOL_612_PROTOCOL.md) et
+[résultats](reports/P4_POOL_612.md). À chacun des deux délais de
+779041, 301 stimulations sur 360 prolongent la trace isolée après
+612. Aucune ne réactive une différence dans l’anneau. Les 90 cas
+commençant à 612 sont séparés, avec une marge minimale de +1.
+
 ## P4 · Un écart à 605, puis réunion complète
 
 [Protocole](reports/P4_FOLLOW_601_PROTOCOL.md) et
