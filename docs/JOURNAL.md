@@ -1,5 +1,15 @@
 # Journal de recherche
 
+## P4 · Deux, puis trois, puis deux champs par côté
+
+[Protocole](reports/P4_CROSS_601_PROTOCOL.md),
+[complément](reports/P4_CROSS_601_FIVE_PROTOCOL.md) et
+[résultats](reports/P4_CROSS_601.md). De 596 à 598 la prévision
+de deux champs par côté échoue. Lorsque les deux côtés diffèrent,
+aucun quintuplet de signaux ou de charges sur les 16 cellules ne
+suffit. Six champs permettent le transfert réciproque à 601 sur
+les quatre paires de 779041. À 599, quatre suffisent à nouveau.
+
 ## P4 · Le premier écart calculé apparaît au second rang à 577
 
 [Protocole](reports/P4_CHAIN_601_PROTOCOL.md) et

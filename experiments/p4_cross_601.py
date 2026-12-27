@@ -26,7 +26,7 @@ def name(group):
     return "+".join(field(i) for i in sorted(group)) or "none"
 
 
-def prepare(paths):
+def prepare(paths, five=False):
     jobs = {}
     tests = []
     varied = {}
@@ -34,6 +34,8 @@ def prepare(paths):
     for d, m in PAIRS:
         for n in ARMS[:-1]:
             for t in CUTS:
+                if five and (n != 21 or not 596 <= t <= 598):
+                    continue
                 states = [paths[d, m, k, p][t][:148] for k in (n, 31) for p in (0, 1)]
                 diff = frozenset(
                     i
@@ -44,6 +46,13 @@ def prepare(paths):
                 choices = dict.fromkeys(
                     list(subsets(diff, 4)) + list(subsets(diff & LOCAL))
                 )
+                if five:
+                    choices = {
+                        g: None for g in choices if len(g) <= 1 or g == diff & {28, 36}
+                    }
+                    choices.update(
+                        dict.fromkeys(map(frozenset, combinations(sorted(diff), 5)))
+                    )
                 for group in [*choices, None]:
                     label = "ring" if group is None else name(group)
                     ids = range(80) if group is None else group

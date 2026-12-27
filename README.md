@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4 · Croisements de 594 à 599](docs/reports/P4_CROSS_601.md). Pour transférer la réponse à 601, le minimum passe de deux à trois champs par côté de 596 à 598.
+
 - [P4 · De 601 à 576](docs/reports/P4_CHAIN_601.md). À état identique de 8 jusqu’à 600, la charge de 6 ou 10 transmet l’écart aux coupes 580–592 quand un seul côté diffère.
 
 - [P4 · Signal et charge de 7 et 9](docs/reports/P4_FIRST_FIELDS_576.md). Sur quatre paires, cinq champs transfèrent réciproquement la réponse de signal sur 512 ticks. Deux charges suffisent pour le bit.
