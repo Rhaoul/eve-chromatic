@@ -1,5 +1,14 @@
 # Journal de recherche
 
+## P4 · La première divergence hors E4 apparaît à 1142
+
+[Préenregistrement](reports/P4_J_161_162_PROTOCOL.md) et
+[résultats](reports/P4_J_161_162.md). Sur J, les énergies disponibles
+167 et 168 donnent 20 et 21 après division entière par huit.
+X4 vaut 14 contre 15, puis 0 contre 1 à 1145. À 1146,
+l’absorption de 4 diverge et Q5 vaut 66 contre 67. Le rôle de
+ce premier écart de signal dans la bascule à 1491 reste à tester.
+
 ## P4 · Une seule bascule à 1491 sur les onze énergies de J
 
 [Préenregistrement](reports/P4_J_E4_1491_PROTOCOL.md) et
