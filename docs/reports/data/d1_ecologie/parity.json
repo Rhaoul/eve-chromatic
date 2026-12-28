@@ -1,0 +1,18 @@
+{
+  "source_sha256": "fd0a59b37c8de735ffe9a1062566af8dc0f7170d4adf1caa0dd75649dbbfeeb2",
+  "runner_sha256": "77e9e53011fa23f938fe66555990247319eb0ecd5c596b84b82ff49e28cb3da3",
+  "trace_sha256": "f5cb389498a228a0ca73f9f1af47006adf13e630de2799db67c32b7e23b415c6",
+  "summary_sha256": "fff078c2bdadbeef031a748dea01674e1537dc213c2d40478c467fb86977e1cb",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "flags": [
+    "-std=c99",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-pedantic",
+    "-Werror"
+  ],
+  "seed_convention": "direct 32-bit initial RNG state",
+  "python": "3.12.16",
+  "emulator_parity": false
+}
