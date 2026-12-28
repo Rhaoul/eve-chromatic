@@ -1,5 +1,14 @@
 # Journal de recherche
 
+## P4 · Après 1132, une entrée commune en 4 peut séparer X8
+
+[Préenregistrement](reports/P4_CELL4_1133_PROTOCOL.md) et
+[résultats](reports/P4_CELL4_1133.md). Sans stimulation, X4 et X5
+divergent spontanément, X8 reste égal jusqu’à 1644. Sur la même
+paire, 57 des 160 stimulations séparent X8 après arrêt, dont 45
+séparent le bit uniquement à 1491. La contribution respective de
+Q3 et Q4 reste ouverte. Aucun changement du noyau, de la ROM ou de l’oubli.
+
 ## P4 · À 1132, les derniers écarts sont dans les cellules 3 et 4
 
 [Protocole](reports/P4_LATE_1132_PROTOCOL.md) et
