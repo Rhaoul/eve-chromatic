@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4 · Q3 et Q4 sur 160 stimulations](docs/reports/P4_Q34_GRID.md). Parmi les 57 séparations de X8, Q4 suffit dans 22 cas, Q3 dans 21. Sept des 103 égalités masquent un effet révélé par le croisement.
+
 - [P4 · Croisement de Q3 et Q4](docs/reports/P4_Q34_1491.md). Avec une impulsion de 4 à 1133, Q4 seule transfère les 30 écarts de X8 dans les deux sens sur la paire étudiée.
 
 - [P4 · Stimulation commune de 4 après 1132](docs/reports/P4_CELL4_1133.md). Sur une paire, 57/160 essais séparent X8 et 45 séparent le bit à 1491. Le témoin reste égal en 8.

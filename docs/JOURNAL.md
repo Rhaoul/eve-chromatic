@@ -1,5 +1,14 @@
 # Journal de recherche
 
+## P4 · Q4 seule échoue sur 42 des 160 stimulations
+
+[Préenregistrement](reports/P4_Q34_GRID_PROTOCOL.md) et
+[résultats](reports/P4_Q34_GRID.md). Les hybrides séparent X8
+dans 57 conditions, dont 50 communes aux témoins. Sur les 45
+bascules historiques, Q4 suffit pour le bit dans 17 cas et Q3
+dans 21. À amplitude 255, prolonger de six à sept ticks fait
+passer de Q4 à Q3 la charge suffisante pour reproduire X8.
+
 ## P4 · Q4 seule transfère la réponse de X8 à 1491
 
 [Protocole](reports/P4_Q34_1491_PROTOCOL.md) et
