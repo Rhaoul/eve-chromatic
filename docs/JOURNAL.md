@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · La trace de réserve atteint X8
+
+[Protocole](reports/P4_DURATION_613_PROTOCOL.md) et
+[résultats](reports/P4_DURATION_613.md). Sur 779041 aux deux délais,
+dix ticks à 255 dès 613 séparent les absorptions à 623. Onze suffisent
+pour X5 et treize pour X8. Seules quatre durées par délai atteignent
+X8 sur la grille, sans écart au seuil 84 jusqu’à 1132.
+
 ## P4 · La réserve reste suffisante dans les deux copies
 
 [Protocole](reports/P4_POOL_612_PROTOCOL.md) et
