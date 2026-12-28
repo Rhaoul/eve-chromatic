@@ -1,5 +1,14 @@
 # Journal de recherche
 
+## P4 · Les champs nécessaires à 665 dépendent du signal initial
+
+[Protocole](reports/P4_LATE_665_PROTOCOL.md) et
+[résultats](reports/P4_LATE_665.md). À X5 initial égal à 69,
+l’énergie de 5 suffit à transférer l’écart de 709. À 70, lui
+associer la charge de 5 ou de 6 suffit aux deux délais. Les deux
+charges seules réussissent réciproquement au délai 3 uniquement.
+X8 reste identique entre 666 et 708 dans toutes les branches.
+
 ## P4 · Les 49 écarts de X8 se répartissent en deux groupes
 
 [Protocole](reports/P4_X5_626_PROTOCOL.md) et

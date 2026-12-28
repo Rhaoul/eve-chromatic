@@ -1,0 +1,11 @@
+criterion,delay,initial,tests,wins,size,mandatory,minimal,losses
+709,1,69,4,2,1,E5,1,0
+709,1,70,512,192,2,E5,2,0
+709,3,69,32,16,1,E5,1,0
+709,3,70,256,128,2,none,3,0
+709,all,all,32768,12288,2,E5,2,0
+series,1,69,4,2,1,E5,1,0
+series,1,70,512,192,2,E5,2,0
+series,3,69,32,16,1,E5,1,0
+series,3,70,256,128,2,none,3,0
+series,all,all,32768,12288,2,E5,2,0
