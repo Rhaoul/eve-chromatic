@@ -1,5 +1,14 @@
 # Journal de recherche
 
+## P4 · Une seule bascule à 1491 sur les onze énergies de J
+
+[Préenregistrement](reports/P4_J_E4_1491_PROTOCOL.md) et
+[résultats](reports/P4_J_E4_1491.md). Avec X4 = 255 et Q4 = 215
+après 1139, X8 à 1491 passe de 83 à 84 entre E4 = 161 et 162.
+À 167 et 168, X8 diffère du témoin à 170 sur 14 ticks entre
+1216 et 1232 sans différence de bit. Trois trajectoires de X8
+se distinguent sur cette coupe.
+
 ## P4 · Sur J, la suppression de la bascule dépend du sens
 
 [Préenregistrement](reports/P4_J_XQE_1139_PROTOCOL.md) et

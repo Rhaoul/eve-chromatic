@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4 · Frontière énergétique de J](docs/reports/P4_J_E4_1491.md). À 1491, le bit bascule entre E4 = 161 et 162. Les niveaux 167 et 168 produisent 14 écarts précoces de X8 sans changer le bit.
+
 - [P4 · Croisement X4, Q4 et E4 sur J](docs/reports/P4_J_XQE_1139.md). Ajouter Q4 à X4 supprime la bascule à 1491 en 6 → 7. En 7 → 6, il faut aussi E4.
 
 - [P4 · Échange de X4 après 1139](docs/reports/P4_X4_1139.md). Transfert complet aux voisins à 1140, partiel en X8 à 1491. Les deux échanges font franchir le seuil à J.
