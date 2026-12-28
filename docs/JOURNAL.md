@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · À état fixé, Q5 départage X8 uniquement à E4 = 176
+
+[Préenregistrement](reports/P4_J_E4_Q5_PROTOCOL.md) et
+[résultats](reports/P4_J_E4_Q5.md). De 172 à 175, les deux charges
+reproduisent les 30 écarts. À 171, les deux échouent. À 176,
+seule Q5 = 67 réussit. À énergie 175 et charge 67 identiques,
+le cas antérieur sans bascule diffère par X4, X5 et la réserve de 4.
+
 ## P4 · Q5 départage les 16 configurations à E4 = 176 sur J
 
 [Préenregistrement](reports/P4_J_176_GRID_PROTOCOL.md) et
