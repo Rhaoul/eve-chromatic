@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · Échange réciproque de X4 après 1139
+
+[Préenregistrement](reports/P4_X4_1139_PROTOCOL.md) et
+[résultats](reports/P4_X4_1139.md). À 1140, les cellules 3 et 5
+reproduisent le signal, la charge et l’énergie du donneur. À 1491,
+seul A suit deux donneurs distincts dans les deux sens. J atteint
+84 dans les deux échanges alors que les témoins valent 83.
+
 ## P4 · Le septième tick à 255 modifie les effets de Q3 et Q4
 
 [Préenregistrement](reports/P4_Q34_1139_PROTOCOL.md) et

@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4 · Échange de X4 après 1139](docs/reports/P4_X4_1139.md). Transfert complet aux voisins à 1140, partiel en X8 à 1491. Les deux échanges font franchir le seuil à J.
+
 - [P4 · Six ou sept ticks à 255](docs/reports/P4_Q34_1139.md). Les effets des charges initiales changent dès 1140. Le passage de Q4 seule à Q3 seule apparaît en X3 à 1153 et en X8 à 1478.
 
 - [P4 · Q3 et Q4 sur 160 stimulations](docs/reports/P4_Q34_GRID.md). Parmi les 57 séparations de X8, Q4 suffit dans 22 cas, Q3 dans 21. Sept des 103 égalités masquent un effet révélé par le croisement.
