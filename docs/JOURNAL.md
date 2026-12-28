@@ -1,5 +1,14 @@
 # Journal de recherche
 
+## P4 · Le septième tick à 255 modifie les effets de Q3 et Q4
+
+[Préenregistrement](reports/P4_Q34_1139_PROTOCOL.md) et
+[résultats](reports/P4_Q34_1139.md). À 1139, les quatre états
+subissent le même changement en cellule 4. À 1140, l’effet de Q3
+sur l’énergie de 3 disparaît et celui de Q4 sur X4 apparaît.
+Le premier passage exclusif de Q4 à Q3 concerne X3 à 1153,
+puis X8 à 1478 pour la cellule 8. La voie causale reste à tester.
+
 ## P4 · Q4 seule échoue sur 42 des 160 stimulations
 
 [Préenregistrement](reports/P4_Q34_GRID_PROTOCOL.md) et
