@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4 · Échange de X4 après 1142 sur J](docs/reports/P4_J_X4_1142.md). Le silence, l’absorption et Q5 suivent le donneur. X8 suit le receveur sur les 502 ticks.
+
 - [P4 · Première divergence entre E4 = 161 et 162](docs/reports/P4_J_161_162.md). À 1142, la division entière de 167 et 168 par huit sépare X4. La première charge différente est Q5 à 1146.
 
 - [P4 · Frontière énergétique de J](docs/reports/P4_J_E4_1491.md). À 1491, le bit bascule entre E4 = 161 et 162. Les niveaux 167 et 168 produisent 14 écarts précoces de X8 sans changer le bit.

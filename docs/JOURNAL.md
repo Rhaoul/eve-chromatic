@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · Le transfert de X4 à 1142 reste local aux points testés
+
+[Préenregistrement](reports/P4_J_X4_1142_PROTOCOL.md) et
+[résultats](reports/P4_J_X4_1142.md). Dans les deux sens, le
+silence à 1145, l’absorption de 4 et Q5 à 1146 suivent le donneur.
+Le bit à 1491 et les 502 valeurs de X8 restent ceux du receveur
+malgré des écarts internes à chaque tick.
+
 ## P4 · La première divergence hors E4 apparaît à 1142
 
 [Préenregistrement](reports/P4_J_161_162_PROTOCOL.md) et

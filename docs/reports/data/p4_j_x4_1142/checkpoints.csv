@@ -1,0 +1,13 @@
+tick,metric,receiver,donor,observed,target,baseline,result
+1145,X4,161,162,1,1,0,donor
+1145,X4,162,161,0,0,1,donor
+1145,silence,161,162,0,0,1,donor
+1145,silence,162,161,1,1,0,donor
+1146,uptake4,161,162,4,4,0,donor
+1146,uptake4,162,161,0,0,4,donor
+1146,Q5,161,162,67,67,66,donor
+1146,Q5,162,161,66,66,67,donor
+1491,X8,161,162,83,84,83,receiver
+1491,X8,162,161,84,83,84,receiver
+1491,bit,161,162,0,1,0,receiver
+1491,bit,162,161,1,0,1,receiver
