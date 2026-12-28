@@ -1,0 +1,5 @@
+delay,receiver,donor,swap,energy_before,energy_after,pool,before,after,state_misses,full_block,X5_626,X8_632,X5_first,X5_last,X5_count,X5_max,X5_donor_misses,X6_first,X6_last,X6_count,X6_max,X6_donor_misses,X7_first,X7_last,X7_count,X7_max,X7_donor_misses,X8_first,X8_last,X8_count,X8_max,X8_donor_misses,bit_first,bit_last,bit_count,bit_max,bit_donor_misses
+1,L,H,1,163,164,6,22,,0,1,70,58,626,1117,119,4,0,627,1110,86,3,0,630,769,66,2,0,632,770,49,2,0,,,0,0,0
+1,H,L,1,164,163,6,22,,0,1,69,59,626,1117,119,4,0,627,1110,86,3,0,630,769,66,2,0,632,770,49,2,0,,,0,0,0
+3,L,H,1,163,164,6,22,,0,1,70,58,626,1117,114,4,0,627,1110,85,3,0,630,769,66,2,0,632,770,49,2,0,,,0,0,0
+3,H,L,1,164,163,6,22,,0,1,69,59,626,1117,114,4,0,627,1110,85,3,0,630,769,66,2,0,632,770,49,2,0,,,0,0,0

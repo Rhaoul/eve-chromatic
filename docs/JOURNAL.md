@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · L’énergie de 5 porte seule l’écart à 625
+
+[Protocole](reports/P4_ENERGY_625_PROTOCOL.md) et
+[résultats](reports/P4_ENERGY_625.md). Échanger 163 et 164 rétablit
+l’état entier du donneur. Aux deux délais, X5 suit le donneur à 626
+et X8 à 632. Face au receveur intact, 49 écarts de X8 sans changement
+du bit. Aucun écart au donneur sur les 507 ticks observés.
+
 ## P4 · La trace de réserve atteint X8
 
 [Protocole](reports/P4_DURATION_613_PROTOCOL.md) et
