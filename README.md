@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4 · Les 16 combinaisons à E4 = 176 sur J](docs/reports/P4_J_176_GRID.md). Passer Q5 de 66 à 67 rétablit le bit à 1491 et les 30 écarts de X8 dans les huit comparaisons à reste fixé.
+
 - [P4 · Échange de E4 après 1146 sur J](docs/reports/P4_J_E4_1146.md). Abaisser E4 supprime la bascule à 1491. La relever seule ne la recrée pas. Les deux échanges reproduisent X8 du témoin 161.
 
 - [P4 · Échange de X4 après 1142 sur J](docs/reports/P4_J_X4_1142.md). Le silence, l’absorption et Q5 suivent le donneur. X8 suit le receveur sur les 502 ticks.

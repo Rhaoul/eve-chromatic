@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · Q5 départage les 16 configurations à E4 = 176 sur J
+
+[Préenregistrement](reports/P4_J_176_GRID_PROTOCOL.md) et
+[résultats](reports/P4_J_176_GRID.md). Après 1146, les huit cas
+à Q5 = 67 reproduisent les 498 valeurs de X8 du témoin 162.
+Les huit à Q5 = 66 reproduisent le témoin 161. Aucun autre
+changement du bit hors 1491. L’effet à E4 plus faible reste ouvert.
+
 ## P4 · Après 1146, le transfert de X8 par E4 est asymétrique
 
 [Préenregistrement](reports/P4_J_E4_1146_PROTOCOL.md) et
