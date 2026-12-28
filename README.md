@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4 · Croisement X4, Q4 et E4 sur J](docs/reports/P4_J_XQE_1139.md). Ajouter Q4 à X4 supprime la bascule à 1491 en 6 → 7. En 7 → 6, il faut aussi E4.
+
 - [P4 · Échange de X4 après 1139](docs/reports/P4_X4_1139.md). Transfert complet aux voisins à 1140, partiel en X8 à 1491. Les deux échanges font franchir le seuil à J.
 
 - [P4 · Six ou sept ticks à 255](docs/reports/P4_Q34_1139.md). Les effets des charges initiales changent dès 1140. Le passage de Q4 seule à Q3 seule apparaît en X3 à 1153 et en X8 à 1478.

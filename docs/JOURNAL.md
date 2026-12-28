@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · Sur J, la suppression de la bascule dépend du sens
+
+[Préenregistrement](reports/P4_J_XQE_1139_PROTOCOL.md) et
+[résultats](reports/P4_J_XQE_1139.md). Après 1139, seul le triplet
+mixte (85,194,160) retrouve 83 en X8 à 1491. Il conserve 16 écarts
+de X8 entre 1183 et 1205. Échanger X4, Q4 et E4 ensemble reconstruit
+exactement le donneur dans les deux sens.
+
 ## P4 · Échange réciproque de X4 après 1139
 
 [Préenregistrement](reports/P4_X4_1139_PROTOCOL.md) et
