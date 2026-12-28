@@ -1,5 +1,14 @@
 # Journal de recherche
 
+## P4 · Q4 seule transfère la réponse de X8 à 1491
+
+[Protocole](reports/P4_Q34_1491_PROTOCOL.md) et
+[résultats](reports/P4_Q34_1491.md). Sur 779041 avec une impulsion
+de 4 à 1133, échanger Q4 reproduit X8 du donneur pendant 512 ticks
+dans les deux sens. Q3 seule conserve X8 du receveur. Sans impulsion,
+aucune combinaison ne sépare X8. Le bit ne diverge qu’à 1491 sous
+impulsion. Généralisation aux autres stimulations à vérifier.
+
 ## P4 · Après 1132, une entrée commune en 4 peut séparer X8
 
 [Préenregistrement](reports/P4_CELL4_1133_PROTOCOL.md) et

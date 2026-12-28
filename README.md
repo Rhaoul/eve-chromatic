@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4 · Croisement de Q3 et Q4](docs/reports/P4_Q34_1491.md). Avec une impulsion de 4 à 1133, Q4 seule transfère les 30 écarts de X8 dans les deux sens sur la paire étudiée.
+
 - [P4 · Stimulation commune de 4 après 1132](docs/reports/P4_CELL4_1133.md). Sur une paire, 57/160 essais séparent X8 et 45 séparent le bit à 1491. Le témoin reste égal en 8.
 
 - [P4 · Suivi des doubles échanges à 1132](docs/reports/P4_LATE_1132.md). À X5 initial 70, les deux anneaux restent distincts pendant 467 ticks avec le même signal en 8.
