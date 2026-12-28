@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · Les 49 écarts de X8 se répartissent en deux groupes
+
+[Protocole](reports/P4_X5_626_PROTOCOL.md) et
+[résultats](reports/P4_X5_626.md). Après échange de X5 seul à 626,
+les 15 écarts de 632 à 665 suivent le signal initial et les 34 de
+709 à 770 suivent l’énergie initiale. Aucun écart nouveau jusqu’à
+1132 aux deux délais de 779041. Aucun changement de bit.
+
 ## P4 · L’énergie de 5 porte seule l’écart à 625
 
 [Protocole](reports/P4_ENERGY_625_PROTOCOL.md) et

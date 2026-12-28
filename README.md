@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4 · X5 après 626](docs/reports/P4_X5_626.md). X8 suit le donneur aux 15 premiers écarts et le receveur aux 34 suivants.
+
 - [P4 · Énergie de 5 après 625](docs/reports/P4_ENERGY_625.md). Après treize ticks de stimulation, cet octet seul distingue les copies. Son échange transfère les trajectoires de X5 et X8 jusqu’à 1132.
 
 - [P4 · Stimulation de 5 dès 613](docs/reports/P4_DURATION_613.md). La trace du milieu modifie l’absorption dès dix ticks de stimulation et atteint X8 dès treize ticks, sans écart du bit.
