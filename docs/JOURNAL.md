@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · Même série de X8 malgré deux trajectoires distinctes
+
+[Protocole](reports/P4_LATE_770_PROTOCOL.md) et
+[résultats](reports/P4_LATE_770.md). Les deux doubles échanges
+transfèrent les 34 écarts de X8 sans nouvelle divergence. À X5
+initial 70, leurs états restent distincts pendant les 105 ticks.
+E5 seul échoue dans trois des quatre orientations à cette valeur.
+
 ## P4 · Les champs nécessaires à 665 dépendent du signal initial
 
 [Protocole](reports/P4_LATE_665_PROTOCOL.md) et

@@ -56,6 +56,8 @@ make gbc-p10  # ROM unifiée candidate MBC5+SRAM v2 + APU harmonique + latch VBl
 
 ## Documents de référence
 
+- [P4 · Les 34 écarts tardifs](docs/reports/P4_LATE_770.md). Après 665, E5 + Q5 et E5 + Q6 transfèrent toute la série de X8 jusqu’à 770 dans les deux sens.
+
 - [P4 · Trace tardive après 665](docs/reports/P4_LATE_665.md). L’énergie de 5 avec la charge de 5 ou de 6 transfère l’écart de 709 dans les deux sens.
 
 - [P4 · X5 après 626](docs/reports/P4_X5_626.md). X8 suit le donneur aux 15 premiers écarts et le receveur aux 34 suivants.
