@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · Après 1146, le transfert de X8 par E4 est asymétrique
+
+[Préenregistrement](reports/P4_J_E4_1146_PROTOCOL.md) et
+[résultats](reports/P4_J_E4_1146.md). Les deux échanges de E4
+entre témoins intacts donnent 83 à 1491 et reproduisent les
+498 valeurs de X8 du témoin 161. Le donneur est suivi uniquement
+dans le sens 161 → 162. Aucun nouvel écart de bit.
+
 ## P4 · Le transfert de X4 à 1142 reste local aux points testés
 
 [Préenregistrement](reports/P4_J_X4_1142_PROTOCOL.md) et
