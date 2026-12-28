@@ -1,5 +1,13 @@
 # Journal de recherche
 
+## P4 · À 1132, les derniers écarts sont dans les cellules 3 et 4
+
+[Protocole](reports/P4_LATE_1132_PROTOCOL.md) et
+[résultats](reports/P4_LATE_1132.md). Sur 779041, aucun nouvel
+écart de X8 en 362 ticks. Les réserves coïncident toutes dès 1095.
+À X5 initial 70, les quatre comparaisons gardent des écarts dans
+l’anneau. Au délai 3 vers H, seules Q3 et Q4 diffèrent à 1132.
+
 ## P4 · Même série de X8 malgré deux trajectoires distinctes
 
 [Protocole](reports/P4_LATE_770_PROTOCOL.md) et
