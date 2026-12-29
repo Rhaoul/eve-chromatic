@@ -1,0 +1,17 @@
+{
+  "wait64_sha256": "3510574302400d04e110fe1a63184bdcdca91cdd4a356831ea1d1485af2765f3",
+  "wait65_sha256": "d66cbe707f32a67ca9d8a1ca259f2adf321bab70ae8b05e81462ca337c4fcc18",
+  "same_pulsed_cycle_wait64_vs65": {
+    "F": 8,
+    "M": 8
+  },
+  "same_pulsed_cycle_cut_vs_wait64": {
+    "F": 8,
+    "M": 0
+  },
+  "original_trace_sha256": "f5cb389498a228a0ca73f9f1af47006adf13e630de2799db67c32b7e23b415c6",
+  "cycles_sha256": "0d100a64f84e7cc60e24d3c86c20ddee14c04eff1f484de47190502686e43956",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "python": "3.12.16",
+  "emulator_parity": false
+}
