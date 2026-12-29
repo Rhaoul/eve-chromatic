@@ -66,3 +66,7 @@ Le script produit les traces `run1.csv` et `run2.csv`, les 96 lignes de `summary
 Le pilote démontre la possibilité d'un état collectif fixe mais réactif du témoin et un contraste face à une neutralisation appariée. Le mécanisme de production de cet état et son éventuelle utilité restent ouverts. Le nombre de cellules et le signal moteur ne suffisent pas à caractériser ce phénomène. Il ne reproduit ni un cas personnel particulier ni une perception acoustique.
 
 Prochaine passe : obtenir la parité des trajectoires natives sélectionnées sous la ROM PASS 10, notamment 3 × 48, 6 × 48 et 1 × 96 ; définir prospectivement un endpoint continu / éventuellement phase-aware et un critère d'incertitude avant le lot disjoint de confirmation. Ne pas remplacer rétroactivement l'endpoint exact ni transformer ses échecs en succès. Ne pas automatiser la survie, ni changer l'interface ou le pilote humain PASS 11.
+
+### Complément du 29 décembre 2026
+
+La [réanalyse des cycles](D1_ECOLOGIE_CYCLES.md) montre que tous les M à durée 48 finissent eux aussi par atteindre un régime de période 1 ou 2, au plus tard 63 ticks après la coupe. Le constat 7/8 contre 0/8 concerne la constance dès le début de la fenêtre. Les destinations tardives restent distinctes. Les résultats historiques ci-dessus sont conservés sans changement.
