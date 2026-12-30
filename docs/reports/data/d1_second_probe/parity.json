@@ -1,0 +1,11 @@
+{
+  "source_sha256": "fd0a59b37c8de735ffe9a1062566af8dc0f7170d4adf1caa0dd75649dbbfeeb2",
+  "original_trace_sha256": "f5cb389498a228a0ca73f9f1af47006adf13e630de2799db67c32b7e23b415c6",
+  "ordered_input_and_trace_sha256": "6d0aefa7f189578b13c5ec1de248f608bcdc3e31092f411f088f6accfb65e843",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "python": "3.12.16",
+  "native_double_run": true,
+  "emulator_parity": false,
+  "summary_sha256": "334290699e439bd1059b0d722d05a4fce09c19e7b3bae22845944cdc2c3cb428",
+  "fixture_sha256": "f018d3c710f70bf68072350aea19c197821bb6924b6204a9cd5445662f8f7c77"
+}
