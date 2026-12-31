@@ -70,3 +70,7 @@ Prochaine passe : obtenir la parité des trajectoires natives sélectionnées so
 ### Complément du 29 décembre 2026
 
 La [réanalyse des cycles](D1_ECOLOGIE_CYCLES.md) montre que tous les M à durée 48 finissent eux aussi par atteindre un régime de période 1 ou 2, au plus tard 63 ticks après la coupe. Le constat 7/8 contre 0/8 concerne la constance dès le début de la fenêtre. Les destinations tardives restent distinctes. Les résultats historiques ci-dessus sont conservés sans changement.
+
+### Complément du 31 décembre 2026
+
+[Contrôle du calendrier des pertes](D1_CALENDRIER_PERTES.md) : même masque de fin de tick que F, mais régénération normale, suffit à reproduire la constance dès le cut, pas le même cycle collectif. Résultats natifs sur les mêmes huit graines, pas validation indépendante.

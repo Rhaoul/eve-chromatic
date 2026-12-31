@@ -50,3 +50,7 @@ python experiments/d1_second_probe.py pilot/run1.csv second_probe
 Le contrôle du calendrier des pertes cellulaires reste un chantier causal distinct (M forcé au cut n'a pas eu le même temps de relaxation que F). Un lot de nouvelles graines devra être réservé et ses critères fixés avant mesure pour qualifier la reproductibilité hors de ces huit cas.
 
 **Direction de jeu :** au lieu de créer une jauge de mémoire, tester si le joueur peut découvrir la différence par une interaction. Garder la mortalité et l'absence de retour garanti. Ce n'est pas encore la capacité de l'organisme à reconnaître le joueur.
+
+### Complément du 31 décembre 2026
+
+[Validation ROM de la fixture seed 3](D1_ROM_DEUX_GESTES.md) : parité complète du payload et des entrées sous PyBoy 2.9.0, y compris deux gestes RIGHT successifs. Les divergences prédites sont bien présentes dans les pixels du framebuffer, mais limitées à 6–12 pixels pendant quelques ticks. Pas de preuve de perception humaine ou de validation physique. Le reste de la cohorte n'a pas fait l'objet de cette validation ROM.

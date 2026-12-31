@@ -1,0 +1,22 @@
+{
+  "rom_sha256": "78b284e24c5fb04a71bedaa443f464e2d41ee37decf6673869a8ca17772d0133",
+  "symbol_sha256": "bf8feb7944b7bcf270df0e8b971c768523056e5798260749e078bcc46dbec41f",
+  "original_trace_sha256": "f5cb389498a228a0ca73f9f1af47006adf13e630de2799db67c32b7e23b415c6",
+  "pyboy": "2.9.0",
+  "python": "3.12.16",
+  "payload_and_input_parity": true,
+  "framebuffer_check": true,
+  "physical_validation": false,
+  "sound_measured": false,
+  "summary_sha256": "3b89226ed6c030244bdf6db0c0c1e5cf4340c0eb9ff8da056dd06a0c4664e01a",
+  "images": {
+    "sequence_C_00.png": "8d280acb852a492f2ddc1461f938399209ad43f479fa52749eba3fcbff6f216b",
+    "sequence_C_02.png": "e65686d50b49758acd45bed6bc9bb606c5b0fd1b7c5cab2dcde1054026aea70f",
+    "sequence_C_06.png": "8d280acb852a492f2ddc1461f938399209ad43f479fa52749eba3fcbff6f216b",
+    "sequence_C_07.png": "d77493ad43f1c24e04133173f378d9e3d701db477efcb200e9a71dc0c8bee4be",
+    "sequence_D_00.png": "8d280acb852a492f2ddc1461f938399209ad43f479fa52749eba3fcbff6f216b",
+    "sequence_D_02.png": "d503aab4b004e6dbd619e0be3af442a8732041a22f738e919e8fafec1eb90e37",
+    "sequence_D_06.png": "d77493ad43f1c24e04133173f378d9e3d701db477efcb200e9a71dc0c8bee4be",
+    "sequence_D_07.png": "041576be31ccdcc39bf8adfc8ba03d497b31d94a1109c1b1be2fb6f196a853dc"
+  }
+}
