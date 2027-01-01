@@ -42,3 +42,7 @@ Sous Windows, le dernier argument runner peut être cycles/d1_cycles.exe. Utilis
 [rom_summary.csv](data/d1_rom_probe/rom_summary.csv) et [rom_parity.json](data/d1_rom_probe/rom_parity.json). Pour un test perceptif ultérieur : une comparaison aveugle avec le rendu normal et une consigne identique, plutôt qu'une différence signalée à l'avance. Aucun test de cette nature effectué.
 
 Captures brutes de la séquence : [C sans premier geste, k=2](data/d1_rom_probe/sequence_C_02.png) / [D avec premier geste, k=2](data/d1_rom_probe/sequence_D_02.png), puis [C, k=6](data/d1_rom_probe/sequence_C_06.png) / [D, k=6](data/d1_rom_probe/sequence_D_06.png). Images de l'émulateur 160×144, non retouchées. Les instants divergents sont sélectionnés rétrospectivement.
+
+### Complément du 1er janvier 2027
+
+[Capture PCM et analyse sonore](D1_SON.md) : même fixture et même ROM, double capture identique par bras. Le second geste produit notamment un contraste spectral transitoire aux ticks 6/7; la distinction perceptive n'a pas été testée. Les clips à gain commun sont disponibles avec les contrôles.

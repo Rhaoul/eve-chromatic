@@ -1,0 +1,64 @@
+{
+  "rom_sha256": "78b284e24c5fb04a71bedaa443f464e2d41ee37decf6673869a8ca17772d0133",
+  "trace_sha256": "f5cb389498a228a0ca73f9f1af47006adf13e630de2799db67c32b7e23b415c6",
+  "pyboy": "2.9.0",
+  "sample_rate": 48000,
+  "source_pcm": "signed int8 stereo copied after each single frame",
+  "sequence_double_run": true,
+  "rest_double_run": true,
+  "sequence_hashes": {
+    "LL": "2257d707c8245f1a320a0e90616802d2c3b2b3ba2f611343ed2ce1ea22cf996e",
+    "LP": "57d8cfb59983627915ad5aeb8f8ca7b7f515cac3340eb450cb99f264800dabef",
+    "PL": "7b53914bbd6d2d0d39e645e67004dfc683f09acd4688652f2a98a0cc909e27a3",
+    "PP": "f25793ef00a0eb83fa3a967b0a4a78c12e5be76cee14c8c539503aa84d8d92da"
+  },
+  "files": {
+    "sequence_metrics.csv": "ef8ee2700dd0ba4602e89d2324944df42268b4ce3ce92f4b576db8960a3b5669",
+    "sequence_B.wav": "4acbffd17b075251dd6ca896c5455621f367171e5e3914ae0567b1fc33d6d438",
+    "parameters.csv": "112d49d533eb48849fa4df1b3ad0d7e57c5125457ed0bd4da1dfcb4dc39fd2cf",
+    "sequence_D.wav": "1774288733051207acbcb287b953150b97b7d7623ef3c8d64412bd38e48c5d0b",
+    "rest_N.wav": "69b560fdf86034f0bf40c2c8035ef8af18f63c044a3f1f54b749f85c8bb7db28",
+    "sequence_A.wav": "715c704f8b696903fffc04d23ede09a9fd5b594e8f06e999ae28109b6c575df4",
+    "rest_metrics.csv": "649218fd48487697689b838ac46eb42af546a12ff99452e9e1edc813b201a210",
+    "rest_J.wav": "fa04ad4cb91fa23bfebb2f531b22d0d2ece7c595c42a75e889cbcb7cacd6c56b",
+    "rest_F.wav": "6e683913eb7f01e74991d1e9a46a0e47c37d8e9b224f1aa0d03f62139b9790ee",
+    "sequence_C.wav": "783a8bd6aa142ba11be60445f8bc03a22a7b2d0f97e15d5bb2f0060b352aa898"
+  },
+  "lossless_flac": {
+    "rest_F.flac": {
+      "sha256": "e8cea8303532a9bd7c5552c9ee9a7a81dd8612ca8359f919ed1a3adda7f347d8",
+      "decoded_pcm16_sha256": "f970d8f7e9cf177470aaf69d75703b0af8c9dd9728cf0bf7998c8b7fd82bf7f9",
+      "stereo_samples": 192876
+    },
+    "rest_J.flac": {
+      "sha256": "50139489159d2a2812e62260c9e47627e9f0d7b85c2f47e60caf5f5967ebdda1",
+      "decoded_pcm16_sha256": "b81a59c229e0d9d36645569e11962cd305b0ccb876e189f14ee2116feff71259",
+      "stereo_samples": 192876
+    },
+    "rest_N.flac": {
+      "sha256": "c949dfcdc36dc736a86872dda0fbf4c4991eef0c6b3f396b5224633dd1316a81",
+      "decoded_pcm16_sha256": "18375df31076aca917cb550a18a585103ae441c2542165a2bee0e7a1965832e4",
+      "stereo_samples": 192876
+    },
+    "sequence_A.flac": {
+      "sha256": "581443eaf500f6b01ab3266ed0efad981679b1f58bbcc0e65a99c8927b5caf63",
+      "decoded_pcm16_sha256": "8009ab9a4aea2c49bbe23016b5775f0e6b9c19f7714e9b59576ca0d940d3613a",
+      "stereo_samples": 192876
+    },
+    "sequence_B.flac": {
+      "sha256": "e924470083ffc7ab04bd3817a376625e75e5cd3328810086622827081318e894",
+      "decoded_pcm16_sha256": "30bb29ddf0439bd92818c13ab22d87120cc610513942b21cf9568a102be095d4",
+      "stereo_samples": 192876
+    },
+    "sequence_C.flac": {
+      "sha256": "6e2ae6b8747e451ba7987a6a03f05cd1b0ac5288e7d3af4086b47d109fdf526a",
+      "decoded_pcm16_sha256": "6ecfa4d30344035792fd56447d86ec112e9f95091f1df569094988c4abaf156a",
+      "stereo_samples": 192876
+    },
+    "sequence_D.flac": {
+      "sha256": "957b8f3aa2968753a938afb06a9e0cdb70ee9585f4012c3a6928ed7e366775b1",
+      "decoded_pcm16_sha256": "181582e8ce904f0ab722f5252ea55cd2a6e5d97fd5e4289ca43928620f0eecf6",
+      "stereo_samples": 192876
+    }
+  }
+}
